@@ -1,0 +1,3151 @@
+[
+ {
+  "slug": "eleanors-cut-inn",
+  "name": "Eleanor's Cut Inn",
+  "phone": "082 474 7455",
+  "tel": "+27824747455",
+  "wa": "27824747455",
+  "wa_text": "Hi Eleanor, I found you on your website. I'd like to book a hair appointment.",
+  "address": "97 Lucas Street, Newton Park, Gqeberha",
+  "font": "Playfair Display",
+  "accent": "#b0566a",
+  "dark": "#3b1f27",
+  "light": "#fbf1f3",
+  "kicker": "Hair salon · Newton Park",
+  "headline": "Beautiful hair, open seven days a week",
+  "tagline": "Cuts, colour, perms and treatments at 97 Lucas Street, open seven days, with early mornings, evenings and Sundays.",
+  "cta": "Book on WhatsApp",
+  "cta_short": "Book now",
+  "chips": [
+   "Open 7 days",
+   "From 7am weekdays",
+   "97 Lucas Street"
+  ],
+  "svc_title": "Services",
+  "svc_sub": "Tell us what you'd like and we'll advise on what will suit your hair.",
+  "services": [
+   [
+    "Cuts & layers",
+    "Women's cuts, layers and restyles."
+   ],
+   [
+    "Colour & balayage",
+    "Full colour, highlights and balayage."
+   ],
+   [
+    "Perms & curly cuts",
+    "Perms and cuts for naturally curly hair."
+   ],
+   [
+    "Koffee Botox treatments",
+    "Smoothing treatment for frizzy, curly hair."
+   ],
+   [
+    "Straightening & treatments",
+    "Permanent straightening and hair treatments."
+   ],
+   [
+    "Extensions",
+    "Add length and volume with hair extensions."
+   ],
+   [
+    "Blow-dries & kids' cuts",
+    "Blow-dries, plus children's haircuts."
+   ]
+  ],
+  "hours_note": "Please confirm public-holiday hours on WhatsApp.",
+  "hours": [
+   [
+    "Monday – Thursday",
+    "7:00 – 20:00"
+   ],
+   [
+    "Friday",
+    "7:00 – 18:00"
+   ],
+   [
+    "Saturday",
+    "7:00 – 17:00"
+   ],
+   [
+    "Sunday",
+    "9:00 – 15:00"
+   ]
+  ],
+  "final_h": "Ready for a fresh look?",
+  "final_p": "Send a WhatsApp with the service you'd like and a time that suits you.",
+  "place_id": "ChIJt0Sid3nReh4RDjfe1zIAC5g",
+  "faq": [
+   [
+    "When are you open?",
+    "Monday to Thursday 7:00–20:00, Friday 7:00–18:00, Saturday 7:00–17:00 and Sunday 9:00–15:00."
+   ],
+   [
+    "Where are you?",
+    "97 Lucas Street, Newton Park, Gqeberha."
+   ],
+   [
+    "How do I book?",
+    "Send a WhatsApp with the service you'd like and a time that suits you."
+   ],
+   [
+    "Do you do perms and curly cuts?",
+    "Yes, along with colour, balayage, smoothing treatments, extensions, blow-dries and kids' cuts."
+   ]
+  ],
+  "facts": [
+   [
+    "Name, address, phone 082 474 7455",
+    "Google listing and Fresha listing",
+    "ok"
+   ],
+   [
+    "Hours Mon–Thu 7–20, Fri 7–18, Sat 7–17, Sun 9–15",
+    "Google listing (an older directory says Mon–Fri 8–17)",
+    "check"
+   ],
+   [
+    "Services: cuts, colour, balayage, perms, curly cuts, straightening, treatments, extensions, blow-dries, kids' cuts",
+    "Fresha listing",
+    "ok"
+   ],
+   [
+    "Which number is on WhatsApp",
+    "not listed anywhere",
+    "check"
+   ],
+   [
+    "Koffee Botox treatments",
+    "your Google reviews (you replied to them)",
+    "check"
+   ],
+   [
+    "Photos in “Our work” and on service cards",
+    "taken from your Google listing and Facebook page; cards marked “Example photo” are free stock photos to swap for your own",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp the service you'd like",
+   "We confirm your time",
+   "Come in and enjoy"
+  ],
+  "reviews": [
+   [
+    "My first visit at Eleanor's to have layers cut and I'm beyond happy with the results. Eleanor is quick and precise. She makes you feel as if you have been part of her 45 year journey as qualified hairdresser. Her pricing is more than affordable. Thank you Eleanor. You will definitely see me again. 100% a happy customer 😊🤗",
+    "Isabel C."
+   ],
+   [
+    "Eleanor is the best of the best in PE. I have lived in PE for 16 years and have been trying to find someone that understands hair!! I would recommend Eleanor to everyone.",
+    "Megan S."
+   ],
+   [
+    "I highly recommend Eleanor. She was able to accommodate me at short notice and was extremely professional throughout the appointment. I was initially hesitant about going to someone new, but I am very happy with my haircut. Eleanor also provided excellent advice on how to style my hair going forward. Thank you, Eleanor!",
+    "Nava G."
+   ]
+  ],
+  "rating": "5.0",
+  "rating_count": 77,
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "scissors"
+  ],
+  "gallery": [
+   [
+    "el_eleanor",
+    "Eleanor in her salon"
+   ],
+   [
+    "el_perm",
+    "Perm"
+   ],
+   [
+    "el_waves",
+    "Colour"
+   ],
+   [
+    "el_straight",
+    "Smoothing"
+   ],
+   [
+    "el_client",
+    "A happy client"
+   ],
+   [
+    "el_straight2",
+    "Sleek finish"
+   ]
+  ],
+  "svc_img": {
+   "Cuts & layers": "s_cut2",
+   "Colour & balayage": "el_waves",
+   "Perms & curly cuts": "el_perm",
+   "Koffee Botox treatments": "el_straight2",
+   "Straightening & treatments": "el_straight",
+   "Extensions": "s_ext",
+   "Blow-dries & kids' cuts": "s_blow"
+  },
+  "photo_src": "your Google listing and Facebook page",
+  "hero_img": "el_eleanor",
+  "hero_quote": [
+   "Eleanor is the best of the best in PE. …",
+   "Megan S."
+  ]
+ },
+ {
+  "slug": "go-glam-hair",
+  "name": "Go Glam Hair",
+  "phone": "084 410 3742",
+  "tel": "+27844103742",
+  "wa": "27711013039",
+  "wa_text": "Hi Go Glam, I found you on your website. I'd like to book an appointment.",
+  "address": "47 Newton Street, Newton Park, Gqeberha",
+  "font": "Cormorant Garamond",
+  "accent": "#b8913a",
+  "dark": "#151515",
+  "light": "#f8f4ea",
+  "kicker": "Hair salon · Newton Park",
+  "headline": "Colour, cuts and styling in Newton Park",
+  "tagline": "Cuts, colour, styling and treatments at 47 Newton Street, Newton Park.",
+  "cta": "Book on WhatsApp",
+  "cta_short": "Book now",
+  "chips": [
+   "Hair salon",
+   "47 Newton Street"
+  ],
+  "svc_title": "Services",
+  "svc_sub": "Ask us about the latest trends. We'll find the style that suits you.",
+  "services": [
+   [
+    "Colour",
+    "Colour, highlights and toners."
+   ],
+   [
+    "Cuts & styling",
+    "Women's cuts and styling."
+   ],
+   [
+    "Men's cuts",
+    "Men's haircuts."
+   ],
+   [
+    "Treatments",
+    "Conditioning treatments."
+   ]
+  ],
+  "hours_note": "Hours to be confirmed with you before going live.",
+  "hours": [
+   [
+    "Monday – Friday",
+    "[your hours]"
+   ],
+   [
+    "Saturday",
+    "[your hours]"
+   ],
+   [
+    "Sunday",
+    "[your hours]"
+   ]
+  ],
+  "final_h": "Treat yourself",
+  "final_p": "WhatsApp us to book your next cut or colour.",
+  "place_id": "ChIJIyEB8WPReh4Ro7IrrSCp7NY",
+  "faq": [
+   [
+    "Where are you?",
+    "47 Newton Street, Newton Park, Gqeberha."
+   ],
+   [
+    "Do you cut men's hair?",
+    "Yes, men's cuts too. WhatsApp us to book."
+   ],
+   [
+    "How do I book?",
+    "Send us a WhatsApp with the service you'd like and a time that suits you."
+   ]
+  ],
+  "facts": [
+   [
+    "Name, address 47 Newton Street",
+    "Google listing and your Facebook page",
+    "ok"
+   ],
+   [
+    "Call 084 410 3742",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp bookings on 071 101 3039 (Roshne)",
+    "your Facebook posts",
+    "check"
+   ],
+   [
+    "Prices on this page",
+    "your Facebook price posts, which may be old or specials",
+    "check"
+   ],
+   [
+    "Hours",
+    "not found anywhere",
+    "check"
+   ],
+   [
+    "Men's cuts",
+    "your Google reviews",
+    "ok"
+   ],
+   [
+    "Photos in “Our work” and on service cards",
+    "taken from your Facebook page; cards marked “Example photo” are free stock photos to swap for your own",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp the service you'd like",
+   "We confirm your time",
+   "Come in and enjoy"
+  ],
+  "reviews": [
+   [
+    "I have been looking for a men's barber for 2 years. I finally found a really good [brilliant] men's barber. I've been going there for more than a year. Louis is very highly recommended.",
+    "Marthunis C."
+   ],
+   [
+    "Monique is amazing, I always come out the salon looking and feeling like a million dollars!",
+    "Danielle T."
+   ],
+   [
+    "Zhandre is my hair lady . i have been going to her for about 2 years now and always happy with her service and friendliness wouldnt go to anyone else.",
+    "Cami"
+   ]
+  ],
+  "price_rows": [
+   [
+    "Wash, trim, blow-dry & flat iron",
+    "R170"
+   ],
+   [
+    "One colour root tint, blow-dry & flat iron",
+    "R350"
+   ],
+   [
+    "Full one colour tint, cut, blow-dry & flat iron",
+    "R500"
+   ],
+   [
+    "Brazilian Cacau Blowout (depends on length & thickness)",
+    "R550 – R600"
+   ],
+   [
+    "Add a treatment to a wash, trim & blow-dry",
+    "+R50"
+   ]
+  ],
+  "prices_sub": "Taken from your own Facebook price posts. Please confirm they're current before this goes live.",
+  "rating": "4.8",
+  "rating_count": 66,
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "scissors"
+  ],
+  "gallery": [
+   [
+    "gg_waves",
+    "Colour and styling"
+   ],
+   [
+    "gg_waves2",
+    "Waves"
+   ]
+  ],
+  "svc_img": {
+   "Colour": "s_colour",
+   "Cuts & styling": "gg_waves",
+   "Men's cuts": "s_barber2",
+   "Treatments": "s_cut"
+  },
+  "photo_src": "your Facebook page",
+  "hero_img": "gg_waves",
+  "hero_quote": [
+   "Monique is amazing, I always come out the salon looking and feeling like a million dollars!",
+   "Danielle T."
+  ]
+ },
+ {
+  "slug": "buys-plumbers",
+  "name": "Buys Plumbers",
+  "phone": "041 365 0775",
+  "tel": "+27413650775",
+  "wa": "27835673335",
+  "wa_text": "Hi Buys Plumbers, I found you on your website. I need a plumber. My address is:",
+  "address": "34a Shirley Street, Newton Park, Gqeberha",
+  "font": "Archivo",
+  "accent": "#e8641b",
+  "dark": "#0f2a44",
+  "light": "#eef3f8",
+  "kicker": "PIRB registered plumbers · Gqeberha",
+  "headline": "Burst geyser? Same-day response.",
+  "tagline": "Same-day response across Port Elizabeth, from geysers and leaks to blocked drains and new installations. No job too small or too large. Ask for a free, no-obligation quote.",
+  "cta": "WhatsApp for help now",
+  "cta_short": "Emergency help",
+  "chips": [
+   "Same-day response",
+   "PIRB registered",
+   "Solar & heat pump accredited",
+   "Free quotes"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "One call for all your plumbing, from emergencies to planned installations.",
+  "services": [
+   [
+    "Geyser specialists",
+    "Geyser repairs, replacements and new installations."
+   ],
+   [
+    "Solar geysers & heat pumps",
+    "Accredited for solar and heat pump installations."
+   ],
+   [
+    "Leak detection",
+    "Leak detection specialists, including underground leaks."
+   ],
+   [
+    "Leaking shower floors",
+    "Find and fix leaks under shower floors."
+   ],
+   [
+    "Underground CCTV inspection",
+    "Camera inspections to see exactly what's wrong inside your pipes."
+   ],
+   [
+    "Blocked drains",
+    "Drains, toilets and sinks."
+   ],
+   [
+    "Kitchen & bathroom installations",
+    "Plumbing for kitchen and bathroom upgrades."
+   ]
+  ],
+  "hours_note": "Emergency line open around the clock.",
+  "hours": [
+   [
+    "Monday – Sunday",
+    "Open 24 hours"
+   ],
+   [
+    "Public holidays",
+    "Open 24 hours"
+   ]
+  ],
+  "final_h": "Plumbing problem right now?",
+  "final_p": "Send us a WhatsApp with your address and a photo of the problem.",
+  "logo": "buys-logo.png",
+  "extra_contact": "Mobile: 083 378 6681",
+  "place_id": "ChIJB74pfGTReh4RrlhbM7MML3g",
+  "faq": [
+   [
+    "My geyser has burst. What do I do?",
+    "WhatsApp or call us right away with your address."
+   ],
+   [
+    "When can you come out?",
+    "We offer same-day response, and our listing shows us open 24 hours."
+   ],
+   [
+    "Are you registered?",
+    "Yes, we're PIRB registered plumbers, and you can request an original PIRB Certificate of Compliance with your quote."
+   ],
+   [
+    "Is a quote free?",
+    "Yes, quotes are free with no obligation."
+   ],
+   [
+    "Where are you based?",
+    "34a Shirley Street, Newton Park. We work throughout Port Elizabeth and the Eastern Cape."
+   ]
+  ],
+  "facts": [
+   [
+    "Logo, 34a Shirley Street, 041 365 0775, 083 378 6681, PIRB registered, same-day response, free quotes, services",
+    "their own website",
+    "ok"
+   ],
+   [
+    "Email buysplumbers@telkomsa.net; geyser and leak detection specialists; solar & heat pump accredited; leaking shower floors; underground CCTV inspection",
+    "their Facebook page",
+    "ok"
+   ],
+   [
+    "Open 24 hours",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 083 567 3335",
+    "shown with the WhatsApp logo on your van in your Google photos",
+    "check"
+   ],
+   [
+    "Photos in “Our work” and on service cards",
+    "taken from your Google listing (uploaded by Jaco Buys); cards marked “Example photo” are free stock photos to swap for your own",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your address and a photo of the problem",
+   "We confirm when we'll be there",
+   "We fix it, with a free quote first"
+  ],
+  "email": "buysplumbers@telkomsa.net",
+  "reviews": [
+   [
+    "Buys plumbers replaced my geyser today. They did an excellent job. They're efficient, friendly and the workplace was left neat and clean.",
+    "Marlene B."
+   ],
+   [
+    "Had a burst geyser. Team was onsite within an hour to repair and replace. Anel was in constant contact with me. Great service.",
+    "Dirk D."
+   ],
+   [
+    "I had an underground water leak and Buys Plumbers responded immediately to my problem. The work was done in a timely manner and I was informed constantly about the progress of the repair. I highly recommend them.",
+    "Michael C."
+   ]
+  ],
+  "rating": "4.6",
+  "rating_count": 74,
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "wrench"
+  ],
+  "gallery": [
+   [
+    "buys_van",
+    "On site"
+   ],
+   [
+    "buys_detector",
+    "Leak detection"
+   ],
+   [
+    "buys_team",
+    "Locating a leak"
+   ],
+   [
+    "buys_dig",
+    "Underground repair"
+   ],
+   [
+    "buys_wall",
+    "Leak repair"
+   ]
+  ],
+  "svc_img": {
+   "Geyser specialists": "p_heater",
+   "Leak detection": "buys_detector",
+   "Leaking shower floors": "buys_wall",
+   "Underground CCTV inspection": "buys_dig",
+   "Blocked drains": "p_drain",
+   "Kitchen & bathroom installations": "p_tap",
+   "Solar geysers & heat pumps": "p_solar"
+  },
+  "photo_src": "your Google listing (uploaded by Jaco Buys)",
+  "hero_img": "buys_van",
+  "hero_quote": [
+   "Had a burst geyser. Team was onsite within an hour to repair and replace. Anel was in constant contact with me. Great service.",
+   "Dirk D."
+  ]
+ },
+ {
+  "slug": "euroworx",
+  "name": "Euroworx",
+  "phone": "082 961 1096",
+  "tel": "+27829611096",
+  "wa": "27829611096",
+  "wa_text": "Hi Euroworx, I found you on your website. I'd like to book my car in. Make and model:",
+  "address": "60 Newton Street, Newton Park, Gqeberha",
+  "font": "Oswald",
+  "accent": "#d62b2b",
+  "dark": "#17191c",
+  "light": "#f2f3f5",
+  "kicker": "VW & Audi specialists · Newton Park",
+  "headline": "VW and Audi servicing, repairs and tuning",
+  "tagline": "Volkswagen and Audi servicing and repairs, software tuning, performance modifications and quality branded parts.",
+  "cta": "Book on WhatsApp",
+  "cta_short": "Book a service",
+  "chips": [
+   "VW & Audi specialists",
+   "Software tuning",
+   "Performance parts"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Tell us your model and what you're after, from a routine service to a full upgrade.",
+  "services": [
+   [
+    "Servicing & repairs",
+    "Services and repairs for Volkswagen and Audi."
+   ],
+   [
+    "Software tuning",
+    "Custom software tuning."
+   ],
+   [
+    "Performance modifications",
+    "Performance upgrades and quality branded parts."
+   ],
+   [
+    "Suspension",
+    "Coilovers and air suspension."
+   ]
+  ],
+  "hours_note": "Please confirm Saturday closing time.",
+  "hours": [
+   [
+    "Monday – Friday",
+    "8:00 – 17:00"
+   ],
+   [
+    "Saturday",
+    "9:00 – [confirm]"
+   ],
+   [
+    "Sunday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Book your VW or Audi in",
+  "final_p": "WhatsApp your model and what you need.",
+  "place_id": "ChIJ3043gnzReh4RQRb17C0lxww",
+  "faq": [
+   [
+    "Which cars do you work on?",
+    "We specialise in Volkswagen and Audi."
+   ],
+   [
+    "When are you open?",
+    "Monday to Friday 8:00–17:00 and Saturday mornings. Closed Sunday."
+   ],
+   [
+    "Do you do tuning and upgrades?",
+    "Yes: software tuning, performance modifications, quality branded parts and suspension."
+   ],
+   [
+    "How do I book my car in?",
+    "WhatsApp us your make, model and what you need."
+   ]
+  ],
+  "email": "Euroworxpe@gmail.com",
+  "facts": [
+   [
+    "VW & Audi specialists, servicing, repairs, tuning, performance parts, suspension, email, 60 Newton Street, 082 961 1096",
+    "their Facebook page",
+    "ok"
+   ],
+   [
+    "Mon–Fri 8–17, closed Sunday",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "Saturday closing time",
+    "Google says 2 AM, which looks like a typo",
+    "check"
+   ],
+   [
+    "Photos in “Our work” and on service cards",
+    "taken from your Google listing and Facebook page; cards marked “Example photo” are free stock photos to swap for your own",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your make, model and what you need",
+   "We confirm a booking",
+   "Drop your car off"
+  ],
+  "reviews": [
+   [
+    "Fantastic service! I can whole-heartedly recommend them. Trustworthy, reliable, efficient and knowledgeable. This will definitely be your go to once you've tried them. Super happy to find a decent, honest and affordable vehicle repair and maintenance service in Port Elizabeth. 5 Star!",
+    "Anneline D."
+   ],
+   [
+    "Amish and Team are the best in town. I didn't even panic when my car broke down as I was certain that my car would come back good as new which it did.",
+    "Nadia M."
+   ],
+   [
+    "Most honest and trustworthy vw/audi repairer in town",
+    "Sven O."
+   ]
+  ],
+  "rating": "4.6",
+  "rating_count": 38,
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "car"
+  ],
+  "gallery": [
+   [
+    "eu_workshop",
+    "Our workshop, 60 Newton Street"
+   ],
+   [
+    "eu_audi_bay",
+    "Audi in for service"
+   ],
+   [
+    "eu_rs3",
+    "Audi RS3"
+   ],
+   [
+    "eu_golf_bay",
+    "Golf in the bay"
+   ],
+   [
+    "eu_audi_open",
+    "Audi engine bay"
+   ],
+   [
+    "eu_golf_old",
+    "Classic VW"
+   ]
+  ],
+  "svc_img": {
+   "Servicing & repairs": "eu_audi_bay",
+   "Software tuning": "eu_engine",
+   "Performance modifications": "eu_rs3",
+   "Suspension": "a_tyre"
+  },
+  "photo_src": "your Google listing and Facebook page",
+  "hero_img": "eu_workshop",
+  "hero_quote": [
+   "Most honest and trustworthy vw/audi repairer in town",
+   "Sven O."
+  ]
+ },
+ {
+  "slug": "images-1",
+  "name": "Images 1",
+  "phone": "041 365 1491",
+  "tel": "+27413651491",
+  "wa": "27413651491",
+  "wa_text": "Hi Images 1, I found you on your website. I'd like to book an appointment.",
+  "address": "43 Newton Street, Newton Park, Gqeberha",
+  "font": "DM Serif Display",
+  "accent": "#6f8f7a",
+  "dark": "#243329",
+  "light": "#f1f5f2",
+  "kicker": "Hair salon · Newton Park",
+  "headline": "Cuts, colour and braiding in Newton Park",
+  "tagline": "Cuts, colour, braiding, weaves and treatments at 43 Newton Street, Newton Park.",
+  "cta": "Book an appointment",
+  "cta_short": "Book now",
+  "chips": [
+   "Hair salon",
+   "Closed Mondays",
+   "43 Newton Street"
+  ],
+  "svc_title": "Services",
+  "svc_sub": "Something for every hair type.",
+  "services": [
+   [
+    "Cuts & blow-dries",
+    "Wash, cut and blow-dry."
+   ],
+   [
+    "Colour, highlights & balayage",
+    "From highlights to full balayage."
+   ],
+   [
+    "Braiding & weaves",
+    "Braids, weaves and hair extensions."
+   ],
+   [
+    "Keratin & straightening",
+    "Keratin and permanent straightening."
+   ],
+   [
+    "Perms",
+    "Perms and curly cuts."
+   ],
+   [
+    "Children's cuts",
+    "Cuts for kids."
+   ],
+   [
+    "Hairdressing training",
+    "Ask about Images 1 Hair Academy."
+   ]
+  ],
+  "hours_note": "Closed Sundays and Mondays.",
+  "hours": [
+   [
+    "Tuesday – Friday",
+    "8:00 – 17:00"
+   ],
+   [
+    "Saturday",
+    "8:00 – 15:00"
+   ],
+   [
+    "Sunday – Monday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Time for some pampering?",
+  "final_p": "Send us a message to book your next visit.",
+  "place_id": "ChIJmRL4OnzReh4RateL0mjfvXE",
+  "faq": [
+   [
+    "When are you open?",
+    "Tuesday to Friday 8:00–17:00 and Saturday 8:00–15:00. Closed Sunday and Monday."
+   ],
+   [
+    "Where are you?",
+    "43 Newton Street, Newton Park, Gqeberha."
+   ],
+   [
+    "How do I book?",
+    "Call us or send a message with the service you'd like."
+   ],
+   [
+    "Do you offer hairdressing training?",
+    "Yes, ask us about Images 1 Hair Academy."
+   ]
+  ],
+  "email": "images1@axxess.co.za",
+  "facts": [
+   [
+    "Phone 041 365 1491, email, 43 Newton Street",
+    "their Facebook page",
+    "ok"
+   ],
+   [
+    "Street name",
+    "Google listing and Fresha listing say Newton Avenue; Facebook says Newton Street",
+    "check"
+   ],
+   [
+    "Hours Tue–Fri 8–17, Sat 8–15, closed Sun–Mon",
+    "Google listing (an older directory lists different hours)",
+    "check"
+   ],
+   [
+    "Services",
+    "Fresha listing",
+    "ok"
+   ],
+   [
+    "Whether the landline has WhatsApp",
+    "not stated",
+    "check"
+   ],
+   [
+    "Hair Academy",
+    "a Google review from a year ago mentions students training there",
+    "check"
+   ],
+   [
+    "Photos in “Our work” and on service cards",
+    "taken from your Facebook page; cards marked “Example photo” are free stock photos to swap for your own",
+    "check"
+   ]
+  ],
+  "steps": [
+   "Call or message with the service you'd like",
+   "We confirm your time",
+   "Come in and enjoy"
+  ],
+  "reviews": [
+   [
+    "I had an amazing experience at Images! My stylist, Tay, was incredibly efficient and cut my hair beautifully. I got a wash, relaxing massage, cut, coffee, and a blowout all within my lunch hour. The whole team was friendly yet professional. Highly recommend!",
+    "Zhane"
+   ],
+   [
+    "The best salon in Pe hands down. The staff were so warm and welcoming. I had my hair washed and trimmed. The head massage was to die for. I'm definitely coming back on a weekly basis. Tanya was absolutely amazing and such a beautiful soul. Happy customer over here.",
+    "Shalom K."
+   ],
+   [
+    "Images is definitely one of the best salons in the bay. They are so professional and treat you like you are the only client they have for the day. I loved my hair. And, their pricing is actually really affordable with amazing results.",
+    "Renata G."
+   ]
+  ],
+  "rating": "4.7",
+  "rating_count": 164,
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "scissors"
+  ],
+  "gallery": [
+   [
+    "im_waves",
+    "Balayage"
+   ],
+   [
+    "im_blonde",
+    "Blonde"
+   ],
+   [
+    "im_waves2",
+    "Soft waves"
+   ],
+   [
+    "im_red",
+    "Short colour"
+   ],
+   [
+    "im_bride",
+    "Bridal"
+   ],
+   [
+    "im_long",
+    "Long layers"
+   ]
+  ],
+  "svc_img": {
+   "Cuts & blow-dries": "im_long",
+   "Colour, highlights & balayage": "im_waves",
+   "Braiding & weaves": "s_braid",
+   "Keratin & straightening": "im_blonde",
+   "Perms": "s_curl",
+   "Hairdressing training": "s_updo",
+   "Children's cuts": "s_kids"
+  },
+  "photo_src": "your Facebook page",
+  "hero_img": "im_waves",
+  "hero_quote": [
+   "The best salon in Pe hands down. …",
+   "Shalom K."
+  ]
+ },
+ {
+  "slug": "gerald-schmidt-plumbers",
+  "name": "Gerald Schmidt Plumbers",
+  "phone": "082 789 6848",
+  "tel": "+27827896848",
+  "wa": "27827896848",
+  "wa_text": "Hi Gerald Schmidt Plumbers, I found you on your website. I need a plumber. My address is:",
+  "address": "34 Abelia Cres, Sunridge Park, Gqeberha",
+  "font": "Archivo",
+  "accent": "#2f80ed",
+  "dark": "#0e2350",
+  "light": "#eef3fb",
+  "kicker": "Est. 1980 · 24-hour service",
+  "headline": "Reliable plumbers in Gqeberha since 1980.",
+  "tagline": "Maintenance, repairs, installations, alterations, grease traps and general plumbing, with a 24-hour standby number for emergencies.",
+  "cta": "WhatsApp us now",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Since 1980",
+   "24-hour standby",
+   "Homes & businesses",
+   "Grease traps"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Everything plumbing, from emergencies to planned work.",
+  "services": [
+   [
+    "24-hour emergencies",
+    "Burst pipes and leaks, on our 24/7 standby number."
+   ],
+   [
+    "Repairs",
+    "Leaks, taps, toilets and pipes fixed."
+   ],
+   [
+    "Installations",
+    "New plumbing installed properly."
+   ],
+   [
+    "Alterations",
+    "Plumbing changes for renovations and extensions."
+   ],
+   [
+    "Grease traps",
+    "Grease trap cleaning and maintenance."
+   ],
+   [
+    "Maintenance",
+    "Planned plumbing maintenance for homes and businesses."
+   ]
+  ],
+  "svc_img": {
+   "24-hour emergencies": "p_tap",
+   "Repairs": "p_cabinet",
+   "Installations": "p_heater",
+   "Alterations": "p_tap",
+   "Grease traps": "p_drain",
+   "Maintenance": "p_drain"
+  },
+  "hours_note": "Office hours on weekdays, and a standby number around the clock.",
+  "hours": [
+   [
+    "Office (041 365 4634)",
+    "Mon – Fri, 8:00 – 17:00"
+   ],
+   [
+    "Standby (082 789 6848)",
+    "24 hours, 7 days"
+   ]
+  ],
+  "final_h": "Plumbing problem right now?",
+  "final_p": "Send us a WhatsApp with your address and a photo of the problem.",
+  "place_id": "ChIJi0zezYHReh4Rh_Idf_wndsg",
+  "email": "gschmidtplumbers@telkomsa.net",
+  "extra_contact": "Office: 041 365 4634 (Mon – Fri, 8:00 – 17:00)",
+  "faq": [
+   [
+    "Is there someone available after hours?",
+    "Yes. Our standby number, 082 789 6848, is available 24/7."
+   ],
+   [
+    "When is the office open?",
+    "Monday to Friday, 8:00 to 17:00, on 041 365 4634."
+   ],
+   [
+    "What kind of work do you do?",
+    "Maintenance, repairs, installations, alterations, grease traps and general plumbing."
+   ],
+   [
+    "How long have you been going?",
+    "Since 1980."
+   ]
+  ],
+  "facts": [
+   [
+    "Office 041 365 4634 (Mon–Fri 8–5), standby 082 789 6848 (24/7), services, established 1980",
+    "their Facebook page",
+    "ok"
+   ],
+   [
+    "34 Abelia Cres, Sunridge Park; open 24 hours; 4.3 stars from 22 reviews",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "Email gschmidtplumbers@telkomsa.net",
+    "Brabys listing",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your address and a photo of the problem",
+   "We confirm when we can be there",
+   "We fix it"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "wrench"
+  ],
+  "reviews": [
+   [
+    "Excellent service and always with a smile. Service is efficient and they are reliable",
+    "Chantel D."
+   ],
+   [
+    "Brandon, Jason and the team really know what they doing. Great and efficient service always!",
+    "Anthony F."
+   ],
+   [
+    "If you are looking for honest professional plumbers look no further always willing to help in emergencies.",
+    "Vernon G."
+   ]
+  ],
+  "rating": "4.3",
+  "rating_count": 22,
+  "gallery": [],
+  "hero_img": "gs_poster",
+  "hero_quote": [
+   "Excellent service and always with a smile. Service is efficient and they are reliable",
+   "Chantel D."
+  ],
+  "photo_src": "their Facebook page"
+ },
+ {
+  "slug": "electranet-electrical",
+  "name": "Electranet Electrical Services",
+  "phone": "082 659 1691",
+  "tel": "+27826591691",
+  "wa": "27826591691",
+  "wa_text": "Hi Hendrik, I found you on your website. I need an electrician. My address is:",
+  "address": "10 Swift Ave, Greenshields Park, Gqeberha",
+  "font": "Archivo",
+  "accent": "#39d353",
+  "dark": "#08130b",
+  "light": "#eef8f0",
+  "kicker": "Hendrik Laufs · Residential & commercial",
+  "headline": "Your residential & commercial wiring, plus solar that saves.",
+  "tagline": "New installations, solar and generator installations, COC testing and repairs, fault finding, electric fencing and maintenance across Gqeberha.",
+  "cta": "WhatsApp Hendrik",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Solar & generators",
+   "COC testing",
+   "Fault finding",
+   "Electric fencing"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Residential and commercial, across Gqeberha.",
+  "services": [
+   [
+    "Solar & generator installations",
+    "Solar systems and backup power, installed and set up."
+   ],
+   [
+    "Inverters & batteries",
+    "Backup power with inverter and battery systems."
+   ],
+   [
+    "New installations",
+    "Wiring for new builds, extensions and alterations."
+   ],
+   [
+    "COC testing & repairs",
+    "Certificates of Compliance, with repairs where needed."
+   ],
+   [
+    "Fault finding",
+    "Tripping, dead plugs and faults traced and fixed."
+   ],
+   [
+    "Electric fencing",
+    "Electric fence installations and repairs."
+   ]
+  ],
+  "svc_img": {
+   "Solar & generator installations": "el_solar_crew",
+   "Inverters & batteries": "el_inverter",
+   "New installations": "s_e_db",
+   "COC testing & repairs": "s_e_test",
+   "Fault finding": "s_e_test",
+   "Electric fencing": "s_e_fence"
+  },
+  "hours_note": "Our listing shows us open 24 hours.",
+  "hours": [
+   [
+    "Monday – Sunday",
+    "Open 24 hours"
+   ]
+  ],
+  "final_h": "Electrical problem or planning solar?",
+  "final_p": "Send Hendrik a WhatsApp with your address and what you need.",
+  "place_id": "ChIJ665xowLSeh4R4KAtHRJbRbU",
+  "email": "electranet.electrical@gmail.com",
+  "logo": "electranet-logo.png",
+  "faq": [
+   [
+    "Do you do solar?",
+    "Yes, solar and generator installations, for homes and businesses."
+   ],
+   [
+    "Can you issue a COC?",
+    "Yes, we do COC testing and repairs."
+   ],
+   [
+    "Do you install electric fences?",
+    "Yes, electric fencing installations and repairs."
+   ],
+   [
+    "Who will I deal with?",
+    "Hendrik Laufs, the owner."
+   ]
+  ],
+  "facts": [
+   [
+    "Services, 082 659 1691, email electranet.electrical@gmail.com, \"excellence, honesty & reliability\", logo, job photos",
+    "their Facebook page",
+    "ok"
+   ],
+   [
+    "10 Swift Ave, Greenshields Park; open 24 hours; 4.5 stars from 11 reviews",
+    "Google listing",
+    "ok"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your address and what you need",
+   "Hendrik confirms when he can come",
+   "The job gets done properly"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Absolutely fantastic! Great customer service! Hendrik is just fantastic! Fast affordable and great workmanship! I would highly recommend Electranet!",
+    "Roxzanne M."
+   ],
+   [
+    "I have been using Hendrik for the past 3 years from replacing my DB board, fitting new power points, aircons, upgrading LED lights, jaquzzi basically all electrical installations with every alteration.",
+    "Dave F."
+   ],
+   [
+    "Knowledgable, reliable and pleasure to work with .... he is not too big to help the little guy",
+    "Erik M."
+   ]
+  ],
+  "rating": "4.5",
+  "rating_count": 11,
+  "gallery": [
+   [
+    "el_solar_crew",
+    "Solar installation"
+   ],
+   [
+    "el_solar_pole",
+    "Solar installation"
+   ],
+   [
+    "el_solar_field",
+    "Solar carport"
+   ],
+   [
+    "el_inverter",
+    "Inverter control panel"
+   ],
+   [
+    "el_rooftop",
+    "Solar panels"
+   ]
+  ],
+  "hero_img": "el_solar_crew",
+  "hero_quote": [
+   "Absolutely fantastic! Great customer service! Hendrik is just fantastic! …",
+   "Roxzanne M."
+  ],
+  "photo_src": "their Facebook page"
+ },
+ {
+  "slug": "ag-products-wholesalers",
+  "name": "AG Products Wholesalers",
+  "phone": "041 001 0548",
+  "tel": "+27410010548",
+  "wa": "27790277700",
+  "wa_text": "Hi AG Products, I found you on your website. I'd like a quote for:",
+  "address": "12 4th Ave, Newton Park, Gqeberha",
+  "font": "Archivo",
+  "accent": "#f26a21",
+  "dark": "#1c1c1c",
+  "light": "#fff3ec",
+  "kicker": "Electrical & hardware wholesaler · Newton Park",
+  "headline": "Your one stop wholesale partner.",
+  "tagline": "Electrical, hardware, lighting, tools, plumbing and building supplies at trade prices. Built for business. Backed by service.",
+  "cta": "WhatsApp for a quote",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Trade prices",
+   "Wide range in stock",
+   "Electrical & hardware",
+   "Quick service"
+  ],
+  "svc_title": "What we stock",
+  "svc_sub": "Everything you need, all in one place.",
+  "services": [
+   [
+    "Electrical",
+    "Cable, plugs, sockets, switches, DB boards and breakers."
+   ],
+   [
+    "Lighting",
+    "Floodlights, LED bulbs and lighting solutions."
+   ],
+   [
+    "Hardware & fixings",
+    "Nails, screws, fixings and fasteners."
+   ],
+   [
+    "Paint & adhesives",
+    "Brushes, paint accessories, silicone, glue and tapes."
+   ],
+   [
+    "Tools",
+    "Hand tools for every job."
+   ],
+   [
+    "Plumbing & building supplies",
+    "Plumbing and building supplies for the trade."
+   ]
+  ],
+  "svc_img": {
+   "Electrical": "ag_electrical",
+   "Lighting": "ag_lighting",
+   "Hardware & fixings": "ag_hardware",
+   "Paint & adhesives": "ag_paint"
+  },
+  "price_rows": [
+   [
+    "Electrical",
+    "WhatsApp for trade price"
+   ],
+   [
+    "Lighting",
+    "WhatsApp for trade price"
+   ],
+   [
+    "Hardware & fixings",
+    "WhatsApp for trade price"
+   ],
+   [
+    "Paint & adhesives",
+    "WhatsApp for trade price"
+   ],
+   [
+    "Tools",
+    "WhatsApp for trade price"
+   ],
+   [
+    "Plumbing & building supplies",
+    "WhatsApp for trade price"
+   ]
+  ],
+  "prices_sub": "Trade prices on everything. Send us your list on WhatsApp and we'll quote you.",
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Thursday",
+    "7:00 – 16:30"
+   ],
+   [
+    "Friday",
+    "7:00 – 15:30"
+   ],
+   [
+    "Saturday & Sunday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Need stock for your next job?",
+  "final_p": "Send us your list on WhatsApp and we'll get back to you with trade prices.",
+  "place_id": "ChIJL344i6HReh4RlP5o5ms37Ys",
+  "email": "agproductsptyltd@outlook.com",
+  "extra_contact": "WhatsApp 079 027 7700",
+  "logo": "ag-logo.png",
+  "faq": [
+   [
+    "Where are you?",
+    "12 4th Avenue, Newton Park, Gqeberha."
+   ],
+   [
+    "What are your hours?",
+    "Monday to Thursday 7:00 – 16:30, Friday 7:00 – 15:30. Closed weekends."
+   ],
+   [
+    "How do I get a price?",
+    "Send your list to 079 027 7700 on WhatsApp and we'll quote you trade prices."
+   ]
+  ],
+  "facts": [
+   [
+    "Address, 079 027 7700, agproductsptyltd@outlook.com, 'Your one stop wholesale partner', 'Trade only' and product categories, photos",
+    "their Facebook page and poster",
+    "ok"
+   ],
+   [
+    "041 001 0548, hours Mon–Thu 7:00–16:30 and Fri 7:00–15:30, 5.0 stars from 4 reviews",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "Card payments accepted",
+    "Google search summary",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp us your list",
+   "We confirm stock and trade prices",
+   "Collect from 12 4th Ave, Newton Park"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Affordable, reliable and professional",
+    "Tino Telecoms"
+   ],
+   [
+    "Great prices, friendly and helpfull staff, even got some free items!",
+    "Zane J."
+   ]
+  ],
+  "rating": "5.0",
+  "rating_count": 4,
+  "gallery": [
+   [
+    "ag_shop",
+    "Our store, 12 4th Ave, Newton Park"
+   ],
+   [
+    "ag_poster",
+    "Everything you need, all in one place"
+   ],
+   [
+    "ag_electrical",
+    "Electrical, lighting and fixings in stock"
+   ],
+   [
+    "ag_paint",
+    "Paint, silicone and adhesives"
+   ]
+  ],
+  "hero_img": "ag_shop",
+  "hero_quote": [
+   "Great prices, friendly and helpfull staff, even got some free items!",
+   "Zane J."
+  ],
+  "photo_src": "their Facebook page"
+ },
+ {
+  "slug": "mr-wheels-tyre-towing",
+  "name": "Mr Wheels Tyre And Towing Services",
+  "phone": "072 281 4786",
+  "tel": "+27722814786",
+  "wa": "27722814786",
+  "wa_text": "Hi Mr Wheels, I found you on your website. I need help with:",
+  "address": "3 Antelope Rd, Jarman, Gqeberha",
+  "font": "Archivo",
+  "accent": "#e11d2e",
+  "dark": "#141414",
+  "light": "#fdeeee",
+  "kicker": "Tyres & towing · Insurance approved",
+  "headline": "Stuck with a flat or a breakdown? We'll come to you.",
+  "tagline": "Tyre and towing solutions for local and long-distance motorists, including insurance-approved towing. Our towing line is always open.",
+  "cta": "WhatsApp for help now",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Towing always open",
+   "Insurance approved",
+   "Tyres & tyre fixes",
+   "Open Sundays"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Reliable roadside support when you need it.",
+  "services": [
+   [
+    "Towing",
+    "Local and long-distance towing, with an insurance-approved towing service."
+   ],
+   [
+    "Tyres",
+    "Tyres, tyre fixes and swaps, done quickly."
+   ],
+   [
+    "Roadside assistance",
+    "Help on the road when your vehicle lets you down."
+   ]
+  ],
+  "svc_img": {
+   "Towing": "mw_tow",
+   "Tyres": "a_tyre",
+   "Roadside assistance": "mw_bakkies"
+  },
+  "hours_note": "Tyre shop hours from our Google listing. Towing: always open.",
+  "hours": [
+   [
+    "Monday – Friday",
+    "8:00 – 18:00"
+   ],
+   [
+    "Saturday",
+    "8:00 – 17:00"
+   ],
+   [
+    "Sunday",
+    "9:00 – 13:00"
+   ],
+   [
+    "Towing",
+    "Always open"
+   ]
+  ],
+  "final_h": "Flat tyre or need a tow?",
+  "final_p": "Send us a WhatsApp with where you are and what you need.",
+  "place_id": "ChIJsUnAB9jReh4RoVz-rIVyt1k",
+  "email": "towingservicemrwheels@gmail.com",
+  "extra_contact": "Tyre shop 078 741 8419",
+  "faq": [
+   [
+    "Are you open on Sundays?",
+    "Yes, the tyre shop is open Sunday 9:00 – 13:00, and towing is always open."
+   ],
+   [
+    "Are you insurance approved?",
+    "Yes, we're an insurance-approved towing service."
+   ],
+   [
+    "Do you do long-distance towing?",
+    "Yes, local and long-distance."
+   ]
+  ],
+  "facts": [
+   [
+    "072 281 4786 with WhatsApp, towingservicemrwheels@gmail.com, 'insurance approved towing', always open",
+    "their Facebook page",
+    "ok"
+   ],
+   [
+    "078 741 8419, hours, 4.6 stars from 166 reviews, photos",
+    "Google listing",
+    "ok"
+   ]
+  ],
+  "steps": [
+   "WhatsApp where you are and what you need",
+   "We confirm and head out",
+   "You're back on the road"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Above and beyond service with excellent pricing. AND open on a Sunday. Greatly impressed",
+    "Mandy B."
+   ],
+   [
+    "We had a quick stop with a missions team late on a Saturday afternoon and needed an urgent tyre fix and swop as the team had to leave early the Monday morning.\nThey helped us as soon as we stopped.\nPrice was amazing and service great.",
+    "Juan R."
+   ],
+   [
+    "Such a helpful towing service while visiting family overseas! Happy to recommend them, fast, reliable and honest. Thank you so much Leolin!",
+    "Erin S."
+   ]
+  ],
+  "rating": "4.6",
+  "rating_count": 166,
+  "gallery": [
+   [
+    "mw_bakkies",
+    "Our vehicles"
+   ],
+   [
+    "mw_tow",
+    "Our tow truck on a job"
+   ]
+  ],
+  "hero_img": "mw_tow",
+  "hero_quote": [
+   "Above and beyond service with excellent pricing. AND open on a Sunday. Greatly impressed",
+   "Mandy B."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "kl-waterproofing",
+  "name": "KL Waterproofing",
+  "phone": "076 168 4926",
+  "tel": "+27761684926",
+  "wa": "27761684926",
+  "wa_text": "Hi Kobus, I found you on your website. I'd like a quote for waterproofing. My address is:",
+  "address": "63 Crawford St, Gqeberha",
+  "font": "Archivo",
+  "accent": "#0ea5c6",
+  "dark": "#0b1f2a",
+  "light": "#e8f7fb",
+  "kicker": "Kobus · Residential & commercial waterproofing",
+  "headline": "Leaking roof? Get it sorted properly.",
+  "tagline": "Waterproofing for homes and businesses in Gqeberha, Despatch, Uitenhage and surrounding areas. Free advice and free quotes.",
+  "cta": "WhatsApp Kobus for a free quote",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Free quotes",
+   "Free advice",
+   "Residential & commercial",
+   "No job too small"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "We advise on the best product for your budget and your needs.",
+  "services": [
+   [
+    "Roof waterproofing",
+    "Leaking roofs sealed with quality products."
+   ],
+   [
+    "Balconies & flat roofs",
+    "Waterproofing for balconies, decks and flat roofs."
+   ],
+   [
+    "Roof cleaning & prep",
+    "Roofs cleaned and prepared before treatment."
+   ]
+  ],
+  "svc_img": {
+   "Roof waterproofing": "kl_silver",
+   "Balconies & flat roofs": "kl_balcony",
+   "Roof cleaning & prep": "kl_roofwash"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Friday",
+    "7:00 – 18:00"
+   ],
+   [
+    "Saturday",
+    "8:00 – 14:00"
+   ],
+   [
+    "Sunday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Got a leak?",
+  "final_p": "Send Kobus a WhatsApp with your address and a photo of the problem.",
+  "place_id": "ChIJIVTjdrtN9h4RGhH1JwYijDY",
+  "email": "klwaterproofing@gmail.com",
+  "faq": [
+   [
+    "Is the quote free?",
+    "Yes, free advice and free quotes."
+   ],
+   [
+    "Which areas do you cover?",
+    "Gqeberha (Port Elizabeth), Despatch, Uitenhage and surrounding areas."
+   ],
+   [
+    "Do you do small jobs?",
+    "Yes. No project is too small or too large."
+   ]
+  ],
+  "facts": [
+   [
+    "Kobus 076 168 4926, klwaterproofing@gmail.com, services, areas, free quotes",
+    "their website (klroofing.wixsite.com)",
+    "ok"
+   ],
+   [
+    "63 Crawford St, hours, 4.8 stars from 29 reviews, WhatsApp link, photos",
+    "Google listing",
+    "ok"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your address and a photo",
+   "Kobus gives you a free quote",
+   "Your leak gets sorted"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "I can highly recommend KL Waterproofing . Despite being a small job , Kobus's service was prompt , professional , reasonably priced and highly effective .\nThanks Kobus , much appreciated !",
+    "Anthony A."
+   ],
+   [
+    "Quick and no-nonsense evaluation and repair. This past weeks weather attest to KL Waterproofing's excellent work. Can recommend them 100%",
+    "Machiel V."
+   ],
+   [
+    "Extremely happy with the workmanship and professionalism of KL Waterproofing at a reasonable price. Thank you Kobus for sorting out the leak in my garage. Highly recommended!!!",
+    "Faisal S."
+   ]
+  ],
+  "rating": "4.8",
+  "rating_count": 29,
+  "gallery": [
+   [
+    "kl_silver",
+    "Roof waterproofing"
+   ],
+   [
+    "kl_balcony",
+    "Balcony waterproofing"
+   ],
+   [
+    "kl_roofwash",
+    "Roof cleaning"
+   ]
+  ],
+  "hero_img": "kl_silver",
+  "hero_quote": [
+   "Quick and no-nonsense evaluation and repair. … Can recommend them 100%",
+   "Machiel V."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "crystal-air-solutions",
+  "name": "Crystal Air Solutions",
+  "phone": "082 875 6321",
+  "tel": "+27828756321",
+  "wa": "27828756321",
+  "wa_text": "Hi Steven, I found you on your website. I'd like a quote for an aircon. My address is:",
+  "address": "11 Surrey St, Kabega Park, Gqeberha",
+  "font": "Archivo",
+  "accent": "#1d8fe1",
+  "dark": "#0a1a2b",
+  "light": "#eaf4fd",
+  "kicker": "Steven · Air conditioning",
+  "headline": "Aircon installed properly, with no mess.",
+  "tagline": "Air conditioning installations, service and repairs in Gqeberha and surrounds.",
+  "cta": "WhatsApp Steven",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Installations",
+   "Service & repairs",
+   "Heat pumps",
+   "Homes & businesses"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Installed quickly, neatly and on schedule.",
+  "services": [
+   [
+    "Aircon installations",
+    "New aircon units installed in homes and businesses."
+   ],
+   [
+    "Service & repairs",
+    "Faults found and fixed, units serviced."
+   ],
+   [
+    "Heat pumps",
+    "Heat pump installations."
+   ]
+  ],
+  "svc_img": {
+   "Aircon installations": "ca_indoor",
+   "Service & repairs": "ca_outdoor"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Thursday",
+    "8:00 – 17:00"
+   ],
+   [
+    "Friday",
+    "8:00 – 16:00"
+   ],
+   [
+    "Saturday & Sunday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Need an aircon installed or fixed?",
+  "final_p": "Send Steven a WhatsApp with your address and what you need.",
+  "place_id": "ChIJrdRqDMDQeh4R9yqtQEUMm-g",
+  "email": "info@crystalair.co.za",
+  "faq": [
+   [
+    "Do you install heat pumps?",
+    "Yes, we install heat pumps as well as aircons."
+   ],
+   [
+    "Do you repair aircons?",
+    "Yes, we find and fix faults and service units."
+   ],
+   [
+    "Who will I deal with?",
+    "Steven and his team."
+   ]
+  ],
+  "facts": [
+   [
+    "082 875 6321 ('Call Steven'), info@crystalair.co.za",
+    "their website crystalair.co.za",
+    "ok"
+   ],
+   [
+    "11 Surrey St, hours, 4.7 stars from 25 reviews, photos, heat pumps (from reviews)",
+    "Google listing",
+    "ok"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your address and what you need",
+   "Steven confirms a time",
+   "It's installed or fixed"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Best in the business. We have had Steven and his team install units in both our flat and now our new home and he always takes pride in his workmanship. No mess and always great service, cannot recommend Crystal Air Solutions enough. Thank you!",
+    "Ross C."
+   ],
+   [
+    "Over the last 10+ years, I've had three air-conditioners and a heat-pump installed by Steven and his team. All were installed quickly and efficiently, on schedule and have operated exactly as intended. I have received honest, professional service over the years and can highly recommend Crystal Air Solutions.",
+    "Roger M."
+   ],
+   [
+    "Hi Steven. Words cannot express our gratitude for your excellent workmanship, professionalism and friendly demeanor. You and your team are a true credit to your profession. I will recommend your company to anybody that values the best. Thank you again for the excellent service.",
+    "Mark D."
+   ]
+  ],
+  "rating": "4.7",
+  "rating_count": 25,
+  "gallery": [
+   [
+    "ca_indoor",
+    "Aircon installation"
+   ],
+   [
+    "ca_outdoor",
+    "Outdoor unit installation"
+   ]
+  ],
+  "hero_img": "ca_indoor",
+  "hero_quote": [
+   "Best in the business. … No mess and always great service",
+   "Ross C."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "superior-roofing",
+  "name": "Superior Roofing & Waterproofing",
+  "phone": "082 778 8554",
+  "tel": "+27827788554",
+  "wa": "27827788554",
+  "wa_text": "Hi Brendan, I found you on your website. I'd like a quote for my roof. My address is:",
+  "address": "19 Summit Ave, Brymore, Gqeberha",
+  "font": "Archivo",
+  "accent": "#2563eb",
+  "dark": "#0f172a",
+  "light": "#eef3fe",
+  "kicker": "Brendan · Roofing & waterproofing",
+  "headline": "New roofs, roof repairs and waterproofing, done right.",
+  "tagline": "Roof replacements, repairs and waterproofing for homes in Gqeberha, from quote to finished roof.",
+  "cta": "WhatsApp Brendan for a quote",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "New roofs",
+   "Roof repairs",
+   "Waterproofing",
+   "Free quotes"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Quality work, from coming out to quote to the finished roof.",
+  "services": [
+   [
+    "New roofs",
+    "Roof replacements with new sheeting."
+   ],
+   [
+    "Roof repairs",
+    "Leaks and damage repaired."
+   ],
+   [
+    "Waterproofing",
+    "Balconies and flat roofs waterproofed."
+   ]
+  ],
+  "svc_img": {
+   "New roofs": "sr_roof",
+   "Roof repairs": "sr_house",
+   "Waterproofing": "sr_balcony"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Friday",
+    "7:00 – 17:00"
+   ],
+   [
+    "Saturday & Sunday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Roof leaking or due for replacement?",
+  "final_p": "Send Brendan a WhatsApp with your address and a photo of the roof.",
+  "place_id": "ChIJFSN70CnReh4RHIOScfX5SSQ",
+  "email": "",
+  "faq": [
+   [
+    "Do you give quotes?",
+    "Yes, we come out to quote."
+   ],
+   [
+    "Do you do waterproofing too?",
+    "Yes, balconies and flat roofs as well as roofing."
+   ],
+   [
+    "Who will I deal with?",
+    "Brendan, the owner, and his team."
+   ]
+  ],
+  "facts": [
+   [
+    "082 778 8554, 19 Summit Ave Brymore, hours, 4.5 stars from 11 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 082 778 8554 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your address and a photo",
+   "Brendan comes out to quote",
+   "Your roof gets done"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "We had such good service from Brendan and his team. From coming out to give a quote, to finishing of our new roof. Their work is of such amazing quality. Thank you so much for doing such an amazing job.",
+    "Charmain G."
+   ],
+   [
+    "Superior Roofing's service exceeded our expectations. Their workmanship and product quality is outstanding. They are professional and the staff are well skilled. I highly recommend Superior Roofing's and Waterproofing.",
+    "Elise M."
+   ],
+   [
+    "Brendan can always count on you !\nThanks once again for excellent service and getting the job done!",
+    "Russell B."
+   ]
+  ],
+  "rating": "4.5",
+  "rating_count": 11,
+  "gallery": [
+   [
+    "sr_roof",
+    "New roof"
+   ],
+   [
+    "sr_house",
+    "Roof replacement"
+   ],
+   [
+    "sr_balcony",
+    "Balcony waterproofing"
+   ]
+  ],
+  "hero_img": "sr_roof",
+  "hero_quote": [
+   "Their work is of such amazing quality.",
+   "Charmain G."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "bv-electrical",
+  "name": "BV Electrical",
+  "phone": "082 637 9573",
+  "tel": "+27826379573",
+  "wa": "27826379573",
+  "wa_text": "Hi Benjamin, I found you on your website. I need an electrician for:",
+  "address": "57 Webber St, South End, Gqeberha",
+  "font": "Archivo",
+  "accent": "#f59e0b",
+  "dark": "#1c1917",
+  "light": "#fef6e7",
+  "kicker": "Benjamin · Electrician in Gqeberha",
+  "headline": "Electrical work done properly, the first time.",
+  "tagline": "Generator changeovers, inverters, lights and electrical repairs for homes and businesses in Gqeberha.",
+  "cta": "WhatsApp Benjamin",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Changeovers & inverters",
+   "Lights & downlights",
+   "Electrical repairs",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Real work from our Google listing.",
+  "services": [
+   [
+    "Changeovers & inverters",
+    "Generator changeover switches and inverter installs."
+   ],
+   [
+    "Lights & downlights",
+    "New lights and downlights fitted neatly."
+   ],
+   [
+    "Electrical repairs",
+    "Faults found and fixed around the home."
+   ]
+  ],
+  "svc_img": {
+   "Changeovers & inverters": "bv_inverter",
+   "Lights & downlights": "bv_lights",
+   "Electrical repairs": "bv_ceiling"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Sunday",
+    "7:00 – 17:00"
+   ]
+  ],
+  "final_h": "Need an electrician?",
+  "final_p": "Send Benjamin a WhatsApp with what needs doing and a photo.",
+  "place_id": "ChIJIerL4ZPTeh4RVORfE-WIOZQ",
+  "email": "",
+  "faq": [
+   [
+    "Who will do the work?",
+    "Benjamin, the owner of BV Electrical."
+   ],
+   [
+    "Do you do generator changeovers?",
+    "Yes, generator changeover switches and inverters."
+   ],
+   [
+    "Which areas?",
+    "Gqeberha and surrounds."
+   ]
+  ],
+  "facts": [
+   [
+    "082 637 9573, 57 Webber St, South End, Gqeberha, hours, 5.0 stars from 66 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 082 637 9573 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp what needs doing",
+   "Benjamin comes out",
+   "Job done properly"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "BV Electrical (Benjamin) was incredibly responsive from the first phone call when we needed help installing a generator changeover switch at my parents’ house. He followed up the very next day with an extremely professional installation and excellent service.",
+    "Michael D."
+   ],
+   [
+    "Benjamin was very efficient and professional while carrying out the requested work. Very happy customer and would definitely recommend him for any electrical work needing to be around the home.",
+    "Krista O."
+   ],
+   [
+    "Benjamin knows what he's doing. Thank you for your prompt and efficient service.",
+    "Anton J."
+   ]
+  ],
+  "rating": "5.0",
+  "rating_count": 66,
+  "gallery": [
+   [
+    "bv_inverter",
+    "Inverter install"
+   ],
+   [
+    "bv_lights",
+    "Lighting job"
+   ],
+   [
+    "bv_ceiling",
+    "Downlights"
+   ]
+  ],
+  "hero_img": "bv_inverter",
+  "hero_quote": [
+   "Benjamin knows what he's doing.",
+   "Anton J."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "ultimate-hair-beauty",
+  "name": "Ultimate Hair and Beauty",
+  "phone": "081 530 2973",
+  "tel": "+27815302973",
+  "wa": "27815302973",
+  "wa_text": "Hi, I found you on your website. I'd like to book an appointment for:",
+  "address": "Shop 50B, Main Rd, Walmer, Gqeberha",
+  "font": "Playfair Display",
+  "accent": "#0f9b9b",
+  "dark": "#0f2a2a",
+  "light": "#e8f6f6",
+  "kicker": "Hair salon · Walmer",
+  "headline": "Leave with hair you love.",
+  "tagline": "Cuts, styling and colour in Walmer, from a friendly and knowledgeable team.",
+  "cta": "WhatsApp to book",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Cuts & styling",
+   "Colour",
+   "Hair care",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Real work from our Google listing.",
+  "services": [
+   [
+    "Cuts & styling",
+    "Cuts and styles for the whole family."
+   ],
+   [
+    "Colour",
+    "From subtle colour to bold transformations."
+   ],
+   [
+    "Hair care",
+    "Salon treatments and take-home products."
+   ]
+  ],
+  "svc_img": {
+   "Cuts & styling": "ul_salon",
+   "Colour": "ul_colour",
+   "Hair care": "ul_products"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Friday",
+    "8:00 – 18:00"
+   ],
+   [
+    "Saturday",
+    "8:00 – 17:00"
+   ],
+   [
+    "Sunday",
+    "9:00 – 14:00"
+   ]
+  ],
+  "final_h": "Ready for a new look?",
+  "final_p": "Send us a WhatsApp to book your appointment.",
+  "place_id": "ChIJJSA_ufPReh4R-J8yW2jzreQ",
+  "email": "",
+  "faq": [
+   [
+    "Do you do kids' cuts?",
+    "Yes, the whole family is welcome."
+   ],
+   [
+    "Are you open on Sundays?",
+    "Yes, 9:00 to 14:00."
+   ],
+   [
+    "Where are you?",
+    "Shop 50B, Main Rd, Walmer."
+   ]
+  ],
+  "facts": [
+   [
+    "081 530 2973, Shop 50B, Main Rd, Walmer, Gqeberha, hours, 4.4 stars from 152 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 081 530 2973 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp to book",
+   "Come in for your appointment",
+   "Leave loving your hair"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Myself and my 2 daughters visited this lovely salon today while visiting from the UK. All 3 of us were made to feel so welcome and we were really happy with our cuts and styles. Such friendly and knowledgeable staff. Highly recommend 😊",
+    "Alison F."
+   ],
+   [
+    "Service was amazing and everyone so friendly. Celeste did am excellent job transforming my dull hair. Very happy!",
+    "Cheryl-Llynne B."
+   ],
+   [
+    "Andrea is amazing, she did a very good job with my sons hair",
+    "Pausy W."
+   ]
+  ],
+  "rating": "4.4",
+  "rating_count": 152,
+  "gallery": [
+   [
+    "ul_salon",
+    "Our salon"
+   ],
+   [
+    "ul_colour",
+    "Colour"
+   ],
+   [
+    "ul_salon2",
+    "Inside the salon"
+   ]
+  ],
+  "hero_img": "ul_salon",
+  "hero_quote": [
+   "Such friendly and knowledgeable staff.",
+   "Alison F."
+  ],
+  "photo_src": "their Google listing",
+  "logo": "ultimate-logo.png"
+ },
+ {
+  "slug": "nails-beauty-denis",
+  "name": "Nails & Beauty by Denis",
+  "phone": "063 936 0857",
+  "tel": "+27639360857",
+  "wa": "27639360857",
+  "wa_text": "Hi, I found you on your website. I'd like to book nails for:",
+  "address": "50 4th Ave, Newton Park, Gqeberha",
+  "font": "Playfair Display",
+  "accent": "#e11d48",
+  "dark": "#2a0a12",
+  "light": "#fde8ee",
+  "kicker": "Nail salon · Newton Park",
+  "headline": "Your inspo pics, brought to life.",
+  "tagline": "Nail sets, nail art and foot spas in Newton Park. Open every day from 7:00 to 19:00.",
+  "cta": "WhatsApp to book",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Nail sets",
+   "Nail art",
+   "Foot spa",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Real work from our Google listing.",
+  "services": [
+   [
+    "Nail sets",
+    "Full sets done with close attention to detail."
+   ],
+   [
+    "Nail art",
+    "Bring your inspo pic, we'll bring it to life."
+   ],
+   [
+    "Foot spa",
+    "Sit back and relax while we pamper you."
+   ]
+  ],
+  "svc_img": {
+   "Nail sets": "nd_set",
+   "Nail art": "nd_art",
+   "Foot spa": "nd_inside"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Sunday",
+    "7:00 – 19:00"
+   ]
+  ],
+  "final_h": "Time for a fresh set?",
+  "final_p": "Send us a WhatsApp with your inspo pic to book.",
+  "place_id": "ChIJIWBprX_Reh4RkT-UHK8Qpvs",
+  "email": "",
+  "faq": [
+   [
+    "Can I bring an inspo pic?",
+    "Yes, send it with your booking."
+   ],
+   [
+    "When are you open?",
+    "Every day, 7:00 to 19:00."
+   ],
+   [
+    "Where are you?",
+    "50 4th Ave, Newton Park."
+   ]
+  ],
+  "facts": [
+   [
+    "063 936 0857, 50 4th Ave, Newton Park, Gqeberha, hours, 4.9 stars from 87 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 063 936 0857 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your inspo pic",
+   "Book your time",
+   "Leave with your new set"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Amazing vibe, and very friendly and accommodating staff who pay the closest attention to detail and make your inspiration pictures come to life!!",
+    "Genevieve C."
+   ],
+   [
+    "Great service at 6am in the morning. Left the place happy with my nail set💯",
+    "Zilungile B."
+   ],
+   [
+    "Everytime you step out of the salon you will be satisfied and feeling like a baddie.",
+    "Nicolene T."
+   ]
+  ],
+  "rating": "4.9",
+  "rating_count": 87,
+  "gallery": [
+   [
+    "nd_set",
+    "Nail set"
+   ],
+   [
+    "nd_art",
+    "Nail art"
+   ],
+   [
+    "nd_shop",
+    "Our salon, 4th Ave"
+   ]
+  ],
+  "hero_img": "nd_art",
+  "hero_quote": [
+   "Amazing vibe, and very friendly and accommodating staff",
+   "Genevieve C."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "top-dog-groomers",
+  "name": "Top Dog Groomers",
+  "phone": "083 581 9415",
+  "tel": "+27835819415",
+  "wa": "27835819415",
+  "wa_text": "Hi, I found you on your website. I'd like to book a groom for my dog:",
+  "address": "Shop 2, Block D, Figtree Shopping Centre, Circular Dr, Springfield, Gqeberha",
+  "font": "Archivo",
+  "accent": "#d97706",
+  "dark": "#231a0a",
+  "light": "#fdf3e3",
+  "kicker": "Dog grooming · Springfield",
+  "headline": "Happy, pampered dogs, every visit.",
+  "tagline": "Professional, caring dog grooming at Figtree Shopping Centre in Springfield.",
+  "cta": "WhatsApp to book",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Full grooms",
+   "Summer cuts",
+   "Caring staff",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Real work from our Google listing.",
+  "services": [
+   [
+    "Full grooms",
+    "Wash, cut and finish, done with care."
+   ],
+   [
+    "Summer cuts",
+    "Cool, tidy cuts for the warm months."
+   ],
+   [
+    "Caring staff",
+    "Dogs go in wagging and come out pampered."
+   ]
+  ],
+  "svc_img": {
+   "Full grooms": "td_dog",
+   "Summer cuts": "td_dog2",
+   "Caring staff": "td_shop"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday",
+    "Closed"
+   ],
+   [
+    "Tuesday – Friday",
+    "8:00 – 16:30"
+   ],
+   [
+    "Saturday",
+    "8:00 – 13:00"
+   ],
+   [
+    "Sunday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Time for a groom?",
+  "final_p": "Send us a WhatsApp to book your dog in.",
+  "place_id": "ChIJYdDe0a7Reh4Rakf53bIJBUs",
+  "email": "",
+  "faq": [
+   [
+    "Where are you?",
+    "Shop 2, Block D, Figtree Shopping Centre, Springfield."
+   ],
+   [
+    "Are you open on Saturdays?",
+    "Yes, 8:00 to 13:00."
+   ],
+   [
+    "How do I book?",
+    "WhatsApp us your dog's name and breed."
+   ]
+  ],
+  "facts": [
+   [
+    "083 581 9415, Shop 2, Block D, Figtree Shopping Centre, Circular Dr, Springfield, Gqeberha, hours, 4.3 stars from 177 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 083 581 9415 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ],
+   [
+    "083 581 9415 also on their shop sign",
+    "Shop photo on Google listing",
+    "ok"
+   ]
+  ],
+  "steps": [
+   "WhatsApp to book",
+   "Drop your dog off",
+   "Collect a happy, pampered dog"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Loved the summer cut my fur baby received, very professional and treaded my pet with respect, I'll definitely take my dog there again. Thank you to all the staff at Top Dog Groomers",
+    "Gideon T."
+   ],
+   [
+    "Awesome service. Brilliant and caring staff. Our dogs love their visits, they go in wagging tails and full of happiness and come out looking very smart and pampered.",
+    "Janine H."
+   ],
+   [
+    "Awesome! So friendly and helpful staff. They do not just supply a service but genuinely care and love the animals. Thank you.",
+    "Lindi V."
+   ]
+  ],
+  "rating": "4.3",
+  "rating_count": 177,
+  "gallery": [
+   [
+    "td_shop",
+    "Our shop at Figtree"
+   ],
+   [
+    "td_dog",
+    "Fresh from the groom"
+   ],
+   [
+    "td_paw",
+    "PAW by Top Dog Groomers"
+   ]
+  ],
+  "hero_img": "td_dog",
+  "hero_quote": [
+   "Brilliant and caring staff.",
+   "Janine H."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "claws-paws-grooming",
+  "name": "Claws & Paws Grooming Parlour",
+  "phone": "060 990 2736",
+  "tel": "+27609902736",
+  "wa": "27609902736",
+  "wa_text": "Hi, I found you on your website. I'd like to book a groom for my dog:",
+  "address": "17 Edmonds Rd, Lovemore Heights, Gqeberha",
+  "font": "Archivo",
+  "accent": "#db2777",
+  "dark": "#26101c",
+  "light": "#fdeef6",
+  "kicker": "Grooming parlour · Lovemore Heights",
+  "headline": "Spa days your dog will love.",
+  "tagline": "Dog grooming in Lovemore Heights, from small breeds to huskies, by a caring team.",
+  "cta": "WhatsApp to book",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Spa days",
+   "All breeds",
+   "Caring team",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Real work from our Google listing.",
+  "services": [
+   [
+    "Spa days",
+    "A full pamper, from bath to bow."
+   ],
+   [
+    "All breeds",
+    "From Yorkies to huskies."
+   ],
+   [
+    "Caring team",
+    "Staff and owner who love your pets."
+   ]
+  ],
+  "svc_img": {
+   "Spa days": "cp_1",
+   "All breeds": "cp_3",
+   "Caring team": "cp_4"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Friday",
+    "7:00 – 15:00"
+   ],
+   [
+    "Saturday & Sunday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Spa day due?",
+  "final_p": "Send us a WhatsApp to book your dog in.",
+  "place_id": "ChIJow9AQCPReh4RtU0stEvdNUU",
+  "email": "",
+  "faq": [
+   [
+    "Do you groom big dogs?",
+    "Yes, huskies included."
+   ],
+   [
+    "When are you open?",
+    "Monday to Friday, 7:00 to 15:00."
+   ],
+   [
+    "Where are you?",
+    "17 Edmonds Rd, Lovemore Heights."
+   ]
+  ],
+  "facts": [
+   [
+    "060 990 2736, 17 Edmonds Rd, Lovemore Heights, Gqeberha, hours, 4.9 stars from 63 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 060 990 2736 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp to book",
+   "Drop off for a spa day",
+   "Collect a happy dog"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Great staff and did a beautiful job on my husky! Best parlour in PE",
+    "Jessica M."
+   ],
+   [
+    "Absolutely delighted. Tammy came back looking like the princess that she is. The staff and owner are awesome. Thank you so much for taking care of Tammy. 💞💓",
+    "Mari D."
+   ],
+   [
+    "The best thing to happen to my dogs except me :D",
+    "Caylee G."
+   ]
+  ],
+  "rating": "4.9",
+  "rating_count": 63,
+  "gallery": [
+   [
+    "cp_1",
+    "After a spa day"
+   ],
+   [
+    "cp_3",
+    "Fresh and fluffy"
+   ],
+   [
+    "cp_5",
+    "Happy customer"
+   ]
+  ],
+  "hero_img": "cp_3",
+  "hero_quote": [
+   "Best parlour in PE",
+   "Jessica M."
+  ],
+  "photo_src": "customer photos on their Google listing"
+ },
+ {
+  "slug": "swannies-pro-cleaning",
+  "name": "Swannies Pro Cleaning Services",
+  "phone": "082 651 1023",
+  "tel": "+27826511023",
+  "wa": "27826511023",
+  "wa_text": "Hi, I found you on your website. I'd like a quote for cleaning:",
+  "address": "15 Gisela Rd, Lorraine, Gqeberha",
+  "font": "Archivo",
+  "accent": "#2563eb",
+  "dark": "#0b1830",
+  "light": "#eaf1fe",
+  "kicker": "Carpet & upholstery cleaning · Lorraine",
+  "headline": "Carpets and couches that look new again.",
+  "tagline": "Professional carpet, couch and rug cleaning in Gqeberha, plus cleaning machine hire.",
+  "cta": "WhatsApp for a quote",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Carpet cleaning",
+   "Couch cleaning",
+   "Machine hire",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Real work from our Google listing.",
+  "services": [
+   [
+    "Carpet cleaning",
+    "Deep cleaning, even shaggy carpets."
+   ],
+   [
+    "Couch cleaning",
+    "Upholstery cleaned on site."
+   ],
+   [
+    "Machine hire",
+    "Rent an industrial wet-dry vacuum."
+   ]
+  ],
+  "svc_img": {
+   "Carpet cleaning": "sw_carpet",
+   "Couch cleaning": "sw_couch",
+   "Machine hire": "sw_machines"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Saturday",
+    "9:00 – 17:00"
+   ],
+   [
+    "Sunday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Carpets or couches need a clean?",
+  "final_p": "Send us a WhatsApp with a photo for a quote.",
+  "place_id": "ChIJOZPvHlPQeh4RGs9ce8wDq-I",
+  "email": "",
+  "faq": [
+   [
+    "Can I hire a machine?",
+    "Yes, industrial wet-dry vacuums for hire."
+   ],
+   [
+    "Do you come to me?",
+    "Yes, we clean on site."
+   ],
+   [
+    "How do I get a price?",
+    "WhatsApp a photo of what needs cleaning."
+   ]
+  ],
+  "facts": [
+   [
+    "082 651 1023, 15 Gisela Rd, Lorraine, Gqeberha, hours, 4.6 stars from 84 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 082 651 1023 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp a photo",
+   "Get your quote",
+   "Enjoy clean carpets"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Pleased with my shaggy carpet which is not easy to clean. Will use Swannies again. Reasonable priced.",
+    "Denise R."
+   ],
+   [
+    "Absolutely incredible service, and unbelievable results.",
+    "Michele D."
+   ],
+   [
+    "Swannies offers outstanding service at a reasonable price point, we rented an industrial wet dry vacuum which performed beyond my expectations, leaving our once khaki couch as a shiny new cream color…",
+    "James A."
+   ]
+  ],
+  "rating": "4.6",
+  "rating_count": 84,
+  "gallery": [
+   [
+    "sw_carpet",
+    "Carpet cleaning"
+   ],
+   [
+    "sw_couch",
+    "Couch cleaning"
+   ],
+   [
+    "sw_rug",
+    "Outdoor rug"
+   ]
+  ],
+  "hero_img": "sw_carpet",
+  "hero_quote": [
+   "Absolutely incredible service, and unbelievable results.",
+   "Michele D."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "the-groom-room",
+  "name": "The Groom Room",
+  "phone": "079 509 9527",
+  "tel": "+27795099527",
+  "wa": "27795099527",
+  "wa_text": "Hi, I found you on your website. I'd like to book a groom for my dog:",
+  "address": "203 Villiers Rd, Walmer, Gqeberha",
+  "font": "Archivo",
+  "accent": "#7c3aed",
+  "dark": "#1d1233",
+  "light": "#f1ebfe",
+  "kicker": "Dog grooming · Walmer",
+  "headline": "Happy dogs, stress-free grooming.",
+  "tagline": "Loving, professional dog grooming in Walmer. Your dog comes home happy and looking tops.",
+  "cta": "WhatsApp to book",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Full grooms",
+   "Schnauzers & small breeds",
+   "Calm, caring staff",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Real work from our Google listing.",
+  "services": [
+   [
+    "Full grooms",
+    "Bath, cut and finish, done with love."
+   ],
+   [
+    "Schnauzers & small breeds",
+    "Neat breed cuts that look tops."
+   ],
+   [
+    "Calm, caring staff",
+    "The least stressful grooming experience."
+   ]
+  ],
+  "svc_img": {
+   "Full grooms": "gr_yorkies",
+   "Schnauzers & small breeds": "gr_schnauzers",
+   "Calm, caring staff": "gr_salon"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Tuesday – Friday",
+    "7:30 – 12:30"
+   ],
+   [
+    "Saturday – Monday",
+    "Closed"
+   ]
+  ],
+  "final_h": "Time for a groom?",
+  "final_p": "Send us a WhatsApp to book your dog in.",
+  "place_id": "ChIJmaYbm3_Teh4RRdfKbSUR5WI",
+  "email": "",
+  "faq": [
+   [
+    "Where are you?",
+    "203 Villiers Rd, Walmer."
+   ],
+   [
+    "When are you open?",
+    "Tuesday to Friday, 7:30 to 12:30."
+   ],
+   [
+    "How do I book?",
+    "WhatsApp us your dog's name and breed."
+   ]
+  ],
+  "facts": [
+   [
+    "079 509 9527, 203 Villiers Rd, Walmer, Gqeberha, hours, 5.0 stars from 10 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 079 509 9527 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp to book",
+   "Drop your dog off",
+   "Collect a happy dog"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Been taking the babies to Groom Room for about two years. They always come back happy and it's the least stressful experience I have had. Would recommend 👍",
+    "Janelka L."
+   ],
+   [
+    "Kaz was amazing, and Pablo looked like a million bucks! Highly recomend",
+    "Rufus C."
+   ],
+   [
+    "Professional groomer our Schnauzer always looks tops...keep up the good work",
+    "T H."
+   ]
+  ],
+  "rating": "5.0",
+  "rating_count": 10,
+  "gallery": [
+   [
+    "gr_schnauzers",
+    "Fresh from the groom"
+   ],
+   [
+    "gr_salon",
+    "Our grooming room"
+   ],
+   [
+    "gr_dogs",
+    "Happy customers"
+   ]
+  ],
+  "hero_img": "gr_schnauzers",
+  "hero_quote": [
+   "They always come back happy.",
+   "Janelka L."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "mels-towing",
+  "name": "Mels Towing & Recovery",
+  "phone": "065 815 1902",
+  "tel": "+27658151902",
+  "wa": "27658151902",
+  "wa_text": "Hi Mel, I found you on your website. I need a tow. My location is:",
+  "address": "10 Ennersdale Rd, Kabega Park, Gqeberha",
+  "font": "Archivo",
+  "accent": "#dc2626",
+  "dark": "#140a0a",
+  "light": "#fdecec",
+  "kicker": "Mel · Towing & recovery, 24 hours",
+  "headline": "Stuck? Mel's on the way.",
+  "tagline": "24-hour towing and roadside assistance in Gqeberha. Quick, reliable and affordable.",
+  "cta": "WhatsApp Mel now",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Towing & insurance tows",
+   "Roadside assist",
+   "New, old & antiques",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "From the services flyer on our Google listing.",
+  "services": [
+   [
+    "Towing & insurance tows",
+    "Your car moved safely, any time."
+   ],
+   [
+    "Roadside assist",
+    "Flat wheels and flat batteries sorted."
+   ],
+   [
+    "New, old & antiques",
+    "Careful towing for special cars too."
+   ]
+  ],
+  "svc_img": {
+   "Towing & insurance tows": "me_tow",
+   "Roadside assist": "me_load",
+   "New, old & antiques": "me_classic"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Sunday",
+    "Open 24 hours"
+   ]
+  ],
+  "final_h": "Broken down?",
+  "final_p": "WhatsApp Mel your location and what's wrong.",
+  "place_id": "ChIJHa-p3U2_nYIRJkDPvbaZCiY",
+  "email": "",
+  "faq": [
+   [
+    "Are you open at night?",
+    "Yes, 24 hours, every day."
+   ],
+   [
+    "Do you do insurance tows?",
+    "Yes."
+   ],
+   [
+    "Can you help with a flat battery or wheel?",
+    "Yes, roadside assist for both."
+   ]
+  ],
+  "facts": [
+   [
+    "065 815 1902, 10 Ennersdale Rd, Kabega Park, Gqeberha, hours, 5.0 stars from 61 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 065 815 1902 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ],
+   [
+    "Services from their own flyer on Google listing",
+    "Google listing photo",
+    "ok"
+   ]
+  ],
+  "steps": [
+   "WhatsApp your location",
+   "Mel comes to you",
+   "Car sorted"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "Mel's towing is quick and efficient. A pleasure to deal with.",
+    "Brent B."
+   ],
+   [
+    "Fast. Reliable. Easy to communicate with. Trustworthy. Affordable. Amazing. Will definitely use again.",
+    "Renier R."
+   ],
+   [
+    "Expedient, proffesional and cost effective. I reccomend using Mel's Towing! I am truly satisfied and only use his company!",
+    "Percy V."
+   ]
+  ],
+  "rating": "5.0",
+  "rating_count": 61,
+  "gallery": [
+   [
+    "me_tow",
+    "On the way"
+   ],
+   [
+    "me_classic",
+    "Classic car tow"
+   ],
+   [
+    "me_load",
+    "Loading up"
+   ],
+   [
+    "me_services",
+    "Our services"
+   ]
+  ],
+  "hero_img": "me_tow",
+  "hero_quote": [
+   "Mel's towing is quick and efficient.",
+   "Brent B."
+  ],
+  "photo_src": "their Google listing"
+ },
+ {
+  "slug": "elite-driving-school",
+  "name": "The Elite Driving School",
+  "phone": "079 549 4512",
+  "tel": "+27795494512",
+  "wa": "27795494512",
+  "wa_text": "Hi, I found you on your website. I'd like to book driving lessons:",
+  "address": "26 Kuruman Kloof Rd, Summerstrand, Gqeberha",
+  "font": "Archivo",
+  "accent": "#ca8a04",
+  "dark": "#1a1608",
+  "light": "#fdf6e0",
+  "kicker": "Driving school · Summerstrand",
+  "headline": "Learn to drive with the best in PE.",
+  "tagline": "Friendly, professional car and truck lessons in Gqeberha, all the way to your licence.",
+  "cta": "WhatsApp to book a lesson",
+  "cta_short": "WhatsApp us",
+  "chips": [
+   "Car lessons",
+   "Truck lessons",
+   "Pass your test",
+   "WhatsApp us"
+  ],
+  "svc_title": "What we do",
+  "svc_sub": "Real work from our Google listing.",
+  "services": [
+   [
+    "Car lessons",
+    "Patient, friendly instructors for learner drivers."
+   ],
+   [
+    "Truck lessons",
+    "Lessons in our truck for a heavier licence."
+   ],
+   [
+    "Pass your test",
+    "Our learners proudly holding their new licences."
+   ]
+  ],
+  "svc_img": {
+   "Car lessons": "el_car",
+   "Truck lessons": "el_truck",
+   "Pass your test": "el_pass"
+  },
+  "hours_note": "From our Google listing.",
+  "hours": [
+   [
+    "Monday – Friday",
+    "8:30 – 18:30"
+   ],
+   [
+    "Saturday",
+    "8:30 – 14:30"
+   ],
+   [
+    "Sunday",
+    "8:30 – 12:00"
+   ]
+  ],
+  "final_h": "Ready to get your licence?",
+  "final_p": "Send us a WhatsApp to book your first lesson.",
+  "place_id": "ChIJlTlZylvNeh4RHZS7FG9LyAk",
+  "email": "",
+  "faq": [
+   [
+    "Do you do truck lessons?",
+    "Yes, we have a truck for lessons."
+   ],
+   [
+    "Are you open on weekends?",
+    "Saturday 8:30–14:30 and Sunday 8:30–12:00."
+   ],
+   [
+    "How do I book?",
+    "WhatsApp us and we'll find you a time."
+   ]
+  ],
+  "facts": [
+   [
+    "079 549 4512, 26 Kuruman Kloof Rd, Summerstrand, Gqeberha, hours, 5.0 stars from 36 reviews, photos",
+    "Google listing",
+    "ok"
+   ],
+   [
+    "WhatsApp on 079 549 4512 (not confirmed yet)",
+    "Google listing number",
+    "check"
+   ]
+  ],
+  "steps": [
+   "WhatsApp to book",
+   "Take your lessons",
+   "Pass your test"
+  ],
+  "steps_icons": [
+   "chat",
+   "calendar",
+   "check"
+  ],
+  "reviews": [
+   [
+    "10/10!! Great instructors. Professional services!",
+    "Stormé P."
+   ],
+   [
+    "Ohh sana best of the best . Friendly driving school & that makes things better for you as a learner driver",
+    "Elona Y."
+   ],
+   [
+    "This is the best driving school in PE",
+    "Khanya J."
+   ]
+  ],
+  "rating": "5.0",
+  "rating_count": 36,
+  "gallery": [
+   [
+    "el_car",
+    "Another licence!"
+   ],
+   [
+    "el_truck",
+    "Truck licence"
+   ],
+   [
+    "el_pass",
+    "Proud new driver"
+   ]
+  ],
+  "hero_img": "el_car",
+  "hero_quote": [
+   "This is the best driving school in PE",
+   "Khanya J."
+  ],
+  "photo_src": "their Google listing (customer photos)"
+ }
+]

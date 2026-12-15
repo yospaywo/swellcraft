@@ -1,0 +1,416 @@
+[
+{
+"name": "PE Home Appliances Repairs",
+"pid": "ChIJ5fWtd5bTeh4RRzXNvB_Xugs",
+"r": 4.8,
+"n": 382,
+"ph": "+27 75 126 2914",
+"type": "point_of_interest",
+"addr": "kuda flats, 207 Gould Rd, Sidwell, Gqeberha, 4001, South Africa"
+},
+{
+"name": "Pinky And The Stain Professional Cleaners",
+"pid": "ChIJo9aNwF_Seh4RYrNOqu1si2o",
+"r": 4.7,
+"n": 204,
+"ph": "+27 79 156 2409",
+"type": "laundry",
+"addr": "51 Deon St, Rowallan Park, Gqeberha, 6025, South Africa"
+},
+{
+"name": "Top Dog Groomers",
+"pid": "ChIJYdDe0a7Reh4Rakf53bIJBUs",
+"r": 4.3,
+"n": 177,
+"ph": "+27 83 581 9415",
+"type": "pet_care",
+"addr": "Shop 2, Block D, Figtree Shoping Center, Circular Dr, Springfield, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Ultimate Hair and Beauty",
+"pid": "ChIJJSA_ufPReh4R-J8yW2jzreQ",
+"r": 4.4,
+"n": 152,
+"ph": "+27 81 530 2973",
+"type": "hair_salon",
+"addr": "Shop 50B, Main Rd, Walmer, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Vanity Fur \" Your VIP Canine & Feline Pet Groomers\"",
+"pid": "ChIJJyf4QhDSeh4RSJVDqgW_wa8",
+"r": 4.5,
+"n": 130,
+"ph": "+27 72 035 8836",
+"type": "pet_care",
+"addr": "45 Gleneagles Rd, Springfield, Gqeberha, 6070, South Africa"
+},
+{
+"name": "NH Solar",
+"pid": "ChIJc_Yy0P_Teh4RGvMIdCqaqrA",
+"r": 4.9,
+"n": 128,
+"ph": "+27 62 192 2612",
+"type": "point_of_interest",
+"addr": "222 Main Rd, Walmer, Gqeberha, 6065, South Africa"
+},
+{
+"name": "SA Off Grid Power",
+"pid": "ChIJR3hQN7LTeh4RlR3Ft78mChM",
+"r": 4.9,
+"n": 115,
+"ph": "+27 73 072 4306",
+"type": "supplier",
+"addr": "Call for visit, 8 Caravelle St, Jet Park, Gqeberha, 6001, South Africa"
+},
+{
+"name": "Eezi Move PE",
+"pid": "ChIJj2mCwSXqGqYRGgINCq8nvgM",
+"r": 4.3,
+"n": 102,
+"ph": "+27 87 550 0888",
+"type": "moving_company",
+"addr": "Unit D5, Moffett Park, 11 Butterfield Cres, Fairview, Gqeberha, 6065, South Africa"
+},
+{
+"name": "True Clean",
+"pid": "ChIJj841ZLvTeh4RE38HRj-2HTw",
+"r": 4.8,
+"n": 96,
+"ph": "+27 61 905 0514",
+"type": "laundry",
+"addr": "23 Esseln Circuit, Sydenham, Gqeberha, 6001, South Africa"
+},
+{
+"name": "NAILS&BEAUTY BY DENIS PORT ELIZABETH BRANCH",
+"pid": "ChIJIWBprX_Reh4RkT-UHK8Qpvs",
+"r": 4.9,
+"n": 87,
+"ph": "+27 63 936 0857",
+"type": "nail_salon",
+"addr": "50 4th Ave, Newton Park, Gqeberha, 6055, South Africa"
+},
+{
+"name": "Swannies Pro Cleaning Services",
+"pid": "ChIJOZPvHlPQeh4RGs9ce8wDq-I",
+"r": 4.6,
+"n": 84,
+"ph": "+27 82 651 1023",
+"type": "laundry",
+"addr": "15 GIsela Rd, Lorraine, Gqeberha, 6070, South Africa"
+},
+{
+"name": "All Appliance Repairs",
+"pid": "ChIJX2bL7vDReh4RsZJG-Xw9-J4",
+"r": 4.3,
+"n": 77,
+"ph": "+27 83 525 2522",
+"type": "point_of_interest",
+"addr": "6 Heron St, Greenshields Park, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Lulu Beauty Studio",
+"pid": "ChIJr8h1s5bTeh4R75bpkDZdrng",
+"r": 4.9,
+"n": 72,
+"ph": "+27 73 760 7459",
+"type": "beauty_salon",
+"addr": "66A Westbourne Rd, Richmond Hill, Gqeberha, 6001, South Africa"
+},
+{
+"name": "BV Electrical",
+"pid": "ChIJIerL4ZPTeh4RVORfE-WIOZQ",
+"r": 5.0,
+"n": 66,
+"ph": "+27 82 637 9573",
+"type": "electrician",
+"addr": "57 Webber St, South End, Gqeberha, 6001, South Africa"
+},
+{
+"name": "Claws & Paws Grooming Parlour",
+"pid": "ChIJow9AQCPReh4RtU0stEvdNUU",
+"r": 4.9,
+"n": 63,
+"ph": "+27 60 990 2736",
+"type": "pet_care",
+"addr": "17 Edmonds Rd, Lovemore Heights, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Mcgyvers Locksmiths",
+"pid": "ChIJS_9J_cPTeh4Ry3hkAhBDlPY",
+"r": 4.3,
+"n": 62,
+"ph": "+27 73 454 2321",
+"type": "locksmith",
+"addr": "377 Kempston Rd, Korsten, Gqeberha, 6020, South Africa"
+},
+{
+"name": "(TAS) Air-conditioning and Refridgeration",
+"pid": "ChIJ0_hMU3jWeh4REXpGPoz0MDA",
+"r": 4.9,
+"n": 61,
+"ph": "+27 62 476 2939",
+"type": "car_repair",
+"addr": "65 Richmond Hill St, Gqeberha Central, Gqeberha, 6001, South Africa"
+},
+{
+"name": "L t root construction",
+"pid": "ChIJj2X2L4LTeh4RFoTRgZQnmvY",
+"r": 4.8,
+"n": 53,
+"ph": "+27 84 719 2891",
+"type": "point_of_interest",
+"addr": "13 Rink St, Gqeberha Central, Gqeberha, 6001, South Africa"
+},
+{
+"name": "Solar Vault",
+"pid": "ChIJ2wa2yDPSeh4RTQcg0njbUAM",
+"r": 4.9,
+"n": 50,
+"ph": "+27 79 643 1737",
+"type": "point_of_interest",
+"addr": "Unit 2, Business Park, 141 Willow Rd, Fairview, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Steam Cleaning Services",
+"pid": "ChIJScrIyovQeh4RmpPQwNu19Lo",
+"r": 4.6,
+"n": 40,
+"ph": "+27 83 490 5964",
+"type": "laundry",
+"addr": "28 Benfleur Ave, Beverley Grove, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Fluff 'n Buff",
+"pid": "ChIJb5d_UR_Reh4RsnOl5n_DDbc",
+"r": 5.0,
+"n": 34,
+"ph": "+27 79 352 2614",
+"type": "pet_care",
+"addr": "2 Komga St, Willow Glen, Gqeberha, 6025, South Africa"
+},
+{
+"name": "GetKeys Locksmith Port Elizabeth",
+"pid": "ChIJD0cJuHYYjGMRlMF8cgOSweA",
+"r": 5.0,
+"n": 32,
+"ph": "+27 84 513 4914",
+"type": "locksmith",
+"addr": "51 Seaview Rd, Farms Port Elizabeth, Gqeberha, 6390, South Africa"
+},
+{
+"name": "Bay Tiling",
+"pid": "ChIJgVga0RPSeh4RXLqlWDSUz6g",
+"r": 4.8,
+"n": 30,
+"ph": "+27 63 078 9551",
+"type": "general_contractor",
+"addr": "16 10th Ave, Walmer, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Nail Salon Qualitatif",
+"pid": "ChIJgz5E3BrSeh4R-Bb8t7k5AFk",
+"r": 4.6,
+"n": 30,
+"ph": "+27 63 404 8125",
+"type": "beauty_salon",
+"addr": "253 Main Rd, Walmer, Gqeberha, 6070, South Africa"
+},
+{
+"name": "WB Paint Projects",
+"pid": "ChIJTTncid2Sk2cRqxt0mU6FTTE",
+"r": 5.0,
+"n": 29,
+"ph": "+27 83 500 2841",
+"type": "point_of_interest",
+"addr": "40b Nassau Ave, Kamma Heights, Gqeberha, 6001, South Africa"
+},
+{
+"name": "Ngubengcuka green services Pty Ltd",
+"pid": "ChIJsUXECxErex4RRVpqV1mlJAQ",
+"r": 5.0,
+"n": 29,
+"ph": "+27 63 235 7487",
+"type": "general_contractor",
+"addr": "154 Makangiso St, nu6, Gqeberha, 6211, South Africa"
+},
+{
+"name": "Appliance Repairs Port Elizabeth",
+"pid": "ChIJOy5vhmLTeh4Ru4RGDQv25Aw",
+"r": 4.8,
+"n": 25,
+"ph": "+27 79 651 5445",
+"type": "point_of_interest",
+"addr": "29 Sidon Rd, North End, Gqeberha, 6056, South Africa"
+},
+{
+"name": "Fletcher Construction",
+"pid": "ChIJJ6YojVTQeh4RqJIIlZmTHHs",
+"r": 5.0,
+"n": 23,
+"ph": "+27 63 602 2596",
+"type": "point_of_interest",
+"addr": "308 Walmer Blvd, South End, Gqeberha, 6001, South Africa"
+},
+{
+"name": "POOL SOLUTION CO.",
+"pid": "ChIJfQ57p9zTeh4RPMpuVCivREE",
+"r": 5.0,
+"n": 21,
+"ph": "+27 76 709 5758",
+"type": "general_contractor",
+"addr": "292 Walmer Blvd, Walmer, Gqeberha, 6001, South Africa"
+},
+{
+"name": "Movealong Furniture Removal EC",
+"pid": "ChIJV6GOf9Irex4RzOFH1eRt2jQ",
+"r": 4.9,
+"n": 20,
+"ph": "+27 82 899 0562",
+"type": "transportation_service",
+"addr": "TS, 15 Buick St, Markman, Gqeberha, 6000, South Africa"
+},
+{
+"name": "Solana - Gqeberha",
+"pid": "ChIJb6c-MqbTeh4RfX8dyI5Xiqg",
+"r": 5.0,
+"n": 19,
+"ph": "+27 71 364 1379",
+"type": "supplier",
+"addr": "30 Heugh Rd, Walmer, Gqeberha, 6065, South Africa"
+},
+{
+"name": "Shawn Cabinets",
+"pid": "ChIJddCD5BXAK2YR_S4Qbr1jrqk",
+"r": 5.0,
+"n": 17,
+"ph": "+27 60 227 6515",
+"type": "point_of_interest",
+"addr": "48 Bougainvillea Drive, Westering, Gqeberha, 6015, South Africa"
+},
+{
+"name": "Crystal Pool Co",
+"pid": "ChIJo-wyiBbTeh4R0eFbpvtrSKc",
+"r": 5.0,
+"n": 16,
+"ph": "+27 66 157 4631",
+"type": "point_of_interest",
+"addr": "217 Villiers Rd, Walmer, Gqeberha, 6001, South Africa"
+},
+{
+"name": "Bay Removals",
+"pid": "ChIJ3fmjvXnTeh4R0SHNccGYYdo",
+"r": 5.0,
+"n": 15,
+"ph": "+27 84 375 1086",
+"type": "transportation_service",
+"addr": "Main Rd, Walmer, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Expert Keys Gqeberha",
+"pid": "ChIJn4Hk9kDTeh4RoscyMf2HlXw",
+"r": 4.9,
+"n": 15,
+"ph": "+27 73 427 5876",
+"type": "locksmith",
+"addr": "1 Essex Rd, Neave Industrial, Gqeberha, 6020, South Africa"
+},
+{
+"name": "The Beauty & Nail Studio",
+"pid": "ChIJKf6B8rbQeh4R81yizZigXI4",
+"r": 5.0,
+"n": 14,
+"ph": "+27 83 983 0440",
+"type": "beautician",
+"addr": "4 Gregory Rd, Broadwood, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Maidstone Furniture & Kitchens",
+"pid": "ChIJbQRVIbXReh4RGV32cA620jA",
+"r": 5.0,
+"n": 14,
+"ph": "+27 82 800 0674",
+"type": "point_of_interest",
+"addr": "28 Harrower Rd, North End, Gqeberha, 6056, South Africa"
+},
+{
+"name": "O.T Cabinets and Carpentry Works",
+"pid": "ChIJTwp3d1HSeh4RBqNMLamh8ew",
+"r": 5.0,
+"n": 13,
+"ph": "+27 78 433 0531",
+"type": "furniture_store",
+"addr": "28 Reed St, North End, Gqeberha, 6001, South Africa"
+},
+{
+"name": "R&D Cabinets and Shopfitters, Port Elizabeth",
+"pid": "ChIJI2ebO57Reh4R9tIqNRAZR1c",
+"r": 5.0,
+"n": 12,
+"ph": "+27 66 158 1364",
+"type": "furniture_store",
+"addr": "22 B, 22 Pagoda St, Salisbury Park, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Buntiphase pty ltd",
+"pid": "ChIJBcshOGPTeh4Rs5bd6eo_ixY",
+"r": 5.0,
+"n": 11,
+"ph": "+27 67 009 6260",
+"type": "painter",
+"addr": "36 Elizabeth St, North End, Gqeberha, 6001, South Africa"
+},
+{
+"name": "GQEBERHA ELECTRICAL SERVICES AND SOLAR",
+"pid": "ChIJyQNM_ivTeh4R9pxnZS4DEaY",
+"r": 5.0,
+"n": 10,
+"ph": "+27 71 400 0528",
+"type": "electrician",
+"addr": "38 Yoweli St, Walmer, Gqeberha, 6070, South Africa"
+},
+{
+"name": "Nkululeko M Electrical Services PTY LTD",
+"pid": "ChIJq-YcA8DTeh4RLYbAxjxfnDo",
+"r": 5.0,
+"n": 10,
+"ph": "+27 61 467 0006",
+"type": "electrician",
+"addr": "Flat no.25 Rink house Central, Gqeberha Central, Gqeberha, 6001, South Africa"
+},
+{
+"name": "Beauty By MJ",
+"pid": "ChIJD0Ou3lzTeh4RFAkQnlR1Xpw",
+"r": 5.0,
+"n": 10,
+"ph": "+27 66 230 4525",
+"type": "nail_salon",
+"addr": "14 Willet St, Newton Park, Gqeberha, 6001, South Africa"
+},
+{
+"name": "GMS Grounds Maintenance and Garden Services",
+"pid": "ChIJyyeHh7TReh4RG43J79gnE1M",
+"r": 3.4,
+"n": 10,
+"ph": "+27 82 770 9077",
+"type": "point_of_interest",
+"addr": "2 Thames Rd, Fernglen, Gqeberha, 6045, South Africa"
+},
+{
+"name": "The Groom Room",
+"pid": "ChIJmaYbm3_Teh4RRdfKbSUR5WI",
+"r": 5.0,
+"n": 10,
+"ph": "+27 79 509 9527",
+"type": "pet_care",
+"addr": "203 Villiers Rd, Walmer, Gqeberha, 6001, South Africa"
+},
+{
+"name": "Warren Tiling & Construction | Tiling Contractor Port Elizabeth",
+"pid": "ChIJhXLVNRnTeh4RsuzspKMbow4",
+"r": 5.0,
+"n": 8,
+"ph": "+27 73 613 8506",
+"type": "general_contractor",
+"addr": "31 Perkins St, North End, Gqeberha, 6001, South Africa"
+}
+]

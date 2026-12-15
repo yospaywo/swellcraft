@@ -1,0 +1,127 @@
+"""Builds the homeowner quote pages: public/<slug>/index.html.
+Each page's form opens WhatsApp to Swellcraft with the request filled in."""
+import html, json, pathlib
+
+WA = "27723605873"
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
+
+PAGES = {
+    "solar": dict(
+        trade="solar installer", title="Solar quotes", h1="Get a solar quote from a local installer",
+        lead="Tell us about your home and your electricity bill. A local solar installer contacts you with a quote.",
+        need_label="What do you need?",
+        needs=["Solar panels with battery backup", "Battery or inverter backup only", "Add panels to an existing system", "Solar geyser", "Not sure yet"],
+        extra=("Monthly electricity bill", ["Under R1,500", "R1,500 to R3,000", "R3,000 to R5,000", "Over R5,000"]),
+        accent="#f5a400", art="sun",
+        points=["Systems for homes of every size", "Battery backup for outages", "Installer quotes you directly"]),
+    "waterproofing": dict(
+        trade="waterproofing company", title="Waterproofing quotes", h1="Leaking roof? Get a waterproofing quote",
+        lead="Tell us where the water is coming in. A local waterproofing company contacts you with a quote.",
+        need_label="Where is the problem?",
+        needs=["Roof leak", "Flat roof or concrete slab", "Balcony or deck", "Damp walls", "Not sure yet"],
+        extra=("Roughly how big is the area?", ["Under 30 m²", "30 to 100 m²", "Over 100 m²", "Not sure"]),
+        accent="#1f7ae0", art="drop",
+        points=["Roofs, slabs, balconies and walls", "Damp and leak repairs", "Company quotes you directly"]),
+    "kitchens": dict(
+        trade="kitchen and bathroom renovator", title="Kitchen and bathroom renovation quotes", h1="Renovating your kitchen or bathroom?",
+        lead="Tell us what you have in mind. A local renovation company contacts you with a quote.",
+        need_label="What are you renovating?",
+        needs=["Full kitchen renovation", "New kitchen cupboards or countertops", "Bathroom renovation", "Kitchen and bathroom", "Built-in cupboards"],
+        extra=("Rough budget", ["Under R50,000", "R50,000 to R100,000", "R100,000 to R200,000", "Over R200,000", "Not sure yet"]),
+        accent="#2e8b6a", art="kitchen",
+        points=["Kitchens, bathrooms and cupboards", "Design to installation", "Renovator quotes you directly"]),
+}
+CITIES = ["Johannesburg", "Pretoria", "Cape Town", "Gqeberha (Port Elizabeth)", "Durban", "Other"]
+WHEN = ["As soon as possible", "Within a month", "In 1 to 3 months", "Just getting prices"]
+
+ART = {
+ "sun": '<circle cx="250" cy="90" r="46" fill="#ffd34d"/><g stroke="#ffd34d" stroke-width="8" stroke-linecap="round"><path d="M250 18v-14M250 176v-14M178 90h-14M336 90h-14M199 39l-10-10M311 151l10 10M301 39l10-10M189 151l10-10"/></g><path d="M40 300l70-110h220l70 110z" fill="#163a5f"/><g stroke="#5b8bbf" stroke-width="3"><path d="M110 245h260M88 280h304M147 190l-35 110M220 190l-12 110M293 190l12 110M366 190l35 110"/></g>',
+ "drop": '<path d="M60 170l180-120 180 120z" fill="#8a4b2a"/><rect x="95" y="170" width="290" height="140" fill="#e9e4dc"/><rect x="215" y="225" width="50" height="85" fill="#8a4b2a"/><path d="M330 95c0 0-28 34-28 52a28 28 0 0 0 56 0c0-18-28-52-28-52z" fill="#1f7ae0"/><path d="M362 175c0 0-16 20-16 30a16 16 0 0 0 32 0c0-10-16-30-16-30z" fill="#1f7ae0" opacity=".7"/>',
+ "kitchen": '<rect x="40" y="60" width="400" height="80" rx="6" fill="#cfe3d9"/><g fill="#2e8b6a"><rect x="55" y="72" width="80" height="56" rx="4"/><rect x="145" y="72" width="80" height="56" rx="4"/><rect x="255" y="72" width="80" height="56" rx="4"/><rect x="345" y="72" width="80" height="56" rx="4"/></g><rect x="30" y="190" width="420" height="16" fill="#3b3b3b"/><g fill="#2e8b6a"><rect x="40" y="206" width="125" height="100"/><rect x="175" y="206" width="125" height="100"/><rect x="310" y="206" width="130" height="100"/></g><g fill="#cfe3d9"><rect x="95" y="240" width="16" height="4"/><rect x="230" y="240" width="16" height="4"/><rect x="368" y="240" width="16" height="4"/></g><path d="M215 190v-30a14 14 0 0 1 28 0" stroke="#3b3b3b" stroke-width="6" fill="none"/>',
+}
+
+def opts(xs):
+    return "".join(f"<option>{html.escape(x)}</option>" for x in xs)
+
+def page(slug, p):
+    e = html.escape
+    extra_label, extra_opts = p["extra"]
+    pts = "".join(f"<li>{e(x)}</li>" for x in p["points"])
+    cfg = json.dumps({"wa": WA, "topic": p["title"]})
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(p['title'])} | Swellcraft</title>
+<meta name="description" content="{e(p['lead'])}">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{{--a:{p['accent']};--ink:#111827;--soft:#f4f5f2;--line:#dcdfd8}}
+*{{box-sizing:border-box;min-width:0}}body{{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}}
+h1,h2{{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}}h1{{font-size:clamp(32px,5.5vw,52px);font-weight:800}}h2{{font-size:clamp(24px,3.5vw,32px)}}
+.w{{max-width:1120px;margin:0 auto;padding:0 18px}}
+header{{border-bottom:1px solid var(--line)}}header .w{{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-family:Archivo,sans-serif;font-weight:800}}
+header span{{color:var(--a)}}
+.hero{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;padding-block:36px 48px}}
+.hero p{{font-size:18px;margin:0 0 16px}}.hero ul{{padding-left:20px;margin:0 0 18px}}.hero svg{{width:100%;height:auto;max-height:300px;margin-top:10px}}
+form{{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px}}
+label{{display:grid;gap:6px;font-weight:600;font-size:14px}}
+select,input{{font:16px Inter,sans-serif;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #c9ccc4;background:#fff;color:var(--ink)}}
+button{{min-height:52px;border:0;border-radius:12px;background:#1faa59;color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}}
+button:focus-visible,select:focus-visible,input:focus-visible{{outline:3px solid #2b6cff;outline-offset:2px}}
+.err{{color:#b42318;font-size:14px;min-height:1em}}.note{{font-size:13px;color:#4b5563;margin:0}}
+.steps{{background:var(--ink);color:#f3f4f6;padding-block:44px}}.steps ol{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0;margin:18px 0 0;list-style:none}}
+.steps b{{display:block;color:var(--a);font-family:Archivo,sans-serif;font-size:20px;margin-bottom:4px}}
+footer{{padding-block:26px;font-size:14px;color:#4b5563}}
+@media(max-width:820px){{.hero{{grid-template-columns:1fr}}.hero svg{{display:none}}.steps ol{{grid-template-columns:1fr}}}}
+</style></head><body>
+<header><div class="w"><b>Swell<span>craft</span></b><a href="https://wa.me/{WA}" style="font:600 15px Inter,sans-serif;color:inherit">WhatsApp 072 360 5873</a></div></header>
+<main class="w hero">
+ <div>
+  <h1>{e(p['h1'])}</h1>
+  <p>{e(p['lead'])}</p>
+  <ul>{pts}</ul>
+  <svg viewBox="0 0 480 320" role="img" aria-label="Illustration">{ART[p['art']]}</svg>
+ </div>
+ <form id="f" novalidate>
+  <label>{e(p['need_label'])}<select id="need">{opts(p['needs'])}</select></label>
+  <label>{e(extra_label)}<select id="extra">{opts(extra_opts)}</select></label>
+  <label>City<select id="city">{opts(CITIES)}</select></label>
+  <label>Suburb<input id="sub" autocomplete="address-level3" placeholder="Walmer"></label>
+  <label>When do you need it?<select id="when">{opts(WHEN)}</select></label>
+  <label>Your name<input id="nm" autocomplete="given-name" placeholder="Thandi"></label>
+  <div class="err" id="err"></div>
+  <button type="submit">Send on WhatsApp</button>
+  <p class="note">Free to use. This opens WhatsApp with your request filled in, so you can check it before sending.</p>
+ </form>
+</main>
+<section class="steps"><div class="w">
+ <h2>How it works</h2>
+ <ol><li><b>Send your request</b>It takes a minute and costs nothing.</li>
+ <li><b>We pass it on</b>Your request goes to one local {e(p['trade'])}.</li>
+ <li><b>They quote you</b>They contact you, quote and do the work. You deal with them directly.</li></ol>
+</div></section>
+<footer><div class="w">Swellcraft is a free referral service. We pass your request to one local {e(p['trade'])}, who contacts you with a quote. WhatsApp 072 360 5873 · hello.swellcraft@gmail.com</div></footer>
+<script>
+{{
+const C={cfg};
+const $=id=>document.getElementById(id);
+$('f').addEventListener('submit',ev=>{{
+ ev.preventDefault();
+ const sub=$('sub').value.trim(),nm=$('nm').value.trim();
+ if(!sub||!nm){{$('err').textContent='Add your suburb and name first.';return;}}
+ $('err').textContent='';
+ const t=`Hi, I'd like a quote (${{C.topic}}).\\nNeed: ${{$('need').value}}\\nDetails: ${{$('extra').value}}\\nArea: ${{sub}}, ${{$('city').value}}\\nWhen: ${{$('when').value}}\\nName: ${{nm}}`;
+ try{{if(window.gtag)gtag('event','generate_lead',{{topic:C.topic}})}}catch(e){{}}
+ location.href=`https://wa.me/${{C.wa}}?text=${{encodeURIComponent(t)}}`;
+}});
+['sub','nm'].forEach(id=>$(id).addEventListener('input',()=>$('err').textContent=''));
+}}
+</script>
+</body></html>
+"""
+
+for slug, p in PAGES.items():
+    d = ROOT / slug
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(page(slug, p), encoding="utf-8")
+    print("wrote", d / "index.html")

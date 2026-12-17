@@ -21,6 +21,13 @@ This repo is PUBLIC. Never commit homeowner details, bank details, ID numbers or
 ## Client statuses (in clients.json)
 waiting → trial → active → (paused | ended). See `statuses` in clients.json. Only `trial` and `active` clients get leads and live ads.
 
+## Instant hand-over (speed to lead)
+Contacting a lead within 5 minutes beats 30 minutes many times over, so speed is our main quality edge over shared-lead sites.
+- D1 table `routes` (topic, city, client_id, client_name, wa, active, min_owner). When a client goes `trial` or `active`, insert/activate their route(s); when `waiting`/`paused`/`ended`, set active=0. Only one active route per topic+city.
+- On submit, if a route matches (and the homeowner owns the home when min_owner=1), the Worker tags the lead with that client and the thank-you screen shows a one-tap "WhatsApp <client> now" button with the request and Swellcraft ref #id pre-filled. First contact happens in seconds, and the ref proves the enquiry came from us.
+- The dispatch task still delivers every lead to the client (backup + record). Leads with `client` already set go to that client.
+- Tell every new client: answer Swellcraft enquiries within 5 minutes where possible; it decides whether they win the job.
+
 ## Dispatch procedure
 1. Query: `SELECT * FROM leads WHERE status='new' ORDER BY id`.
 2. Quality check each lead. Solar leads must be owners (`owner` starts with "Yes"); renters are not billable (send only if the client wants them, billable=0). Mark `status='rejected'` with a note if: name/suburb is gibberish or a test, number is not a valid SA mobile, same number already delivered in the last 30 days for that topic, or obviously not a homeowner (job seeker, supplier, student).

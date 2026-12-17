@@ -61,8 +61,8 @@
   "phone": "27766505974",
   "rating": 4.8,
   "email": null,
-  "whatsapp_status": "skipped: number saved in Daniel's phone as 'Roelof (Gauteng Kitchens)'",
-  "email_status": "not sent: WhatsApp not sent",
+  "whatsapp_status": "sent 17 Dec 11:45 (auto-reply; name was their business name)",
+  "email_status": "no listed email found",
   "spare": false
  },
  {
@@ -160,8 +160,8 @@
   "phone": "27677035138",
   "rating": 4.9,
   "email": null,
-  "whatsapp_status": "not sent: WhatsApp Web logged out at ~09:18",
-  "email_status": "not sent: WhatsApp not sent",
+  "whatsapp_status": "sent 17 Dec 11:31; replied NO (not interested) - polite close sent",
+  "email_status": "no listed email found",
   "spare": false
  },
  {
@@ -171,8 +171,8 @@
   "phone": "27844413440",
   "rating": 4.9,
   "email": null,
-  "whatsapp_status": "not sent: WhatsApp Web logged out at ~09:18",
-  "email_status": "not sent: WhatsApp not sent",
+  "whatsapp_status": "sent 17 Dec 11:33",
+  "email_status": "no listed email found",
   "spare": false
  },
  {
@@ -182,8 +182,8 @@
   "phone": "27721951242",
   "rating": 4.5,
   "email": null,
-  "whatsapp_status": "not sent: WhatsApp Web logged out at ~09:18",
-  "email_status": "not sent: WhatsApp not sent",
+  "whatsapp_status": "sent 17 Dec 11:35",
+  "email_status": "no listed email found",
   "spare": false
  },
  {
@@ -193,8 +193,8 @@
   "phone": "27785262411",
   "rating": 5.0,
   "email": null,
-  "whatsapp_status": "not sent: WhatsApp Web logged out at ~09:18",
-  "email_status": "not sent: WhatsApp not sent",
+  "whatsapp_status": "sent 17 Dec 11:37; replied YES; shared contact Sharifa; closed for holidays - follow up with Sharifa in January",
+  "email_status": "no listed email found",
   "spare": false
  },
  {
@@ -203,9 +203,9 @@
   "area": "Cape Town",
   "phone": "27723765034",
   "rating": 4.9,
-  "email": null,
-  "whatsapp_status": "not sent: WhatsApp Web logged out at ~09:18",
-  "email_status": "not sent: WhatsApp not sent",
+  "email": "john@cape-solar.com",
+  "whatsapp_status": "sent 17 Dec 11:39",
+  "email_status": "sent 17 Dec",
   "spare": false
  },
  {
@@ -215,8 +215,8 @@
   "phone": "27849201371",
   "rating": 5.0,
   "email": null,
-  "whatsapp_status": "not sent: WhatsApp Web logged out at ~09:18",
-  "email_status": "not sent: WhatsApp not sent",
+  "whatsapp_status": "sent 17 Dec 11:41 (auto-reply)",
+  "email_status": "no listed email found",
   "spare": false
  },
  {
@@ -226,8 +226,8 @@
   "phone": "27655656900",
   "rating": 4.9,
   "email": null,
-  "whatsapp_status": "not sent: WhatsApp Web logged out at ~09:18",
-  "email_status": "not sent: WhatsApp not sent",
+  "whatsapp_status": "sent 17 Dec 11:43",
+  "email_status": "no listed email found",
   "spare": false
  },
  {
@@ -237,8 +237,8 @@
   "phone": "27846572854",
   "rating": 5.0,
   "email": null,
-  "whatsapp_status": "skipped: number saved in Daniel's phone as 'Mkitches And Cabinets'",
-  "email_status": "not sent: WhatsApp not sent",
+  "whatsapp_status": "sent 17 Dec 11:47",
+  "email_status": "no listed email found",
   "spare": true
  },
  {

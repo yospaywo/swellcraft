@@ -11,6 +11,7 @@ This repo is PUBLIC. Never commit homeowner details, bank details, ID numbers or
 
 ## Owner rules (Daniel)
 - Offer: first enquiry free. After it, the client decides. Then each client's `lead_fee` per checked enquiry plus `install_fee` per enquiry that becomes a job (clients.json). New clients default to R350 + R3,000; Mikkel is on R900 per enquiry.
+- Terms sent to every install_fee client must include: "We check in with homeowners after a few weeks to make sure they were looked after."
 - Ask every new client which jobs they want most and what a won job is worth to them; set their topics/areas/minimum bill from that. We guarantee the enquiry (real homeowner, owns the home, in their area, their job type), never the sale.
 - Stop-loss: if a campaign's cost per lead is above that client's lead_fee after ~R1,000 spend, pause it and tell Daniel. No contract, stop any time, fake / wrong-number / out-of-area enquiries reported within 48h are replaced free. Weekly EFT invoice.
 - No prepaid bundles until a client has had several paid enquiries and is happy. Only then offer one (e.g. 5 enquiries at R4,000), never before.
@@ -31,7 +32,7 @@ waiting → trial → active → (paused | ended). See `statuses` in clients.jso
    Use shift+Enter for new lines in WhatsApp Web, Enter sends. Do not start lines with "1." (WhatsApp auto-numbers).
 5. Log: `UPDATE leads SET status='delivered', client=?, delivered_at=datetime('now'), billable=? WHERE id=?`. billable=0 for the client's first (free) enquiry, otherwise 1 for `active` clients.
 6. After a `trial` client's free enquiry: pause their Google Ads campaign, ask them a day later how it went and whether they want more at R900 each. YES → status `active`, unpause. NO → polite thanks, status `ended`. Commit the clients.json change.
-7. Installs: every 2 weeks ask each client with install_fee > 0 which enquiries became jobs; set `installed_at` on those leads (they are billed on the next Friday invoice, `install_invoice_no`).
+7. Installs: every 2 weeks ask each client with install_fee > 0 which enquiries became jobs. ALSO check with the homeowner directly (clients are told this up front): about 3 weeks and again about 8 weeks after delivery, WhatsApp the homeowner once, short and friendly, as Swellcraft: "Hi <name>, Daniel from Swellcraft. You asked for a <solar> quote in <month>. Did <client> look after you, and did you go ahead with the installation? Just reply yes or no. Thanks!" Reply STOP → never message again. If a homeowner says they went ahead with that client but the client didn't report it, raise it politely with the client, and tell Daniel. Never message a homeowner more than twice. Record what they said in the lead's notes; set `installed_at` on those leads (they are billed on the next Friday invoice, `install_invoice_no`).
 8. Replies from clients: "invalid/fake/wrong number/out of area" within 48h → `billable=0, notes='replaced'`, and the next matching lead is free for them. Client asks to pause → status `paused`, pause campaign.
 
 ## Google Ads (account "SolarSync PE", ocid 8138373539)
@@ -46,7 +47,7 @@ waiting → trial → active → (paused | ended). See `statuses` in clients.jso
 1. For each `active` client: leads with `status='delivered'` and `invoice_no IS NULL` delivered before now.
 2. If all are billable=0, no invoice; mark them `invoice_no='FREE'`.
 3. Invoice number `SC-<year>-<3 digits>`, next after the highest in `invoices`.
-4. Payment details: read the Gmail draft with subject **Swellcraft payment details** in hello.swellcraft@gmail.com (Daniel writes this himself). If it doesn't exist, make nothing and ask Daniel to create it. Never put these details in the repo.
+4. Payment details: read Daniel's own Gmail draft "Swellcraft payment details" in his personal account schroederdaniel806@gmail.com (the "Gmail" connector). If it doesn't exist, make nothing and ask Daniel to create it. Never put these details in the repo.
 5. `python3 ops/invoice.py --client <id> --no <no> --leads leads.json --payment payment.txt --out <no>.pdf --from <mon> --to <sun>` (outside the repo folder).
 6. Send the PDF to the client on WhatsApp with a short note, insert into `invoices`, set `invoice_no` on the leads.
 7. Unpaid after 7 days: polite reminder. Unpaid after 14 days: client `paused`, ads paused, tell Daniel. Mark paid only when the client sends proof of payment or Daniel confirms.

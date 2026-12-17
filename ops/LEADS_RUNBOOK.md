@@ -1,0 +1,52 @@
+# Swellcraft lead machine: runbook
+
+This repo is PUBLIC. Never commit homeowner details, bank details, ID numbers or invoices. Leads and invoices live in Cloudflare D1.
+
+## How it fits together
+1. Google Ads sends homeowners to `/solar/`, `/kitchens/`, `/waterproofing/` on swellcraft.schroederdaniel806.workers.dev.
+2. The form POSTs to `/api/lead` (src/worker.js), which stores the lead in D1 database **swellcraft-leads** (id `dfe8d580-fa4f-4f10-beb8-3e1f2e277e55`), table `leads`. If the API fails, the page falls back to opening WhatsApp to 072 360 5873.
+3. The **dispatch** scheduled task (5x a day) sends new leads to the matching client and logs them.
+4. The **Friday invoice** scheduled task bills each active client for the week.
+5. Clients, their areas, topics and status: `ops/clients.json`.
+
+## Owner rules (Daniel)
+- Offer: first enquiry free. After it, the client decides. Only then R900 per genuine enquiry. No contract, stop any time, fake / wrong-number / out-of-area enquiries reported within 48h are replaced free. Weekly EFT invoice.
+- No prepaid bundles until a client has had several paid enquiries and is happy. Only then offer one (e.g. 5 enquiries at R4,000), never before.
+- Messages go out as Daniel, short and human. If someone sincerely asks whether they're talking to a bot, don't deny it; hand over to Daniel.
+- Daniel only does sign-ins and money. Never type bank or card numbers, never enter passwords, never raise ad budgets or change bidding without Daniel's yes in chat.
+
+## Client statuses (in clients.json)
+waiting → trial → active → (paused | ended). See `statuses` in clients.json. Only `trial` and `active` clients get leads and live ads.
+
+## Dispatch procedure
+1. Query: `SELECT * FROM leads WHERE status='new' ORDER BY id`.
+2. Quality check each lead. Mark `status='rejected'` with a note if: name/suburb is gibberish or a test, number is not a valid SA mobile, same number already delivered in the last 30 days for that topic, or obviously not a homeowner (job seeker, supplier, student).
+3. Route: find the client whose `topics` contains the lead's topic and whose `cities` contains the lead's city, status `trial` or `active`. Only one client per lead, ever (exclusive).
+   - No matching client: `status='unmatched'`. Tell Daniel (these can be sold to a new client later).
+   - Client `waiting`/`paused`: leave `status='held'` and tell Daniel.
+4. Send to the client (their WhatsApp group if listed, otherwise their direct WhatsApp), e.g.:
+   `New enquiry #<id> (<topic without "quotes">)` / Name / Number / Area: suburb, city / Needs: need / Details: extra / When: timing / `Please contact them as soon as you can, ideally within the hour.`
+   Use shift+Enter for new lines in WhatsApp Web, Enter sends. Do not start lines with "1." (WhatsApp auto-numbers).
+5. Log: `UPDATE leads SET status='delivered', client=?, delivered_at=datetime('now'), billable=? WHERE id=?`. billable=0 for the client's first (free) enquiry, otherwise 1 for `active` clients.
+6. After a `trial` client's free enquiry: pause their Google Ads campaign, ask them a day later how it went and whether they want more at R900 each. YES → status `active`, unpause. NO → polite thanks, status `ended`. Commit the clients.json change.
+7. Replies from clients: "invalid/fake/wrong number/out of area" within 48h → `billable=0, notes='replaced'`, and the next matching lead is free for them. Client asks to pause → status `paused`, pause campaign.
+
+## Google Ads (account "SolarSync PE", ocid 8138373539)
+- One Search campaign per client: their city, presence only, Search network only, phrase + exact keywords, Maximize clicks with a max CPC cap until conversion tracking is live.
+- Negative keyword list "Swellcraft negatives" on every campaign: jobs, job, vacancy, vacancies, salary, career, learnership, internship, course, training, diy, how to, youtube, pdf, wikipedia, free solar panels, free installation, second hand, used, for sale, sell, gumtree, facebook marketplace, takealot, makro, builders warehouse, game, wholesale, supplier, suppliers, distributor, manufacturer, rental, rent, kit, kits, portable, camping, caravan, car, calculator, reddit, mybroadband, eskom tender, tender, government, rdp, municipality, school project, generator.
+- Do NOT add "free", "quote" or "price" as negatives: "free solar quote" searches are buyers.
+- Conversion = the `generate_lead` event (only fires after the API stored the lead). Primary action: "Quote form lead".
+- Switch to **Maximize conversions** (no target) once a campaign has about 15 recorded conversions in 30 days and tracking has been verified against D1 counts. Add a Target CPA (start at the actual average CPA) only after about 30 more. Ask Daniel before switching.
+- Budget rule: R150/day per client unless Daniel says otherwise. Raise only if cost per lead is under ~R350 and the client is `active` and wants more.
+
+## Friday invoicing
+1. For each `active` client: leads with `status='delivered'` and `invoice_no IS NULL` delivered before now.
+2. If all are billable=0, no invoice; mark them `invoice_no='FREE'`.
+3. Invoice number `SC-<year>-<3 digits>`, next after the highest in `invoices`.
+4. Payment details: read the Gmail draft with subject **Swellcraft payment details** in hello.swellcraft@gmail.com (Daniel writes this himself). If it doesn't exist, make nothing and ask Daniel to create it. Never put these details in the repo.
+5. `python3 ops/invoice.py --client <id> --no <no> --leads leads.json --payment payment.txt --out <no>.pdf --from <mon> --to <sun>` (outside the repo folder).
+6. Send the PDF to the client on WhatsApp with a short note, insert into `invoices`, set `invoice_no` on the leads.
+7. Unpaid after 7 days: polite reminder. Unpaid after 14 days: client `paused`, ads paused, tell Daniel. Mark paid only when the client sends proof of payment or Daniel confirms.
+
+## Outreach message
+Keep the first message short (the data favours roughly 50 to 125 words). Explain pricing and terms only after they reply, as we do now.

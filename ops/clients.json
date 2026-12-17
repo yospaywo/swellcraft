@@ -1,0 +1,38 @@
+{
+  "_note": "Lead-gen clients. Business contact info only. NEVER put homeowner lead details or bank details in this public repo; leads live in D1 (swellcraft-leads).",
+  "price_zar_per_lead": 900,
+  "clients": [
+    {
+      "id": "mendaz",
+      "business": "MENDAZ Solar",
+      "contact": "Christian (owner), Sharifa S",
+      "whatsapp_group": "MENDAZ Solar x Swellcraft",
+      "topics": ["Solar quotes"],
+      "cities": ["Cape Town"],
+      "status": "waiting",
+      "status_note": "Said YES 17 Dec; closing for holidays. Asked them to reply 'agreed' and say now or January. Do not run ads or deliver until they confirm a start date.",
+      "free_lead_used": false,
+      "google_ads_campaign": "Cape Town Solar - MENDAZ"
+    },
+    {
+      "id": "mikkel",
+      "business": "Mikkel Renovations",
+      "contact": "Mikkel Renovations (replies are partly Meta AI)",
+      "whatsapp_direct": "27740737646",
+      "topics": ["Kitchen and bathroom renovation quotes"],
+      "cities": ["Durban"],
+      "area_note": "Durban and 100 km around",
+      "status": "waiting",
+      "status_note": "Said YES 16-17 Dec. Terms message sent 17 Dec 15:31, waiting for 'agreed'. Ads not built yet.",
+      "free_lead_used": false,
+      "google_ads_campaign": null
+    }
+  ],
+  "statuses": {
+    "waiting": "Said yes, has not confirmed terms or start date. Deliver nothing, ads off.",
+    "trial": "Confirmed. Ads on until ONE free enquiry is delivered, then pause their campaign and ask if they want more.",
+    "active": "Said they want more after the free one. Ads on, every enquiry billable at R900.",
+    "paused": "Client asked to pause, or unpaid invoice older than 7 days. Ads off, deliver nothing.",
+    "ended": "Said no after the trial or asked to stop. Polite close, never contact again for leads."
+  }
+}

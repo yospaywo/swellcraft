@@ -22,7 +22,7 @@ I={
 "key":'<circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M16 6l3 3"/>',
 "kitchen":'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 10h16M8 6v1M8 14v3"/>',
 }
-RULES=[("leak","drop"),("shower","shower"),("cctv","camera"),("camera","camera"),("inspection","camera"),("solar","sun"),("geyser","flame"),("blocked","pipe"),("drain","pipe"),("kitchen","kitchen"),("tuning","gauge"),("performance","gauge"),("suspension","spring"),("servic","wrench"),("repair","wrench"),
+RULES=[("blocked","pipe"),("car key","key"),("lock","key"),("tow","car"),("vehicle","car"),("recovery","car"),("fridge","kitchen"),("toilet","tap"),("bathroom","shower"),("audi","car"),("bmw","car"),("paint","palette"),("overhaul","gauge"),("diagnos","gauge"),("fault","gauge"),("clutch","gauge"),("washing","drop"),("air condition","wave"),("leak","drop"),("shower","shower"),("cctv","camera"),("camera","camera"),("inspection","camera"),("solar","sun"),("geyser","flame"),("blocked","pipe"),("drain","pipe"),("kitchen","kitchen"),("tuning","gauge"),("performance","gauge"),("suspension","spring"),("servic","wrench"),("repair","wrench"),
 ("botox","sparkle"),("straight","wave"),("keratin","wave"),("treatment","sparkle"),("perm","wave"),("braid","wave"),("colour","palette"),("color","palette"),("highlight","palette"),("extension","sparkle"),("kids","child"),("children","child"),("training","cap"),("men","scissors"),("cut","scissors"),("blow","scissors"),("styling","scissors")]
 def pick(title):
     t=title.lower()

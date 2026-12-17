@@ -16,6 +16,8 @@ def ring(im,cx):
     cy=H-56
     for r,a in [(92,90),(80,200)]: d.ellipse((cx-r*1.35,cy-r*0.75,cx+r*1.35,cy+r*0.75),outline=(255,60,60,a),width=10)
     return Image.alpha_composite(im,ov)
+import sys
+if sys.argv[1:]: B=[b for b in B if b['slug'] in sys.argv[1:]]
 for b in B:
     s=b['slug']; hero=Image.open(f"vid/{s}-hero.png").convert("RGBA")
     f=[]

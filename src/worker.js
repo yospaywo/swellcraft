@@ -27,7 +27,19 @@ export default {
         name, phone, clean(b.gclid, 300), clean(b.page, 80),
         clean(request.headers.get('user-agent'), 300), clean(request.cf && request.cf.country, 4)
       ).run();
-      return json({ ok: true, id: r.meta && r.meta.last_row_id });
+      const id = r.meta && r.meta.last_row_id;
+      // Instant hand-over: if an active client covers this topic + city, give the homeowner a
+      // one-tap WhatsApp to that installer (first contact in seconds, not hours). The lead is
+      // still delivered to the client by the dispatch task as a backup and logged for billing.
+      const owner = clean(b.owner, 40);
+      const route = await env.DB.prepare(
+        "SELECT client_id, client_name, wa, min_owner FROM routes WHERE active=1 AND topic=? AND city=? LIMIT 1"
+      ).bind(clean(b.topic, 80), clean(b.city, 80)).first();
+      if (route && (!route.min_owner || owner.startsWith('Yes'))) {
+        await env.DB.prepare("UPDATE leads SET client=?, notes='routed at submit' WHERE id=?").bind(route.client_id, id).run();
+        return json({ ok: true, id, installer: { name: route.client_name, wa: route.wa } });
+      }
+      return json({ ok: true, id });
     }
     return env.ASSETS.fetch(request);
   }

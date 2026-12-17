@@ -49,5 +49,19 @@
     "paused": "Client asked to pause, or unpaid invoice older than 7 days. Ads off, deliver nothing.",
     "ended": "Said no after the trial or asked to stop. Polite close, never contact again for leads."
   },
-  "_pricing": "Each client has lead_fee (per checked enquiry after the free one) and install_fee (per enquiry that became a job, reported by the client). Default for new clients: R350 + R3,000 (solar). Stop-loss: if a campaign's Google Ads cost per lead is above the client's lead_fee after ~R1,000 spend, pause it and tell Daniel."
+  "_pricing": "Each client has lead_fee (per checked enquiry after the free one) and install_fee (per enquiry that became a job, reported by the client). Default for new clients: R350 + R3,000 (solar). Stop-loss: if a campaign's Google Ads cost per lead is above the client's lead_fee after ~R1,000 spend, pause it and tell Daniel.",
+  "default_pricing": {
+    "solar": {
+      "lead_fee": 350,
+      "install_fee": 3000
+    },
+    "kitchens": {
+      "lead_fee": 350,
+      "install_fee": 3000
+    },
+    "waterproofing": {
+      "lead_fee": 250,
+      "install_fee": 1500
+    }
+  }
 }

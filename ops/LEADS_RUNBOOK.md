@@ -53,4 +53,4 @@ waiting → trial → active → (paused | ended). See `statuses` in clients.jso
 7. Unpaid after 7 days: polite reminder. Unpaid after 14 days: client `paused`, ads paused, tell Daniel. Mark paid only when the client sends proof of payment or Daniel confirms.
 
 ## Outreach message
-Keep the first message short (the data favours roughly 50 to 125 words). Explain pricing and terms only after they reply, as we do now.
+Keep the first message short (the data favours roughly 50 to 125 words). v3 (from 18 Dec): free first enquiry + "small fee per enquiry, the bigger part only when you win the job"; exact figures (clients.json default_pricing) only after they reply. v2 stated R900 up front: 23 sent, 2 initial yeses, both turned away at the R900 terms. Track every day in ops/outreach/stats.csv.

@@ -1,5 +1,5 @@
 """Builds the homeowner quote pages: public/<slug>/index.html.
-Each page's form opens WhatsApp to Swellcraft with the request filled in."""
+Each page's form posts the request to /api/lead (Worker + D1); WhatsApp is the fallback."""
 import html, json, pathlib
 
 WA = "27723605873"
@@ -47,7 +47,7 @@ def page(slug, p):
     e = html.escape
     extra_label, extra_opts = p["extra"]
     pts = "".join(f"<li>{e(x)}</li>" for x in p["points"])
-    cfg = json.dumps({"wa": WA, "topic": p["title"]})
+    cfg = json.dumps({"wa": WA, "topic": p["title"], "trade": p["trade"]})
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(p['title'])} | Swellcraft</title>
@@ -89,10 +89,17 @@ footer{{padding-block:26px;font-size:14px;color:#4b5563}}
   <label>Suburb<input id="sub" autocomplete="address-level3" placeholder="Walmer"></label>
   <label>When do you need it?<select id="when">{opts(WHEN)}</select></label>
   <label>Your name<input id="nm" autocomplete="given-name" placeholder="Thandi"></label>
-  <div class="err" id="err"></div>
-  <button type="submit">Send on WhatsApp</button>
-  <p class="note">Free to use. This opens WhatsApp with your request filled in, so you can check it before sending.</p>
+  <label>Mobile number<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567"></label>
+  <input id="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+  <div class="err" id="err" role="alert"></div>
+  <button type="submit" id="go">Get my free quote</button>
+  <p class="note">Free, no obligation. By sending, you agree that we pass your details to one local {e(p['trade'])} so they can contact you with a quote.</p>
  </form>
+ <div id="ok" hidden style="background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px">
+  <h2>Thanks, we've got it.</h2>
+  <p id="okmsg">A local {e(p['trade'])} will contact you shortly with a quote.</p>
+  <p class="note">Questions? WhatsApp us on 072 360 5873.</p>
+ </div>
 </main>
 <section class="steps"><div class="w">
  <h2>How it works</h2>
@@ -105,16 +112,26 @@ footer{{padding-block:26px;font-size:14px;color:#4b5563}}
 {{
 const C={cfg};
 const $=id=>document.getElementById(id);
-$('f').addEventListener('submit',ev=>{{
+try{{const q=new URLSearchParams(location.search),g=q.get('gclid')||q.get('gbraid')||q.get('wbraid');if(g)sessionStorage.setItem('gclid',g)}}catch(e){{}}
+const normPhone=v=>{{let d=v.replace(/[^0-9+]/g,'');if(d.startsWith('+27'))d='0'+d.slice(3);else if(d.startsWith('27')&&d.length===11)d='0'+d.slice(2);return d}};
+$('f').addEventListener('submit',async ev=>{{
  ev.preventDefault();
- const sub=$('sub').value.trim(),nm=$('nm').value.trim();
+ const sub=$('sub').value.trim(),nm=$('nm').value.trim(),ph=normPhone($('ph').value);
  if(!sub||!nm){{$('err').textContent='Add your suburb and name first.';return;}}
- $('err').textContent='';
- const t=`Hi, I'd like a quote (${{C.topic}}).\\nNeed: ${{$('need').value}}\\nDetails: ${{$('extra').value}}\\nArea: ${{sub}}, ${{$('city').value}}\\nWhen: ${{$('when').value}}\\nName: ${{nm}}`;
- try{{if(window.gtag)gtag('event','generate_lead',{{topic:C.topic}})}}catch(e){{}}
- location.href=`https://wa.me/${{C.wa}}?text=${{encodeURIComponent(t)}}`;
+ if(!/^0[6-8][0-9]{{8}}$/.test(ph)){{$('err').textContent='Add a valid mobile number, like 082 123 4567.';return;}}
+ $('err').textContent='';$('go').disabled=true;$('go').textContent='Sending...';
+ const lead={{topic:C.topic,need:$('need').value,extra:$('extra').value,city:$('city').value,suburb:sub,timing:$('when').value,name:nm,phone:ph,company:$('hp').value,page:location.pathname,gclid:(()=>{{try{{return sessionStorage.getItem('gclid')||''}}catch(e){{return ''}}}})()}};
+ try{{
+  const r=await fetch('/api/lead',{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify(lead)}});
+  if(!r.ok)throw new Error('bad');
+  try{{if(window.gtag)gtag('event','generate_lead',{{topic:C.topic}})}}catch(e){{}}
+  $('f').hidden=true;$('ok').hidden=false;$('okmsg').textContent=`Thanks ${{nm}}. A local ${{C.trade}} will contact you on ${{ph}} shortly with a quote.`;$('ok').scrollIntoView({{block:'center'}});
+ }}catch(e){{
+  const t=`Hi, I'd like a quote (${{C.topic}}).\\nNeed: ${{lead.need}}\\nDetails: ${{lead.extra}}\\nArea: ${{sub}}, ${{lead.city}}\\nWhen: ${{lead.timing}}\\nName: ${{nm}}\\nNumber: ${{ph}}`;
+  location.href=`https://wa.me/${{C.wa}}?text=${{encodeURIComponent(t)}}`;
+ }}
 }});
-['sub','nm'].forEach(id=>$(id).addEventListener('input',()=>$('err').textContent=''));
+['sub','nm','ph'].forEach(id=>$(id).addEventListener('input',()=>$('err').textContent=''));
 }}
 </script>
 </body></html>

@@ -1,0 +1,34 @@
+// Swellcraft: static site + lead inbox (/api/lead -> D1)
+const MAX = 200;
+const clean = (v, n = MAX) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json' } });
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/lead') {
+      if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+      let b;
+      try { b = await request.json(); } catch { return json({ ok: false, error: 'bad json' }, 400); }
+      if (clean(b.company)) return json({ ok: true }); // honeypot: silently drop bots
+      const phone = clean(b.phone, 20).replace(/[^0-9]/g, '');
+      const name = clean(b.name, 80), suburb = clean(b.suburb, 80);
+      if (!/^0[6-8][0-9]{8}$/.test(phone) || !name || !suburb) return json({ ok: false, error: 'missing fields' }, 422);
+      // simple duplicate guard: same phone + topic within 24h
+      const dup = await env.DB.prepare(
+        "SELECT id FROM leads WHERE phone=? AND topic=? AND created_at > datetime('now','-1 day') LIMIT 1"
+      ).bind(phone, clean(b.topic, 80)).first();
+      if (dup) return json({ ok: true, id: dup.id, duplicate: true });
+      const r = await env.DB.prepare(
+        `INSERT INTO leads (topic, need, extra, city, suburb, timing, name, phone, gclid, page, ua, ip_country)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`
+      ).bind(
+        clean(b.topic, 80), clean(b.need), clean(b.extra), clean(b.city, 80), suburb, clean(b.timing, 80),
+        name, phone, clean(b.gclid, 300), clean(b.page, 80),
+        clean(request.headers.get('user-agent'), 300), clean(request.cf && request.cf.country, 4)
+      ).run();
+      return json({ ok: true, id: r.meta && r.meta.last_row_id });
+    }
+    return env.ASSETS.fetch(request);
+  }
+};

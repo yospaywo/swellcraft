@@ -1,5 +1,9 @@
 {
   "name": "swellcraft",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "main": "src/worker.js",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "swellcraft-leads", "database_id": "dfe8d580-fa4f-4f10-beb8-3e1f2e277e55" }
+  ]
 }

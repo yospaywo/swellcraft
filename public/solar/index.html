@@ -35,6 +35,7 @@ footer{padding-block:26px;font-size:14px;color:#4b5563}
  <form id="f" novalidate>
   <label>What do you need?<select id="need"><option>Solar panels with battery backup</option><option>Battery or inverter backup only</option><option>Add panels to an existing system</option><option>Solar geyser</option><option>Not sure yet</option></select></label>
   <label>Monthly electricity bill<select id="extra"><option>Under R1,500</option><option>R1,500 to R3,000</option><option>R3,000 to R5,000</option><option>Over R5,000</option></select></label>
+  <label>Do you own the property?<select id="own"><option>Yes, I own it</option><option>No, I rent</option><option>It&#x27;s a business property</option></select></label>
   <label>City<select id="city"><option>Johannesburg</option><option>Pretoria</option><option>Cape Town</option><option>Gqeberha (Port Elizabeth)</option><option>Durban</option><option>Other</option></select></label>
   <label>Suburb<input id="sub" autocomplete="address-level3" placeholder="Walmer"></label>
   <label>When do you need it?<select id="when"><option>As soon as possible</option><option>Within a month</option><option>In 1 to 3 months</option><option>Just getting prices</option></select></label>
@@ -70,14 +71,14 @@ $('f').addEventListener('submit',async ev=>{
  if(!sub||!nm){$('err').textContent='Add your suburb and name first.';return;}
  if(!/^0[6-8][0-9]{8}$/.test(ph)){$('err').textContent='Add a valid mobile number, like 082 123 4567.';return;}
  $('err').textContent='';$('go').disabled=true;$('go').textContent='Sending...';
- const lead={topic:C.topic,need:$('need').value,extra:$('extra').value,city:$('city').value,suburb:sub,timing:$('when').value,name:nm,phone:ph,company:$('hp').value,page:location.pathname,gclid:(()=>{try{return sessionStorage.getItem('gclid')||''}catch(e){return ''}})()};
+ const lead={topic:C.topic,need:$('need').value,extra:$('extra').value,city:$('city').value,suburb:sub,timing:$('when').value,owner:$('own').value,name:nm,phone:ph,company:$('hp').value,page:location.pathname,gclid:(()=>{try{return sessionStorage.getItem('gclid')||''}catch(e){return ''}})()};
  try{
   const r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(lead)});
   if(!r.ok)throw new Error('bad');
   try{if(window.gtag)gtag('event','generate_lead',{topic:C.topic})}catch(e){}
   $('f').hidden=true;$('ok').hidden=false;$('okmsg').textContent=`Thanks ${nm}. A local ${C.trade} will contact you on ${ph} shortly with a quote.`;$('ok').scrollIntoView({block:'center'});
  }catch(e){
-  const t=`Hi, I'd like a quote (${C.topic}).\nNeed: ${lead.need}\nDetails: ${lead.extra}\nArea: ${sub}, ${lead.city}\nWhen: ${lead.timing}\nName: ${nm}\nNumber: ${ph}`;
+  const t=`Hi, I'd like a quote (${C.topic}).\nNeed: ${lead.need}\nDetails: ${lead.extra}\nArea: ${sub}, ${lead.city}\nOwner: ${lead.owner}\nWhen: ${lead.timing}\nName: ${nm}\nNumber: ${ph}`;
   location.href=`https://wa.me/${C.wa}?text=${encodeURIComponent(t)}`;
  }
 });

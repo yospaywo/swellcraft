@@ -7,25 +7,39 @@
       "business": "MENDAZ Solar",
       "contact": "Christian (owner), Sharifa S",
       "whatsapp_group": "MENDAZ Solar x Swellcraft",
-      "topics": ["Solar quotes"],
-      "cities": ["Cape Town"],
+      "topics": [
+        "Solar quotes"
+      ],
+      "cities": [
+        "Cape Town"
+      ],
       "status": "waiting",
       "status_note": "Said YES 17 Dec; closing for holidays. Asked them to reply 'agreed' and say now or January. Do not run ads or deliver until they confirm a start date.",
       "free_lead_used": false,
-      "google_ads_campaign": "Cape Town Solar - MENDAZ"
+      "google_ads_campaign": "Cape Town Solar - MENDAZ",
+      "lead_fee": 350,
+      "install_fee": 3000,
+      "pricing_status": "offered 17 Dec (R350 per checked enquiry + R3,000 per installation), awaiting reply"
     },
     {
       "id": "mikkel",
       "business": "Mikkel Renovations",
       "contact": "Mikkel Renovations (replies are partly Meta AI)",
       "whatsapp_direct": "27740737646",
-      "topics": ["Kitchen and bathroom renovation quotes"],
-      "cities": ["Durban"],
+      "topics": [
+        "Kitchen and bathroom renovation quotes"
+      ],
+      "cities": [
+        "Durban"
+      ],
       "area_note": "Durban and 100 km around",
       "status": "waiting",
       "status_note": "Said YES 16-17 Dec. Terms message sent 17 Dec 15:31, waiting for 'agreed'. Ads not built yet.",
       "free_lead_used": false,
-      "google_ads_campaign": null
+      "google_ads_campaign": null,
+      "lead_fee": 900,
+      "install_fee": 0,
+      "pricing_status": "R900 per enquiry terms sent 17 Dec; if he objects, offer the same structure as MENDAZ"
     }
   ],
   "statuses": {
@@ -34,5 +48,6 @@
     "active": "Said they want more after the free one. Ads on, every enquiry billable at R900.",
     "paused": "Client asked to pause, or unpaid invoice older than 7 days. Ads off, deliver nothing.",
     "ended": "Said no after the trial or asked to stop. Polite close, never contact again for leads."
-  }
+  },
+  "_pricing": "Each client has lead_fee (per checked enquiry after the free one) and install_fee (per enquiry that became a job, reported by the client). Default for new clients: R350 + R3,000 (solar). Stop-loss: if a campaign's Google Ads cost per lead is above the client's lead_fee after ~R1,000 spend, pause it and tell Daniel."
 }

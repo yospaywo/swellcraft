@@ -26,7 +26,7 @@ def main():
     o = a.parse_args()
     cfg = json.loads((ROOT / "ops/clients.json").read_text())
     client = next(c for c in cfg["clients"] if c["id"] == o.client)
-    price = cfg["price_zar_per_lead"]
+    price = client.get("lead_fee", cfg["price_zar_per_lead"]); inst_fee = client.get("install_fee", 0)
     leads = json.loads(pathlib.Path(o.leads).read_text())
     pay = pathlib.Path(o.payment).read_text().strip()
 
@@ -48,11 +48,15 @@ def main():
 
     rows = [["Ref", "Delivered", "Enquiry", "Area", "Amount"]]
     total = 0
-    for l in sorted(leads, key=lambda x: x["delivered_at"]):
+    for l in sorted([x for x in leads if not x.get("installed_at")], key=lambda x: x["delivered_at"]):
         amt = price if int(l.get("billable", 1)) else 0
         total += amt
         rows.append([f"#{l['id']}", l["delivered_at"][:10], Paragraph(l["topic"].replace(" quotes", ""), cell), Paragraph(f"{l.get('suburb','')}, {l.get('city','')}", cell),
                      f"R{amt:,}" if amt else "Free (first enquiry)"])
+    for l in [x for x in leads if x.get("installed_at")]:
+        total += inst_fee
+        rows.append([f"#{l['id']}", l["installed_at"][:10], Paragraph("Installation completed (success fee)", cell),
+                     Paragraph(f"{l.get('suburb','')}, {l.get('city','')}", cell), f"R{inst_fee:,}"])
     rows.append(["", "", "", "Total due", f"R{total:,}"])
     t = Table(rows, colWidths=[16*mm, 24*mm, 58*mm, 44*mm, 34*mm])
     t.setStyle(TableStyle([
@@ -61,7 +65,7 @@ def main():
         ("FONTNAME", (3, -1), (-1, -1), "Helvetica-Bold"), ("ALIGN", (-1, 0), (-1, -1), "RIGHT"),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
     story += [t, Spacer(1, 12),
-              Paragraph(f"R{price} per genuine homeowner enquiry. No contract, no commission on jobs. "
+              Paragraph(f"R{price} per checked homeowner enquiry" + (f", plus R{inst_fee:,} per enquiry that became an installation" if inst_fee else ", no commission on jobs") + ". No contract. "
                         "Fake, wrong-number or out-of-area enquiries reported within 48 hours are replaced free.", small),
               Spacer(1, 10), Paragraph("<b>Payment (EFT)</b>", n),
               Paragraph(pay.replace("\n", "<br/>"), n),

@@ -20,10 +20,10 @@ export default {
       ).bind(phone, clean(b.topic, 80)).first();
       if (dup) return json({ ok: true, id: dup.id, duplicate: true });
       const r = await env.DB.prepare(
-        `INSERT INTO leads (topic, need, extra, city, suburb, timing, name, phone, gclid, page, ua, ip_country)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`
+        `INSERT INTO leads (topic, need, extra, city, suburb, timing, owner, name, phone, gclid, page, ua, ip_country)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`
       ).bind(
-        clean(b.topic, 80), clean(b.need), clean(b.extra), clean(b.city, 80), suburb, clean(b.timing, 80),
+        clean(b.topic, 80), clean(b.need), clean(b.extra), clean(b.city, 80), suburb, clean(b.timing, 80), clean(b.owner, 40),
         name, phone, clean(b.gclid, 300), clean(b.page, 80),
         clean(request.headers.get('user-agent'), 300), clean(request.cf && request.cf.country, 4)
       ).run();

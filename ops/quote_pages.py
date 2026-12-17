@@ -32,6 +32,7 @@ PAGES = {
         points=["Kitchens, bathrooms and cupboards", "Design to installation", "Renovator quotes you directly"]),
 }
 CITIES = ["Johannesburg", "Pretoria", "Cape Town", "Gqeberha (Port Elizabeth)", "Durban", "Other"]
+OWN = ["Yes, I own it", "No, I rent", "It's a business property"]
 WHEN = ["As soon as possible", "Within a month", "In 1 to 3 months", "Just getting prices"]
 
 ART = {
@@ -85,6 +86,7 @@ footer{{padding-block:26px;font-size:14px;color:#4b5563}}
  <form id="f" novalidate>
   <label>{e(p['need_label'])}<select id="need">{opts(p['needs'])}</select></label>
   <label>{e(extra_label)}<select id="extra">{opts(extra_opts)}</select></label>
+  <label>Do you own the property?<select id="own">{opts(OWN)}</select></label>
   <label>City<select id="city">{opts(CITIES)}</select></label>
   <label>Suburb<input id="sub" autocomplete="address-level3" placeholder="Walmer"></label>
   <label>When do you need it?<select id="when">{opts(WHEN)}</select></label>
@@ -120,14 +122,14 @@ $('f').addEventListener('submit',async ev=>{{
  if(!sub||!nm){{$('err').textContent='Add your suburb and name first.';return;}}
  if(!/^0[6-8][0-9]{{8}}$/.test(ph)){{$('err').textContent='Add a valid mobile number, like 082 123 4567.';return;}}
  $('err').textContent='';$('go').disabled=true;$('go').textContent='Sending...';
- const lead={{topic:C.topic,need:$('need').value,extra:$('extra').value,city:$('city').value,suburb:sub,timing:$('when').value,name:nm,phone:ph,company:$('hp').value,page:location.pathname,gclid:(()=>{{try{{return sessionStorage.getItem('gclid')||''}}catch(e){{return ''}}}})()}};
+ const lead={{topic:C.topic,need:$('need').value,extra:$('extra').value,city:$('city').value,suburb:sub,timing:$('when').value,owner:$('own').value,name:nm,phone:ph,company:$('hp').value,page:location.pathname,gclid:(()=>{{try{{return sessionStorage.getItem('gclid')||''}}catch(e){{return ''}}}})()}};
  try{{
   const r=await fetch('/api/lead',{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify(lead)}});
   if(!r.ok)throw new Error('bad');
   try{{if(window.gtag)gtag('event','generate_lead',{{topic:C.topic}})}}catch(e){{}}
   $('f').hidden=true;$('ok').hidden=false;$('okmsg').textContent=`Thanks ${{nm}}. A local ${{C.trade}} will contact you on ${{ph}} shortly with a quote.`;$('ok').scrollIntoView({{block:'center'}});
  }}catch(e){{
-  const t=`Hi, I'd like a quote (${{C.topic}}).\\nNeed: ${{lead.need}}\\nDetails: ${{lead.extra}}\\nArea: ${{sub}}, ${{lead.city}}\\nWhen: ${{lead.timing}}\\nName: ${{nm}}\\nNumber: ${{ph}}`;
+  const t=`Hi, I'd like a quote (${{C.topic}}).\\nNeed: ${{lead.need}}\\nDetails: ${{lead.extra}}\\nArea: ${{sub}}, ${{lead.city}}\\nOwner: ${{lead.owner}}\\nWhen: ${{lead.timing}}\\nName: ${{nm}}\\nNumber: ${{ph}}`;
   location.href=`https://wa.me/${{C.wa}}?text=${{encodeURIComponent(t)}}`;
  }}
 }});

@@ -10,7 +10,9 @@ This repo is PUBLIC. Never commit homeowner details, bank details, ID numbers or
 5. Clients, their areas, topics and status: `ops/clients.json`.
 
 ## Owner rules (Daniel)
-- Offer: first enquiry free. After it, the client decides. Only then R900 per genuine enquiry. No contract, stop any time, fake / wrong-number / out-of-area enquiries reported within 48h are replaced free. Weekly EFT invoice.
+- Offer: first enquiry free. After it, the client decides. Then each client's `lead_fee` per checked enquiry plus `install_fee` per enquiry that becomes a job (clients.json). New clients default to R350 + R3,000; Mikkel is on R900 per enquiry.
+- Ask every new client which jobs they want most and what a won job is worth to them; set their topics/areas/minimum bill from that. We guarantee the enquiry (real homeowner, owns the home, in their area, their job type), never the sale.
+- Stop-loss: if a campaign's cost per lead is above that client's lead_fee after ~R1,000 spend, pause it and tell Daniel. No contract, stop any time, fake / wrong-number / out-of-area enquiries reported within 48h are replaced free. Weekly EFT invoice.
 - No prepaid bundles until a client has had several paid enquiries and is happy. Only then offer one (e.g. 5 enquiries at R4,000), never before.
 - Messages go out as Daniel, short and human. If someone sincerely asks whether they're talking to a bot, don't deny it; hand over to Daniel.
 - Daniel only does sign-ins and money. Never type bank or card numbers, never enter passwords, never raise ad budgets or change bidding without Daniel's yes in chat.
@@ -20,7 +22,7 @@ waiting → trial → active → (paused | ended). See `statuses` in clients.jso
 
 ## Dispatch procedure
 1. Query: `SELECT * FROM leads WHERE status='new' ORDER BY id`.
-2. Quality check each lead. Mark `status='rejected'` with a note if: name/suburb is gibberish or a test, number is not a valid SA mobile, same number already delivered in the last 30 days for that topic, or obviously not a homeowner (job seeker, supplier, student).
+2. Quality check each lead. Solar leads must be owners (`owner` starts with "Yes"); renters are not billable (send only if the client wants them, billable=0). Mark `status='rejected'` with a note if: name/suburb is gibberish or a test, number is not a valid SA mobile, same number already delivered in the last 30 days for that topic, or obviously not a homeowner (job seeker, supplier, student).
 3. Route: find the client whose `topics` contains the lead's topic and whose `cities` contains the lead's city, status `trial` or `active`. Only one client per lead, ever (exclusive).
    - No matching client: `status='unmatched'`. Tell Daniel (these can be sold to a new client later).
    - Client `waiting`/`paused`: leave `status='held'` and tell Daniel.
@@ -29,7 +31,8 @@ waiting → trial → active → (paused | ended). See `statuses` in clients.jso
    Use shift+Enter for new lines in WhatsApp Web, Enter sends. Do not start lines with "1." (WhatsApp auto-numbers).
 5. Log: `UPDATE leads SET status='delivered', client=?, delivered_at=datetime('now'), billable=? WHERE id=?`. billable=0 for the client's first (free) enquiry, otherwise 1 for `active` clients.
 6. After a `trial` client's free enquiry: pause their Google Ads campaign, ask them a day later how it went and whether they want more at R900 each. YES → status `active`, unpause. NO → polite thanks, status `ended`. Commit the clients.json change.
-7. Replies from clients: "invalid/fake/wrong number/out of area" within 48h → `billable=0, notes='replaced'`, and the next matching lead is free for them. Client asks to pause → status `paused`, pause campaign.
+7. Installs: every 2 weeks ask each client with install_fee > 0 which enquiries became jobs; set `installed_at` on those leads (they are billed on the next Friday invoice, `install_invoice_no`).
+8. Replies from clients: "invalid/fake/wrong number/out of area" within 48h → `billable=0, notes='replaced'`, and the next matching lead is free for them. Client asks to pause → status `paused`, pause campaign.
 
 ## Google Ads (account "SolarSync PE", ocid 8138373539)
 - One Search campaign per client: their city, presence only, Search network only, phrase + exact keywords, Maximize clicks with a max CPC cap until conversion tracking is live.

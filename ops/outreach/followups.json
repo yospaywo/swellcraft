@@ -1,17 +1,46 @@
 {
   "_how": "Scheduled tasks act on items with status 'open' whose due date has arrived: send ONE short friendly WhatsApp as described, then set status 'done' (or 'superseded' if the business replied first). Add new items whenever a business asks to be contacted later. Business numbers only; never homeowner details.",
   "items": [
-    {"business": "Solar & Inverter Durban", "phone": "27721951242", "due": "2026-12-21", "status": "open",
-     "why": "Thanked us 17 Dec; we asked if they want a free enquiry, no answer yet.",
-     "message": "Hi, Daniel from Swellcraft. Just checking in: would you like the free homeowner solar enquiry in Durban? Happy to start whenever suits you, now or in January. Which areas do you cover?"},
-    {"business": "Bathroom Galore", "phone": "27834577456", "due": "2027-01-12", "status": "open",
-     "why": "Owner was on sick leave (16-17 Dec); we wished him well and said we'd check back in the new year.",
-     "message": "Hi, Daniel from Swellcraft. Happy new year! Hope the owner is feeling better. Just checking back about the free homeowner enquiry for bathrooms in Centurion. Would you like to try one?"},
-    {"business": "MENDAZ Solar (group 'MENDAZ Solar x Swellcraft')", "phone": "27785262411", "due": "2026-12-22", "status": "open",
-     "why": "Reacted with a thinking emoji to the R350 + R3,000 offer 17 Dec; we asked 18 Dec 17:26 what they'd like explained or changed. Closing for holidays.",
-     "message": "Only if they still haven't replied: wish them a good festive season and say we'll be ready for the free enquiry in January whenever they say go. Then add a 2027-01-12 item to ask if they'd like to start."},
-    {"business": "Nervison Renovations", "phone": "27651220814", "due": "2026-12-23", "status": "open",
-     "why": "Said yes 18 Dec (Meta AI replies), January start, confirming with their team; asked for 'agreed' + a January date.",
-     "message": "Only if no 'agreed' yet: short friendly check-in asking if the team is happy to go ahead and which January date suits for the first free enquiry."}
+    {
+      "business": "Solar & Inverter Durban",
+      "phone": "27721951242",
+      "due": "2026-12-21",
+      "status": "open",
+      "why": "Thanked us 17 Dec; we asked if they want a free enquiry, no answer yet.",
+      "message": "Hi, Daniel from Swellcraft. Just checking in: would you like the free homeowner solar enquiry in Durban? Happy to start whenever suits you, now or in January. Which areas do you cover?"
+    },
+    {
+      "business": "Bathroom Galore",
+      "phone": "27834577456",
+      "due": "2027-01-12",
+      "status": "open",
+      "why": "Owner was on sick leave (16-17 Dec); we wished him well and said we'd check back in the new year.",
+      "message": "Hi, Daniel from Swellcraft. Happy new year! Hope the owner is feeling better. Just checking back about the free homeowner enquiry for bathrooms in Centurion. Would you like to try one?"
+    },
+    {
+      "business": "MENDAZ Solar (group 'MENDAZ Solar x Swellcraft')",
+      "phone": "27785262411",
+      "due": "2026-12-22",
+      "status": "superseded",
+      "why": "Reacted with a thinking emoji to the R350 + R3,000 offer 17 Dec; we asked 18 Dec 17:26 what they'd like explained or changed. Closing for holidays.",
+      "message": "Only if they still haven't replied: wish them a good festive season and say we'll be ready for the free enquiry in January whenever they say go. Then add a 2027-01-12 item to ask if they'd like to start.",
+      "note": "18 Dec 19:08-19:34: Christian \"in holiday mood\", Sharifa sent season's greetings, offices closed 18 Dec 2026 - 4 Jan 2027. We replied 20:23: festive wishes, no need to decide now, will check in after 4 Jan."
+    },
+    {
+      "business": "Nervison Renovations",
+      "phone": "27651220814",
+      "due": "2026-12-23",
+      "status": "open",
+      "why": "Said yes 18 Dec (Meta AI replies), January start, confirming with their team; asked for 'agreed' + a January date.",
+      "message": "Only if no 'agreed' yet: short friendly check-in asking if the team is happy to go ahead and which January date suits for the first free enquiry."
+    },
+    {
+      "business": "MENDAZ Solar (group 'MENDAZ Solar x Swellcraft')",
+      "phone": "27785262411",
+      "due": "2027-01-05",
+      "status": "open",
+      "why": "Offices closed 18 Dec - 4 Jan; we promised to check in after the 4th.",
+      "message": "Welcome back message in the group: hope the break was good, and ask if they'd like to start with the free enquiry now (Cape Town solar), which areas and minimum bill they prefer. Mention it's R350 per checked enquiry + R3,000 per installation after the free one, only if they want more."
+    }
   ]
 }

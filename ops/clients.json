@@ -40,6 +40,26 @@
       "lead_fee": 900,
       "install_fee": 0,
       "pricing_status": "R900 per enquiry terms sent 17 Dec; if he objects, offer the same structure as MENDAZ"
+    },
+    {
+      "id": "nervison",
+      "business": "Nervison Renovations and Home Improvements",
+      "contact": "Nervison (replies via Meta AI)",
+      "whatsapp_direct": "27651220814",
+      "topics": [
+        "Kitchen and bathroom renovation quotes"
+      ],
+      "cities": [
+        "Cape Town"
+      ],
+      "area_note": "Atlantic Seaboard and southern suburbs: Newlands, Tokai, Hout Bay, Constantia",
+      "jobs": "full kitchen and bathroom renovations incl. tiling, plumbing, electrical, carpentry; custom quotes after free 30-min site visit",
+      "status": "waiting",
+      "status_note": "Said yes 18 Dec, wants January start, confirming with team. Asked to reply 'agreed' with a January date.",
+      "lead_fee": 350,
+      "install_fee": 3000,
+      "free_lead_used": false,
+      "google_ads_campaign": null
     }
   ],
   "statuses": {

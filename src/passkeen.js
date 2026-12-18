@@ -6,7 +6,8 @@ async function hmac(key,msg){const k=await crypto.subtle.importKey('raw',new Tex
 function same(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
 async function dev(db,b){const raw=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^PR/,''),code='PR-'+raw.slice(0,5)+'-'+raw.slice(5,10);if(raw.length!==10||!b.dev)return null;const ok=await db.prepare("SELECT 1 x FROM pk_devices d JOIN pk_orders o ON o.code=d.code WHERE d.code=? AND d.dev=? AND o.status='paid'").bind(code,String(b.dev).slice(0,40)).first();return ok?code:null}
 const EVENTS=['check_start','check_done','pay_click'];
-export async function passkeen(q,env){const u=new URL(q.url),p=u.pathname,db=env.DB;
+export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=env0.DB;let env=env0;
+ if(p.startsWith('/api/')){try{const r=await db.prepare('SELECT k,v FROM pk_config').all();env={...Object.fromEntries((r.results||[]).map(x=>[x.k,x.v])),...Object.fromEntries(Object.entries(env0).filter(([k,v])=>typeof v==='string'&&v))};env.DB=db}catch(e){}}
  if((q.headers.get('x-pk-host')||u.hostname)==='www.passkeen.com')return Response.redirect('https://passkeen.com'+p+u.search,301);
  try{
  if(p==='/api/hit'&&q.method==='POST'){const n=(await q.text()).slice(0,20);if(EVENTS.includes(n))await db.prepare("INSERT INTO pk_hits(day,name,n) VALUES(date('now'),?,1) ON CONFLICT(day,name) DO UPDATE SET n=n+1").bind(n).run();return new Response(null,{status:204})}

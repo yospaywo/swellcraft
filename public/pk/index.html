@@ -21,8 +21,43 @@ footer{border-top:1px solid var(--line);padding-block:22px;font-size:14px;color:
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header><div class="in"><b>PassKeen</b><button id="home" type="button">Change state</button></div></header>
-<main id="start"><section id="hero"><div class="in"><div><h1>Would you pass your permit test today?</h1><p>Pick your state and answer 10 questions, free. No sign-up.</p><div class="sts" id="sts"></div></div><div class="signs" id="hs" aria-hidden="true"></div></div></section>
-<section class="in how"><div><h3>Built for your state</h3><p>Practice tests use your state’s usual length and pass mark, plus the rules that only apply where you live.</p></div><div><h3>Your mistakes come back</h3><p>Miss a question and you see why. It returns until you get it right.</p></div><div><h3>Pay once, or not at all</h3><p>The 10-question check is free. Full access is $19 once. It never renews.</p></div></section></main>
+<main id="start"><section id="hero"><div class="in"><div><h1>Would you pass your permit test today?</h1><p>Pick your state and answer 10 questions, free. No sign-up.</p><p style="font-size:16px;opacity:.9">Written from your state’s official handbook · $19 once, no subscription · 7-day refund</p><div class="sts" id="sts"></div></div><div class="signs" id="hs" aria-hidden="true"></div></div></section>
+<section class="in how"><div><h3>Built for your state</h3><p>Practice tests use your state’s usual length and pass mark, plus the rules that only apply where you live.</p></div><div><h3>Your mistakes come back</h3><p>Miss a question and you see why. It returns until you get it right.</p></div><div><h3>Pay once, or not at all</h3><p>The 10-question check is free. Full access is $19 once. It never renews.</p></div></section><style>
+.lp{padding-block:10px 50px}.lp h2{font-size:clamp(28px,4.4vw,40px);margin-top:44px}.lp .sub{color:var(--mut);font-size:18px;max-width:60ch}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.shots figcaption{font-weight:700;margin-top:10px}.shots figcaption span{display:block;font-weight:400;color:var(--mut)}
+.cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}.cnt div{background:var(--card);border-radius:12px;padding:16px}.cnt b{display:block;font-size:34px;font-weight:900;color:var(--gt)}
+.cmp{width:100%;border-collapse:collapse;margin-top:18px;font-size:17px}.cmp th,.cmp td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}.cmp th{font-weight:800}.cmp td:last-child,.cmp th:last-child{background:var(--card);font-weight:700}
+.buy{background:var(--g);color:#fff;border-radius:16px;padding:clamp(22px,4vw,38px);margin-top:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:center}.buy h2{margin-top:0;color:#fff}.buy strong{font-size:56px;font-weight:900;line-height:1}.buy button{background:#fff;color:#00492a;border-color:#fff;width:100%;margin-top:12px}.buy .alt{background:transparent;color:#fff}.buy ul{padding-left:20px;margin:0}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{font-weight:800;cursor:pointer;font-size:18px}.faq p{margin:10px 0 0;color:var(--mut)}
+@media(max-width:720px){.shots{grid-template-columns:minmax(0,1fr)}.shots figure{max-width:340px;margin:0 auto}.cnt{grid-template-columns:1fr 1fr}.buy{grid-template-columns:minmax(0,1fr)}.cmp{font-size:15px}}
+</style>
+<section class="in lp" aria-label="What you get">
+<h2>See it before you pay</h2><p class="sub">This is the real app, on a phone. Nothing to install.</p>
+<div class="shots">
+<figure><img src="/img/q.jpg" width="390" height="780" alt="A road sign question showing the right answer and a short explanation" loading="lazy"><figcaption>Every answer explained<span>Get one wrong and you see why straight away.</span></figcaption></figure>
+<figure><img src="/img/res.jpg" width="390" height="780" alt="A full practice test result with the topics where marks were lost" loading="lazy"><figcaption>Know where you lose marks<span>Full tests at your state’s length and pass mark.</span></figcaption></figure>
+<figure><img src="/img/menu.jpg" width="390" height="780" alt="The practice menu with state rules, road signs and saved mistakes" loading="lazy"><figcaption>Practice what you get wrong<span>Missed questions come back until you get them right.</span></figcaption></figure>
+</div>
+<h2>Built for your state</h2><p class="sub">Questions are our own, written from each state’s official driver handbook, and checked against it.</p>
+<div class="cnt"><div><b>210</b>California questions, 55 on California-only rules</div><div><b>175</b>Texas questions, 20 on Texas-only rules</div><div><b>206</b>Florida questions, 51 on Florida-only rules</div><div><b>175</b>New York questions, 20 on New York-only rules</div></div>
+<h2>Pay once. Nothing to cancel.</h2><p class="sub">Many permit practice apps charge every week or month, from about $5 a week to $75 for 30 days, and keep charging until you cancel.</p>
+<table class="cmp"><thead><tr><th></th><th>Typical subscription app</th><th>PassKeen</th></tr></thead><tbody>
+<tr><td>Price</td><td>$5–$8 a week, or up to $75 for 30 days</td><td>$19 once</td></tr>
+<tr><td>Renews automatically</td><td>Usually</td><td>Never</td></tr>
+<tr><td>Something to cancel</td><td>Yes</td><td>No</td></tr>
+<tr><td>Refund if you’re not happy</td><td>Varies</td><td>Full refund within 7 days</td></tr>
+<tr><td>Try before paying</td><td>Some</td><td>10 free questions, no sign-up</td></tr></tbody></table>
+<div class="buy"><div><h2>Full access</h2><ul><li>All four states: CA, TX, FL and NY</li><li>Unlimited full-length practice tests</li><li>Every sign, every state rule, every explanation</li><li>Your mistakes repeated until you get them right</li><li>Up to 5 devices with one access code</li></ul></div>
+<div><strong>$19</strong><p style="margin:6px 0 0">once, in US dollars. No subscription.</p><button type="button" id="lbuy">Get full access</button><p id="lerr" role="alert" hidden style="margin:10px 0 0"></p><button type="button" class="alt" id="lfree">Try 10 free questions first</button><p style="margin:12px 0 0;font-size:15px">Full refund within 7 days. Secure checkout by Paddle.</p></div></div>
+<h2>Questions</h2><div class="faq">
+<details><summary>Is this the real DMV test?</summary><p>No. These are our own practice questions, written from each state’s official handbook, in the same style and with the same pass mark. PassKeen isn’t part of any DMV or government agency.</p></details>
+<details><summary>Which states does it cover?</summary><p>California, Texas, Florida and New York. One purchase covers all four.</p></details>
+<details><summary>How do I get access after paying?</summary><p>Straight away in your browser. You also get an access code to open it on up to 5 devices.</p></details>
+<details><summary>Will I be charged again?</summary><p>No. It’s one payment of $19. Nothing renews and there’s nothing to cancel.</p></details>
+<details><summary>What if I don’t like it?</summary><p>Email hello.swellcraft@gmail.com within 7 days of paying and you’ll get the full $19 back.</p></details>
+<details><summary>Does it work on my phone?</summary><p>Yes. It runs in any modern phone or computer browser. Nothing to download.</p></details>
+</div></section>
+</main>
 <main id="app" class="in" hidden aria-live="polite"></main>
 <footer><div class="in">PassKeen is an independent study aid. It is not part of any DMV or government agency. These are our own practice questions, not the real test. Passing here doesn't guarantee a pass, and rules change, so read your state's official handbook too.<p style="margin:12px 0 0"><a href="/pricing/">Pricing</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/refunds/">Refunds</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="mailto:hello.swellcraft@gmail.com">hello.swellcraft@gmail.com</a></p></div></footer>
 <script>{
@@ -72,7 +107,7 @@ async function redeem(c,auto){err('');try{const r=await fetch('/api/bank',{metho
  if(!r.ok)return auto?home():err(j.error||'Please try again.');st.code=j.code;save();try{localStorage.setItem('pr1b',JSON.stringify(j.bank))}catch(e){}useBank(j.bank);load(st.s&&ST[st.s]?st.s:'CA');menu()}catch(e){auto?home():err('No connection. Check your internet and try again.')}}
 function codeForm(){show(`<div class="q"><h2>Enter your access code</h2><p>It looks like PR-ABCDE-FGHJK.</p><input id="cd" autocomplete="off" style="font:800 22px Overpass,Arial;padding:12px;width:100%;max-width:360px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-transform:uppercase"><p id="er" role="alert" style="color:var(--no);margin-top:10px" hidden></p><div class="row"><button data-x="redeem" type="button">Open full access</button><button class="alt" data-x="menu" type="button">Back</button></div></div>`)}
 async function buy(){hit('pay_click');const b=app.querySelector('[data-x=buy]');if(b){b.disabled=true;b.textContent='Opening checkout…'}
- const fail=t=>{if(b){b.disabled=false;b.textContent='Get full access'}let e=app.querySelector('.offer #er');if(!e){e=document.createElement('p');e.id='er';e.setAttribute('role','alert');b&&b.after(e)}e.textContent=t};
+ const fail=t=>{const le=$('lerr');if(le){le.textContent=t;le.hidden=false}if(b){b.disabled=false;b.textContent='Get full access'}let e=app.querySelector('.offer #er');if(!e){e=document.createElement('p');e.id='er';e.setAttribute('role','alert');b&&b.after(e)}e.textContent=t};
  try{const r=await fetch('/api/checkout',{method:'POST'}),j=await r.json();if(!r.ok)return fail(j.error);st.order=j.order;save();
   if(!window.Paddle)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdn.paddle.com/paddle/v2/paddle.js';x.onload=ok;x.onerror=no;document.head.append(x)});
   if(j.env==='sandbox')Paddle.Environment.set('sandbox');Paddle.Initialize({token:j.token});
@@ -83,6 +118,7 @@ async function waitPaid(id){$('start').hidden=true;app.hidden=false;app.innerHTM
   if(j.first&&j.gads&&window.gtag)gtag('event','conversion',{send_to:j.gads,value:19,currency:'USD',transaction_id:j.ref});
   history.replaceState(null,'','/');await redeem(j.code);const top=app.firstElementChild;top&&top.insertAdjacentHTML('beforebegin',`<div class="why"><b>Payment confirmed. Your access code is ${j.code}</b><br>Write it down. Use it to open full access on up to 5 devices.</div>`);return}}catch(e){}await new Promise(r=>setTimeout(r,2000))}
  app.innerHTML='<div class="q"><h2>We’re still waiting for your payment to confirm</h2><p>If you paid, reload this page in a minute. If it still doesn’t open, email <a href="mailto:hello.swellcraft@gmail.com">hello.swellcraft@gmail.com</a> with your Paddle receipt and we’ll send your code.</p></div>'}
+$('lbuy').onclick=()=>buy();$('lfree').onclick=()=>{scrollTo({top:0,behavior:'smooth'});$('sts').querySelector('button').focus()};
 {const pid=new URLSearchParams(location.search).get('paid');
  if(pid)waitPaid(pid);
  else if(st.code){let b=null;try{b=JSON.parse(localStorage.getItem('pr1b'))}catch(e){}if(b){useBank(b);if(st.s&&ST[st.s]){load(st.s);menu()}}else redeem(st.code,1)}}

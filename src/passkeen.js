@@ -4,6 +4,7 @@ const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',rnd=n=>Array.from(crypto.getRandomVa
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function hmac(key,msg){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg)))}
 function same(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
+async function dev(db,b){const raw=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^PR/,''),code='PR-'+raw.slice(0,5)+'-'+raw.slice(5,10);if(raw.length!==10||!b.dev)return null;const ok=await db.prepare("SELECT 1 x FROM pk_devices d JOIN pk_orders o ON o.code=d.code WHERE d.code=? AND d.dev=? AND o.status='paid'").bind(code,String(b.dev).slice(0,40)).first();return ok?code:null}
 const EVENTS=['check_start','check_done','pay_click'];
 export async function passkeen(q,env){const u=new URL(q.url),p=u.pathname,db=env.DB;
  if((q.headers.get('x-pk-host')||u.hostname)==='www.passkeen.com')return Response.redirect('https://passkeen.com'+p+u.search,301);
@@ -36,6 +37,43 @@ export async function passkeen(q,env){const u=new URL(q.url),p=u.pathname,db=env
   if(!await db.prepare('SELECT 1 x FROM pk_devices WHERE code=? AND dev=?').bind(code,dev).first())return J({error:'This code is already used on five devices. Email hello.swellcraft@gmail.com for help.'},403);
   const bk=await db.prepare('SELECT json FROM pk_bank WHERE id=1').first();if(!bk)return J({error:'Something went wrong. Please try again.'},500);
   return new Response('{"code":'+JSON.stringify(code)+',"bank":'+bk.json+'}',{headers:{'content-type':'application/json','cache-control':'no-store'}})}
+
+ // ---- Pass guarantee: server-recorded full practice tests and claims ----
+ if(p==='/api/mockstart'&&q.method==='POST'){const b=await q.json().catch(()=>({}));const d=await dev(db,b);if(!d)return J({error:'no access'},403);
+  if(!['CA','TX','FL','NY'].includes(b.state))return J({error:'state'},400);const id=rnd(20);
+  await db.prepare("INSERT INTO pk_tests(id,code,dev,state,started) VALUES(?,?,?,?,?)").bind(id,d,String(b.dev).slice(0,40),b.state,Date.now()).run();return J({id})}
+ if(p==='/api/mockend'&&q.method==='POST'){const b=await q.json().catch(()=>({}));const d=await dev(db,b);if(!d)return J({error:'no access'},403);
+  const t=await db.prepare("SELECT * FROM pk_tests WHERE id=? AND code=? AND finished IS NULL").bind(String(b.id||''),d).first();if(!t)return J({error:'unknown test'},400);
+  const bank=JSON.parse((await db.prepare('SELECT json FROM pk_bank WHERE id=1').first()).json),S=bank.ST[t.state],A=Array.isArray(b.answers)?b.answers.slice(0,200):[];
+  const seen=new Set();let score=0,signs=0,signOk=0,valid=0;
+  for(const [qid,pick] of A){if(typeof qid!=='string'||seen.has(qid))continue;seen.add(qid);const m=qid.match(/^(s|w|c|CA|TX|FL|NY)(\d+)$/);if(!m)continue;const i=+m[2];let right=null,sign=false;
+   if(m[1]==='s'&&bank.SIGNS[i]){right=pick===bank.SIGNS[i][1];sign=true}else if(m[1]==='w'&&bank.SIGNS[i]){right=pick===0;sign=true}else if(m[1]==='c'&&bank.CORE[i])right=pick===bank.CORE[i][2];else if(m[1]===t.state&&S.q[i])right=pick===S.q[i][2];
+   if(right===null)continue;valid++;if(right)score++;if(sign){signs++;if(right)signOk++}}
+  const secs=Math.round((Date.now()-t.started)/1000),okLen=valid===S.n,okTime=secs>=S.n*4,signRule=!S.signs||signOk>=S.signs[1],pass=okLen&&okTime&&score>=S.pass&&signRule?1:0;
+  await db.prepare("UPDATE pk_tests SET finished=?,n=?,score=?,secs=?,pass=? WHERE id=?").bind(Date.now(),valid,score,secs,pass,t.id).run();
+  const c=await db.prepare("SELECT count(*) c FROM pk_tests WHERE code=? AND state=? AND pass=1").bind(d,t.state).first();
+  return J({recorded:true,pass:!!pass,score,n:valid,passes:c.c,note:okLen&&okTime?'':'This test was not counted for the pass guarantee (it must be a complete full-length test, taken at a normal pace).'})}
+ if(p==='/api/progress'&&q.method==='POST'){const b=await q.json().catch(()=>({}));const d=await dev(db,b);if(!d)return J({error:'no access'},403);
+  const r=await db.prepare("SELECT state,count(*) c FROM pk_tests WHERE code=? AND pass=1 GROUP BY state").bind(d).all();return J({passes:Object.fromEntries((r.results||[]).map(x=>[x.state,x.c]))})}
+ if(p==='/api/claim'&&q.method==='POST'){const b=await q.json().catch(()=>({}));
+  const raw=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^PR/,''),code='PR-'+raw.slice(0,5)+'-'+raw.slice(5,10),st=String(b.state||''),em=String(b.email||'').trim().toLowerCase().slice(0,100),td=String(b.test_date||'');
+  const no=m=>J({eligible:false,reason:m});
+  if(raw.length!==10)return no('Enter your access code (it looks like PR-ABCDE-FGHJK).');
+  if(!['CA','TX','FL','NY'].includes(st))return no('Choose the state where you took the test.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return no('Enter the email you used at checkout.');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(td))return no('Enter the date of your official test.');
+  const o=await db.prepare("SELECT * FROM pk_orders WHERE code=?").bind(code).first();if(!o)return no("We can't find that access code.");
+  if(o.status==='refunded')return no('This purchase has already been refunded.');if(o.status!=='paid')return no("We can't find a completed payment for that code.");
+  if(await db.prepare("SELECT 1 x FROM pk_claims WHERE code=?").bind(code).first())return no('A claim already exists for this purchase. Email hello.swellcraft@gmail.com if you need help.');
+  const tdms=Date.parse(td+'T23:59:59Z'),paid=Date.parse(o.paid_at.replace(' ','T')+'Z'),now=Date.now(),D=86400000;
+  if(tdms<paid)return no('The official test must be taken after you bought full access.');
+  if(tdms>now+D)return no('The test date can’t be in the future.');
+  if(tdms-paid>60*D)return no('The guarantee covers an official test taken within 60 days of buying.');
+  if(now-tdms>30*D)return no('Claims must be made within 30 days of the official test.');
+  const c=await db.prepare("SELECT count(*) c FROM pk_tests WHERE code=? AND state=? AND pass=1 AND finished<=?").bind(code,st,tdms).first();
+  if(c.c<3)return no(`You passed ${c.c} of the 3 full ${st} practice tests needed before your test date, so this purchase isn't covered. You can still ask for a normal refund within 7 days of buying.`);
+  const id='CL-'+rnd(6);await db.prepare("INSERT INTO pk_claims(id,code,state,test_date,email,status,created) VALUES(?,?,?,?,?,'awaiting proof',datetime('now'))").bind(id,code,st,td,em).run();
+  return J({eligible:true,claim:id,passes:c.c})}
  if(p.startsWith('/api/'))return J({error:'Not found'},404);
  }catch(e){console.log('pk error',p,e.message);return J({error:'Something went wrong. Please try again.'},500)}
  if(p.startsWith('/pk/'))return new Response('Not found',{status:404});

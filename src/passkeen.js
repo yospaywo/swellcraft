@@ -17,7 +17,7 @@ export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=en
   return J({order:id,token:env.PADDLE_CLIENT_TOKEN,price:env.PADDLE_PRICE,env:env.PADDLE_ENV==='production'?'production':'sandbox'})}
  if(p==='/api/paddle'&&q.method==='POST'){
   const raw=await q.text(),h=Object.fromEntries((q.headers.get('paddle-signature')||'').split(';').map(x=>x.split('=')));
-  const fail=r=>{console.log('webhook rejected:',r);return new Response('rejected',{status:400})};
+  const fail=r=>{console.log('webhook rejected:',r);return new Response('rejected: '+r,{status:400})};
   if(!env.PADDLE_WEBHOOK_SECRET||!h.ts||!h.h1)return fail('no signature');
   if(Math.abs(Date.now()/1000-+h.ts)>300)return fail('old');
   if(!same(await hmac(env.PADDLE_WEBHOOK_SECRET,h.ts+':'+raw),h.h1))return fail('signature');

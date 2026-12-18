@@ -61,3 +61,12 @@ Contacting a lead within 5 minutes beats 30 minutes many times over, so speed is
 
 ## Outreach message
 Keep the first message short (the data favours roughly 50 to 125 words). v3 (from 18 Dec): free first enquiry + "small fee per enquiry, the bigger part only when you win the job"; exact figures (clients.json default_pricing) only after they reply. v2 stated R900 up front: 23 sent, 2 initial yeses, both turned away at the R900 terms. Track every day in ops/outreach/stats.csv.
+
+## Follow-ups (decided 18 Dec)
+- NEVER send a second cold message to a business that hasn't replied. POPIA s69(2) allows approaching a non-customer only once by electronic message, WhatsApp is testing a monthly cap on unanswered messages, and unanswered follow-ups are what get numbers reported.
+- A business that replied with interest (a yes, a question, "let me check", an emoji) but then went quiet for 4+ days gets ONE short friendly check-in, e.g. "Hi <name>, just checking in on the free enquiry. Happy to start whenever suits you, now or in January." Never more than one nudge; log it in clients.json / the batch file.
+- Automatic greetings and Meta AI auto-replies are not interest by themselves; a Meta AI reply that answers our offer specifically counts as interest.
+- Reply speed matters: replies come within minutes, so answer the same day (morning run, plus the 17:47 evening replies run).
+
+## Weekly review (Sunday evening run)
+Compare stats.csv by message version, trade and city: contacted, replies, yeses, agreed. Recommend to Daniel what to do more of and what to drop. Change nothing yourself.

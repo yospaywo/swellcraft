@@ -6,7 +6,7 @@ async function hmac(key,msg){const k=await crypto.subtle.importKey('raw',new Tex
 function same(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
 const EVENTS=['check_start','check_done','pay_click'];
 export async function passkeen(q,env){const u=new URL(q.url),p=u.pathname,db=env.DB;
- if(u.hostname==='www.passkeen.com')return Response.redirect('https://passkeen.com'+p+u.search,301);
+ if((q.headers.get('x-pk-host')||u.hostname)==='www.passkeen.com')return Response.redirect('https://passkeen.com'+p+u.search,301);
  try{
  if(p==='/api/hit'&&q.method==='POST'){const n=(await q.text()).slice(0,20);if(EVENTS.includes(n))await db.prepare("INSERT INTO pk_hits(day,name,n) VALUES(date('now'),?,1) ON CONFLICT(day,name) DO UPDATE SET n=n+1").bind(n).run();return new Response(null,{status:204})}
  if(p==='/api/checkout'&&q.method==='POST'){

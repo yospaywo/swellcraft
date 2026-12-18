@@ -7,7 +7,8 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === 'passkeen.com' || url.hostname === 'www.passkeen.com' || env.PK_TEST === '1') return passkeen(request, env);
+    const pkh = request.headers.get('x-pk-host') || url.hostname; // passkeen.com lives in another Cloudflare account and is proxied here
+    if (pkh === 'passkeen.com' || pkh === 'www.passkeen.com' || env.PK_TEST === '1') return passkeen(request, env);
     if (url.pathname === '/api/pk-bank') return passkeenBank(request, env);
     if (url.pathname.startsWith('/pk/')) return new Response('Not found', { status: 404 });
     if (url.pathname === '/api/lead') {

@@ -12,23 +12,37 @@ export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=en
  try{
  if(p==='/api/hit'&&q.method==='POST'){const n=(await q.text()).slice(0,20);if(EVENTS.includes(n))await db.prepare("INSERT INTO pk_hits(day,name,n) VALUES(date('now'),?,1) ON CONFLICT(day,name) DO UPDATE SET n=n+1").bind(n).run();return new Response(null,{status:204})}
  if(p==='/api/checkout'&&q.method==='POST'){
-  if(!env.PADDLE_CLIENT_TOKEN||!env.PADDLE_PRICE||!env.PADDLE_WEBHOOK_SECRET)return J({error:'Sales open soon. The free check works now.'},503);
+  if(!env.POLAR_LINK||!env.POLAR_PRODUCT||!env.POLAR_WEBHOOK_SECRET)return J({error:'Sales open soon. The free check works now.'},503);
   const id=rnd(26);await db.prepare("INSERT INTO pk_orders(id,status,created) VALUES(?,'new',datetime('now'))").bind(id).run();
-  return J({order:id,token:env.PADDLE_CLIENT_TOKEN,price:env.PADDLE_PRICE,env:env.PADDLE_ENV==='production'?'production':'sandbox'})}
- if(p==='/api/paddle'&&q.method==='POST'){
-  const raw=await q.text(),h=Object.fromEntries((q.headers.get('paddle-signature')||'').split(';').map(x=>x.split('=')));
+  return J({order:id,url:env.POLAR_LINK+'?reference_id='+id})}
+ if(p==='/api/polar'&&q.method==='POST'){
+  const raw=await q.text(),wid=q.headers.get('webhook-id')||'',ts=q.headers.get('webhook-timestamp')||'',sigs=(q.headers.get('webhook-signature')||'').split(' ').map(x=>x.split(',')[1]).filter(Boolean);
   const fail=r=>{console.log('webhook rejected:',r);return new Response('rejected: '+r,{status:400})};
-  if(!env.PADDLE_WEBHOOK_SECRET||!h.ts||!h.h1)return fail('no signature');
-  if(Math.abs(Date.now()/1000-+h.ts)>300)return fail('old');
-  if(!same(await hmac(env.PADDLE_WEBHOOK_SECRET,h.ts+':'+raw),h.h1))return fail('signature');
-  const ev=JSON.parse(raw),d=ev.data||{};
-  if(ev.event_type==='transaction.completed'){
-   const o=await db.prepare('SELECT * FROM pk_orders WHERE id=?').bind((d.custom_data||{}).order||'').first();if(!o)return fail('unknown order');
-   if(!(d.items||[]).some(i=>(i.price||{}).id===env.PADDLE_PRICE))return fail('price');
+  if(!env.POLAR_WEBHOOK_SECRET||!wid||!ts||!sigs.length)return fail('no signature');
+  if(Math.abs(Date.now()/1000-+ts)>300)return fail('old');
+  const sec=env.POLAR_WEBHOOK_SECRET.trim(),keys=[new TextEncoder().encode(sec)];try{keys.unshift(Uint8Array.from(atob(sec.replace(/^whsec_/,'')),c=>c.charCodeAt(0)))}catch(e){}
+  let ok=false;for(const kb of keys){const k=await crypto.subtle.importKey('raw',kb,{name:'HMAC',hash:'SHA-256'},false,['sign']);
+   const sig=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(wid+'.'+ts+'.'+raw)))));if(sigs.some(x=>same(x,sig)))ok=true}
+  if(!ok)return fail('signature');
+  const ev=JSON.parse(raw),d=ev.data||{},t=ev.type||'';
+  if(!t.startsWith('order.'))return new Response('ok');
+  const pid=d.product_id||(d.product||{}).id;
+  if(d.status==='refunded'||d.status==='partially_refunded'||(d.refunded_amount||0)>0){await db.prepare("UPDATE pk_orders SET status='refunded' WHERE txn=?").bind(d.id||'').run();return new Response('ok')}
+  if(d.status==='paid'&&(t==='order.paid'||t==='order.updated'||t==='order.created')){
+   const o=await db.prepare('SELECT * FROM pk_orders WHERE id=?').bind((d.metadata||{}).reference_id||'').first();if(!o)return fail('unknown order');
+   if(pid!==env.POLAR_PRODUCT)return fail('product');
    if(o.status==='new')await db.prepare("UPDATE pk_orders SET status='paid',txn=?,code=?,paid_at=datetime('now') WHERE id=? AND status='new'").bind(d.id||'','PR-'+rnd(5)+'-'+rnd(5),o.id).run()}
-  else if(ev.event_type&&ev.event_type.startsWith('adjustment.')&&d.action==='refund'&&d.status==='approved'&&d.transaction_id)
-   await db.prepare("UPDATE pk_orders SET status='refunded' WHERE txn=?").bind(d.transaction_id).run();
   return new Response('ok')}
+ if(p==='/pk-setup'){
+  const tok=await db.prepare("SELECT v FROM pk_config WHERE k='SETUP_TOKEN'").first(),t=u.searchParams.get('t')||'';
+  const page=b=>new Response('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PassKeen setup</title><body style="font:18px/1.5 system-ui;max-width:560px;margin:40px auto;padding:0 16px">'+b+'</body></html>',{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-store'}});
+  if(!tok||t.length<20||!same(t,tok.v))return page('<h1>Link expired</h1><p>This setup link has already been used or is not valid.</p>');
+  if(q.method==='POST'){const f=await q.formData(),v=String(f.get('secret')||'').trim();
+   if(v.length<20||v.length>300)return page('<h1>That doesn\u2019t look right</h1><p>Copy the whole secret from Polar and <a href="?t='+t+'">try again</a>.</p>');
+   await db.prepare("INSERT INTO pk_config(k,v) VALUES('POLAR_WEBHOOK_SECRET',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(v).run();
+   await db.prepare("DELETE FROM pk_config WHERE k='SETUP_TOKEN'").run();
+   return page('<h1>Saved</h1><p>The secret is stored. This link no longer works. You can close this page.</p>')}
+  return page('<h1>PassKeen: save Polar webhook secret</h1><form method="post"><label>Webhook secret from Polar<br><input name="secret" type="password" autocomplete="off" required style="width:100%;font-size:18px;padding:10px;margin:8px 0"></label><button style="font-size:18px;padding:10px 20px">Save</button></form><p style="color:#555">This link works once.</p>')}
  if(p.startsWith('/api/order/')){const o=await db.prepare("SELECT * FROM pk_orders WHERE id=? AND status='paid'").bind(p.slice(11)).first();if(!o)return J({pending:true});
   const c=await db.prepare('UPDATE pk_orders SET seen=1 WHERE id=? AND seen=0').bind(o.id).run();return J({code:o.code,ref:o.txn,first:c.meta.changes===1,gads:env.GADS_SEND_TO||''})}
  if(p==='/api/bank'&&q.method==='POST'){const b=await q.json().catch(()=>({}));const raw=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^PR/,''),dev=String(b.dev||'').slice(0,40);

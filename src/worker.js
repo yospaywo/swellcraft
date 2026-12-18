@@ -10,6 +10,7 @@ export default {
     const pkh = request.headers.get('x-pk-host') || url.hostname; // passkeen.com lives in another Cloudflare account and is proxied here
     if (pkh === 'passkeen.com' || pkh === 'www.passkeen.com' || env.PK_TEST === '1') return passkeen(request, env);
     if (url.pathname === '/api/pk-bank') return passkeenBank(request, env);
+    if (url.pathname === '/permit' || url.pathname.startsWith('/permit/')) return Response.redirect('https://passkeen.com/', 301);
     if (url.pathname.startsWith('/pk/')) return new Response('Not found', { status: 404 });
     if (url.pathname === '/api/lead') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);

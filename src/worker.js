@@ -1,4 +1,5 @@
-// Swellcraft: static site + lead inbox (/api/lead -> D1)
+// Swellcraft: static site + lead inbox (/api/lead -> D1). passkeen.com is served by ./passkeen.js
+import { passkeen, passkeenBank } from './passkeen.js';
 const MAX = 200;
 const clean = (v, n = MAX) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json' } });
@@ -6,6 +7,9 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === 'passkeen.com' || url.hostname === 'www.passkeen.com' || env.PK_TEST === '1') return passkeen(request, env);
+    if (url.pathname === '/api/pk-bank') return passkeenBank(request, env);
+    if (url.pathname.startsWith('/pk/')) return new Response('Not found', { status: 404 });
     if (url.pathname === '/api/lead') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
       let b;

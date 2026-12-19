@@ -1,87 +1,106 @@
 {
-  "_note": "Lead-gen clients. Business contact info only. NEVER put homeowner lead details or bank details in this public repo; leads live in D1 (swellcraft-leads).",
-  "price_zar_per_lead": 900,
-  "clients": [
-    {
-      "id": "mendaz",
-      "business": "MENDAZ Solar",
-      "contact": "Christian (owner), Sharifa S",
-      "whatsapp_group": "MENDAZ Solar x Swellcraft",
-      "topics": [
-        "Solar quotes"
-      ],
-      "cities": [
-        "Cape Town"
-      ],
-      "status": "waiting",
-      "status_note": "Said YES 17 Dec; closing for holidays. Asked them to reply 'agreed' and say now or January. Do not run ads or deliver until they confirm a start date.",
-      "free_lead_used": false,
-      "google_ads_campaign": "Cape Town Solar - MENDAZ",
-      "lead_fee": 350,
-      "install_fee": 3000,
-      "pricing_status": "Offered 17 Dec 16:44 (free first, R350 per checked enquiry + R3,000 per installation; homeowner check-ins disclosed 17:03). Christian reacted with a thinking emoji 17:00; awaiting answer."
-    },
-    {
-      "id": "mikkel",
-      "business": "Mikkel Renovations",
-      "contact": "Mikkel Renovations (replies are partly Meta AI)",
-      "whatsapp_direct": "27740737646",
-      "topics": [
-        "Kitchen and bathroom renovation quotes"
-      ],
-      "cities": [
-        "Durban"
-      ],
-      "area_note": "Durban and 100 km around",
-      "status": "ended",
-      "status_note": "Replied 'Not interested thanks' 17 Dec 16:35 to the R900 terms. Polite close sent 17:08 with an open door to a pay-when-you-win option. Do not chase.",
-      "free_lead_used": false,
-      "google_ads_campaign": null,
-      "lead_fee": 900,
-      "install_fee": 0,
-      "pricing_status": "R900 per enquiry terms sent 17 Dec; if he objects, offer the same structure as MENDAZ"
-    },
-    {
-      "id": "nervison",
-      "business": "Nervison Renovations and Home Improvements",
-      "contact": "Nervison (replies via Meta AI)",
-      "whatsapp_direct": "27651220814",
-      "topics": [
-        "Kitchen and bathroom renovation quotes"
-      ],
-      "cities": [
-        "Cape Town"
-      ],
-      "area_note": "Atlantic Seaboard and southern suburbs: Newlands, Tokai, Hout Bay, Constantia",
-      "jobs": "full kitchen and bathroom renovations incl. tiling, plumbing, electrical, carpentry; custom quotes after free 30-min site visit",
-      "status": "waiting",
-      "status_note": "Said yes 18 Dec, wants January start, confirming with team. Asked to reply 'agreed' with a January date.",
-      "lead_fee": 350,
-      "install_fee": 3000,
-      "free_lead_used": false,
-      "google_ads_campaign": null
-    }
-  ],
-  "statuses": {
-    "waiting": "Said yes, has not confirmed terms or start date. Deliver nothing, ads off.",
-    "trial": "Confirmed. Ads on until ONE free enquiry is delivered, then pause their campaign and ask if they want more.",
-    "active": "Said they want more after the free one. Ads on, every enquiry billable at R900.",
-    "paused": "Client asked to pause, or unpaid invoice older than 7 days. Ads off, deliver nothing.",
-    "ended": "Said no after the trial or asked to stop. Polite close, never contact again for leads."
+ "_note": "Lead-gen clients. Business contact info only. NEVER put homeowner lead details or bank details in this public repo; leads live in D1 (swellcraft-leads).",
+ "price_zar_per_lead": 900,
+ "clients": [
+  {
+   "id": "mendaz",
+   "business": "MENDAZ Solar",
+   "contact": "Christian (owner), Sharifa S",
+   "whatsapp_group": "MENDAZ Solar x Swellcraft",
+   "topics": [
+    "Solar quotes"
+   ],
+   "cities": [
+    "Cape Town"
+   ],
+   "status": "waiting",
+   "status_note": "Said YES 17 Dec; closing for holidays. Asked them to reply 'agreed' and say now or January. Do not run ads or deliver until they confirm a start date.",
+   "free_lead_used": false,
+   "google_ads_campaign": "Cape Town Solar - MENDAZ",
+   "lead_fee": 350,
+   "install_fee": 3000,
+   "pricing_status": "Offered 17 Dec 16:44 (free first, R350 per checked enquiry + R3,000 per installation; homeowner check-ins disclosed 17:03). Christian reacted with a thinking emoji 17:00; awaiting answer."
   },
-  "_pricing": "Each client has lead_fee (per checked enquiry after the free one) and install_fee (per enquiry that became a job, reported by the client). Default for new clients: R350 + R3,000 (solar). Stop-loss: if a campaign's Google Ads cost per lead is above the client's lead_fee after ~R1,000 spend, pause it and tell Daniel.",
-  "default_pricing": {
-    "solar": {
-      "lead_fee": 350,
-      "install_fee": 3000
-    },
-    "kitchens": {
-      "lead_fee": 350,
-      "install_fee": 3000
-    },
-    "waterproofing": {
-      "lead_fee": 250,
-      "install_fee": 1500
-    }
+  {
+   "id": "mikkel",
+   "business": "Mikkel Renovations",
+   "contact": "Mikkel Renovations (replies are partly Meta AI)",
+   "whatsapp_direct": "27740737646",
+   "topics": [
+    "Kitchen and bathroom renovation quotes"
+   ],
+   "cities": [
+    "Durban"
+   ],
+   "area_note": "Durban and 100 km around",
+   "status": "ended",
+   "status_note": "Replied 'Not interested thanks' 17 Dec 16:35 to the R900 terms. Polite close sent 17:08 with an open door to a pay-when-you-win option. Do not chase.",
+   "free_lead_used": false,
+   "google_ads_campaign": null,
+   "lead_fee": 900,
+   "install_fee": 0,
+   "pricing_status": "R900 per enquiry terms sent 17 Dec; if he objects, offer the same structure as MENDAZ"
+  },
+  {
+   "id": "nervison",
+   "business": "Nervison Renovations and Home Improvements",
+   "contact": "Nervison (replies via Meta AI)",
+   "whatsapp_direct": "27651220814",
+   "topics": [
+    "Kitchen and bathroom renovation quotes"
+   ],
+   "cities": [
+    "Cape Town"
+   ],
+   "area_note": "Atlantic Seaboard and southern suburbs: Newlands, Tokai, Hout Bay, Constantia",
+   "jobs": "full kitchen and bathroom renovations incl. tiling, plumbing, electrical, carpentry; custom quotes after free 30-min site visit",
+   "status": "waiting",
+   "status_note": "Said yes 18 Dec, wants January start, confirming with team. Asked to reply 'agreed' with a January date.",
+   "lead_fee": 350,
+   "install_fee": 3000,
+   "free_lead_used": false,
+   "google_ads_campaign": null
+  },
+  {
+   "id": "superior-wp",
+   "business": "Superior Waterproofing & Painting Services",
+   "contact": "Andre",
+   "whatsapp_direct": "27817299025",
+   "topics": [
+    "Waterproofing quotes"
+   ],
+   "cities": [
+    "Cape Town"
+   ],
+   "status": "waiting",
+   "status_note": "Said YES 19 Dec 10:34 ('Sure would like you to add me', asked where we're based). Offer sent 16:45: first free, R250 per checked enquiry + R1,500 per job won; asked jobs, avg job value, areas, minimum, start date and to reply 'agreed'. No ads or delivery until 'agreed' + start date.",
+   "free_lead_used": false,
+   "google_ads_campaign": null,
+   "lead_fee": 250,
+   "install_fee": 1500,
+   "pricing_status": "Offered 19 Dec 16:45"
   }
+ ],
+ "statuses": {
+  "waiting": "Said yes, has not confirmed terms or start date. Deliver nothing, ads off.",
+  "trial": "Confirmed. Ads on until ONE free enquiry is delivered, then pause their campaign and ask if they want more.",
+  "active": "Said they want more after the free one. Ads on, every enquiry billable at R900.",
+  "paused": "Client asked to pause, or unpaid invoice older than 7 days. Ads off, deliver nothing.",
+  "ended": "Said no after the trial or asked to stop. Polite close, never contact again for leads."
+ },
+ "_pricing": "Each client has lead_fee (per checked enquiry after the free one) and install_fee (per enquiry that became a job, reported by the client). Default for new clients: R350 + R3,000 (solar). Stop-loss: if a campaign's Google Ads cost per lead is above the client's lead_fee after ~R1,000 spend, pause it and tell Daniel.",
+ "default_pricing": {
+  "solar": {
+   "lead_fee": 350,
+   "install_fee": 3000
+  },
+  "kitchens": {
+   "lead_fee": 350,
+   "install_fee": 3000
+  },
+  "waterproofing": {
+   "lead_fee": 250,
+   "install_fee": 1500
+  }
+ }
 }

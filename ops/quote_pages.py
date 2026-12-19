@@ -140,7 +140,7 @@ $('f').addEventListener('submit',async ev=>{{
   const r=await fetch('/api/lead',{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify(lead)}});
   if(!r.ok)throw new Error('bad');
   const res=await r.json().catch(()=>({{}}));
-  try{{if(window.gtag)gtag('event','generate_lead',{{topic:C.topic}})}}catch(e){{}}
+  try{{if(window.gtag){{gtag('event','generate_lead',{{topic:C.topic}});gtag('event','conversion',{{send_to:'AW-18064316067/9A5WCKPcndAdEKOt3qVD',value:350.0,currency:'ZAR',transaction_id:String(res.id||'')}})}}}}catch(e){{}}
   $('f').hidden=true;$('ok').hidden=false;
   if(res.installer&&res.installer.wa){{
    const m=`Hi ${{res.installer.name}}, I'd like a quote (Swellcraft ref #${{res.id}}).\\nNeed: ${{lead.need}}\\nDetails: ${{lead.extra}}\\nArea: ${{sub}}, ${{lead.city}}\\nWhen: ${{lead.timing}}\\nName: ${{nm}}`;

@@ -64,6 +64,8 @@ def page(slug, p):
 <title>{e(p['title'])} | Swellcraft</title>
 <meta name="description" content="{e(p['lead'])}">
 <link rel="icon" href="/favicon.ico">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18064316067"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','AW-18064316067');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap">
 <style>
 :root{{--a:{p['accent']};--ink:#111827;--soft:#f4f5f2;--line:#dcdfd8}}

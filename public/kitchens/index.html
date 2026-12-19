@@ -62,7 +62,7 @@ footer{padding-block:26px;font-size:14px;color:#4b5563}
 <footer><div class="w">Swellcraft is a free referral service. We pass your request to one local kitchen and bathroom renovator, who contacts you with a quote. WhatsApp 072 360 5873 · hello.swellcraft@gmail.com</div></footer>
 <script>
 {
-const C={"wa": "27723605873", "topic": "Kitchen and bathroom renovation quotes", "trade": "kitchen and bathroom renovator"};
+const C={"wa": "27723605873", "topic": "Kitchen and bathroom renovation quotes", "trade": "kitchen and bathroom renovator", "guide": []};
 const $=id=>document.getElementById(id);
 try{const q=new URLSearchParams(location.search),g=q.get('gclid')||q.get('gbraid')||q.get('wbraid');if(g)sessionStorage.setItem('gclid',g)}catch(e){}
 const normPhone=v=>{let d=v.replace(/[^0-9+]/g,'');if(d.startsWith('+27'))d='0'+d.slice(3);else if(d.startsWith('27')&&d.length===11)d='0'+d.slice(2);return d};
@@ -92,6 +92,7 @@ $('f').addEventListener('submit',async ev=>{
   location.href=`https://wa.me/${C.wa}?text=${encodeURIComponent(t)}`;
  }
 });
+if(C.guide.length){const u=()=>{$('gtext').textContent=C.guide[$('extra').selectedIndex]||''};$('extra').addEventListener('change',u);u();}
 ['sub','nm','ph'].forEach(id=>$(id).addEventListener('input',()=>$('err').textContent=''));
 }
 </script>

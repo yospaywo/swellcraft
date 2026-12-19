@@ -7,13 +7,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
 
 PAGES = {
     "solar": dict(
-        trade="solar installer", title="Solar quotes", h1="Get a solar quote from a local installer",
-        lead="Tell us about your home and your electricity bill. A local solar installer contacts you with a quote.",
+        trade="solar installer", title="Solar quotes", h1="Get a solar quote from one vetted local installer",
+        lead="Tell us about your home and your electricity bill. One local solar installer contacts you with a quote. Your details go to one company only, so no flood of sales calls.",
         need_label="What do you need?",
-        needs=["Solar panels with battery backup", "Battery or inverter backup only", "Add panels to an existing system", "Solar geyser", "Not sure yet"],
+        needs=["Solar panels with battery backup", "Battery or inverter backup only", "Add panels to an existing system", "Not sure yet"],
         extra=("Monthly electricity bill", ["Under R1,500", "R1,500 to R3,000", "R3,000 to R5,000", "Over R5,000"]),
+        guide=["Usually a 3 to 6 kW system with a battery, often from about R65,000 to R100,000 installed.",
+               "Usually a 5 to 6 kW hybrid system with a battery, often about R95,000 to R120,000 installed.",
+               "Usually an 8 to 10 kW system with a bigger battery, often about R125,000 to R175,000 installed.",
+               "Usually a 10 kW or larger system, often from about R185,000 installed."],
+        guide_note="Rough guide from South African installers' published 2026 home prices, including VAT. Your installer gives you the exact quote after checking your roof and usage. Many offer finance.",
         accent="#f5a400", art="sun",
-        points=["Systems for homes of every size", "Battery backup for outages", "Installer quotes you directly"]),
+        points=["One installer only, no flood of sales calls", "Free price guide from your bill (in the form)", "Battery backup for outages"]),
     "waterproofing": dict(
         trade="waterproofing company", title="Waterproofing quotes", h1="Leaking roof? Get a waterproofing quote",
         lead="Tell us where the water is coming in. A local waterproofing company contacts you with a quote.",
@@ -48,7 +53,12 @@ def page(slug, p):
     e = html.escape
     extra_label, extra_opts = p["extra"]
     pts = "".join(f"<li>{e(x)}</li>" for x in p["points"])
-    cfg = json.dumps({"wa": WA, "topic": p["title"], "trade": p["trade"]})
+    cfg = json.dumps({"wa": WA, "topic": p["title"], "trade": p["trade"], "guide": p.get("guide", [])})
+    guide_html = ""
+    if p.get("guide"):
+        guide_html = (f'  <div id="guide" aria-live="polite" style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--a);border-radius:10px;padding:12px 14px">'
+                      f'<b style="font-size:14px">Price guide</b><p id="gtext" style="margin:4px 0 6px">{e(p["guide"][0])}</p>'
+                      f'<p class="note">{e(p["guide_note"])}</p></div>\n')
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(p['title'])} | Swellcraft</title>
@@ -86,7 +96,7 @@ footer{{padding-block:26px;font-size:14px;color:#4b5563}}
  <form id="f" novalidate>
   <label>{e(p['need_label'])}<select id="need">{opts(p['needs'])}</select></label>
   <label>{e(extra_label)}<select id="extra">{opts(extra_opts)}</select></label>
-  <label>Do you own the property?<select id="own">{opts(OWN)}</select></label>
+{guide_html}  <label>Do you own the property?<select id="own">{opts(OWN)}</select></label>
   <label>City<select id="city">{opts(CITIES)}</select></label>
   <label>Suburb<input id="sub" autocomplete="address-level3" placeholder="Walmer"></label>
   <label>When do you need it?<select id="when">{opts(WHEN)}</select></label>
@@ -143,6 +153,7 @@ $('f').addEventListener('submit',async ev=>{{
   location.href=`https://wa.me/${{C.wa}}?text=${{encodeURIComponent(t)}}`;
  }}
 }});
+if(C.guide.length){{const u=()=>{{$('gtext').textContent=C.guide[$('extra').selectedIndex]||''}};$('extra').addEventListener('change',u);u();}}
 ['sub','nm','ph'].forEach(id=>$(id).addEventListener('input',()=>$('err').textContent=''));
 }}
 </script>

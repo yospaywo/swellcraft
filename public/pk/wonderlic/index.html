@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Free Wonderlic Practice Test: 10 Questions at the Real Pace | PassKeen</title>
-<meta name="description" content="Free Wonderlic practice test: 10 questions at 14.4 seconds each, no sign-up. Full prep for the WPT, SLE and Select cognitive test: $39 once, lifetime access, 7-day refund.">
+<meta name="description" content="Free Wonderlic practice test: 10 questions at 14.4 seconds each, no sign-up. Full prep for the WPT, SLE and Select cognitive test: $39 once, lifetime access, 7-day refund before your first timed test.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://passkeen.com/wonderlic/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
@@ -61,7 +61,7 @@ input[type=text]{font:600 19px Overpass,Arial,sans-serif;padding:10px 12px;borde
 <li><b>Drills for 9 question types</b>: vocabulary, analogies, word sense, number and letter series, word problems, logic, detail checks, days and time</li>
 <li><b>Readiness report</b>: your score trend, your pace, and the question type costing you the most points</li>
 <li>Progress saved after every answer. Phone or computer, up to 5 devices</li>
-<li><b>7-day full refund, no questions asked.</b> Email us and it is refunded</li>
+<li><b>7-day full refund</b> if you haven’t finished a timed practice test yet. Email us and it is refunded</li>
 </ul>
 <button id="buybtn">Get full access – $39</button><p class="msg" id="buymsg" hidden></p>
 <p class="note">Secure checkout by Polar, our merchant of record. Card and wallet payments.</p>
@@ -71,7 +71,7 @@ input[type=text]{font:600 19px Overpass,Arial,sans-serif;padding:10px 12px;borde
 <tr><td>Price</td><td>$39 once</td><td>$40–$90, often with time-limited access</td></tr>
 <tr><td>Access</td><td>No expiry</td><td>Often 3 to 4 months</td></tr>
 <tr><td>Extras at checkout</td><td>None</td><td>Sometimes paid add-ons</td></tr>
-<tr><td>Refund</td><td>7 days, no reason needed</td><td>Varies</td></tr>
+<tr><td>Refund</td><td>7 days, before your first timed test</td><td>Varies</td></tr>
 </table><p class="note" style="margin-top:10px">Based on prices and terms published by Wonderlic prep sites in December 2026.</p></div>
 </div></section>
 
@@ -80,7 +80,7 @@ input[type=text]{font:600 19px Overpass,Arial,sans-serif;padding:10px 12px;borde
 <details><summary>Which tests does it prepare me for?</summary><p>The Wonderlic Personnel Test (WPT) and its 30-question version, the Scholastic Level Exam (SLE and SLE-Q), and the timed cognitive part of Wonderlic Select. The Wonderlic Basic Skills Test (WBST) is a different test and is not covered yet.</p></details>
 <details><summary>How is the real test scored?</summary><p>Your score is the number of questions you answer correctly in the time. Employers and schools set their own minimum, so ask them what score they need.</p></details>
 <details><summary>How fast do I get access?</summary><p>Straight after payment. You get an access code on screen, and it works on up to 5 of your devices.</p></details>
-<details><summary>How do refunds work?</summary><p>Within 7 days of buying, email hello.swellcraft@gmail.com with your code and we refund the full $39. No reason needed. Your code stops working once refunded.</p></details>
+<details><summary>How do refunds work?</summary><p>Within 7 days of buying, email hello.swellcraft@gmail.com with your code and we refund the full $39, as long as you haven’t finished a full or quick timed test yet. No other reason needed. Your code stops working once refunded.</p></details>
 </section>
 </main>
 
@@ -117,7 +117,7 @@ function finish(){clearInterval(tick);if(!run||run.done)return;run.done=true;con
  const used=Math.min((Date.now()-run.t0)/1000,run.limit||1e9);let html=`<div class="q"><h2>${esc(run.title)}: your result</h2><div class="res">${right} of ${n}</div><p>You answered ${done} of ${n} in ${fmt(used)}${run.limit?` (time allowed ${fmt(run.limit)})`:''}.</p>`;
  if(run.kind==='free'){hit('wl_done');const per=done?used/done:14.4,acc=done?right/done:0,proj=Math.round(Math.min(50,720/Math.max(per,4))*acc);
   html+=`<div class="card"><p><b>Rough indication only:</b> at this pace (${per.toFixed(1)} s a question) and accuracy (${Math.round(acc*100)}%), a 12-minute, 50-question test would give about <b>${proj} correct</b>. Ten questions is a small sample.</p><p>${per>14.4?'Time is your bigger problem: you were slower than the 14.4 seconds the real test allows.':acc<.7?'Accuracy is your bigger problem: slow down slightly on the question types you missed below.':'A solid start. Full-length practice is where pace slips, so test yourself over all 50.'}</p><button id="tobuy">Get full access – $39</button></div><p></p>`}
- if(run.kind==='sim'){const s=st.sims[run.si]=st.sims[run.si]||{};const sc=run.limit===480?Math.round(right*50/30):right;s.last=right;s.best=Math.max(s.best||0,right);(st.hist=st.hist||[]).push({t:Date.now(),s:sc,si:run.si});save();
+ if(run.kind==='sim'){fetch('/api/wl/done',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:st.code,dev:st.dev,n,right,secs:Math.round(used)})}).catch(()=>{});const s=st.sims[run.si]=st.sims[run.si]||{};const sc=run.limit===480?Math.round(right*50/30):right;s.last=right;s.best=Math.max(s.best||0,right);(st.hist=st.hist||[]).push({t:Date.now(),s:sc,si:run.si});save();
   if(run.limit===480)html+=`<p class="note">On the 0 to 50 scale used for the full test, ${right} of 30 is roughly ${sc}.</p>`}
  html+=`<button id="home" class="alt">${run.kind==='free'?'Back to the start':'Back to your practice'}</button><h3 style="margin-top:28px">All answers</h3>`+run.qs.map((x,i)=>{const a=run.ans[i];return `<div class="rev"><p class="k">${i+1}. ${esc(x.q)}</p><p>${a===undefined?'<span class="f">Not answered.</span>':a===x.a?'<span class="t">Correct.</span>':`<span class="f">You chose ${esc(x.o[a])}.</span>`} Answer: <b>${esc(x.o[x.a])}</b>. ${esc(x.w)}</p></div>`}).join('')+'</div>';
  app.innerHTML=html;scrollTo(0,0);if($('#tobuy'))$('#tobuy').onclick=()=>{show('site');$('#buy').scrollIntoView()};$('#home').onclick=()=>run.kind==='free'?show('site'):home()}
@@ -130,7 +130,7 @@ function home(){show('app');const B=BANK,hist=st.hist||[],last3=hist.slice(-3);c
  ${fam.map(x=>`<div class="meter"><b>${esc(B.FAM[x.f])}</b><span><i style="width:${x.acc===null?0:Math.round(x.acc*100)}%"></i></span><small>${x.acc===null?'–':Math.round(x.acc*100)+'%'}</small></div>`).join('')}</div>
  <h3 style="margin-top:24px">Timed tests</h3><div class="tiles">${B.SIMS.map((s,i)=>`<button data-s="${i}">${esc(s.n)}<small>${s.ids.length} questions, ${s.t/60} minutes${st.sims[i]?` · best ${st.sims[i].best}`:''}</small></button>`).join('')}</div>
  <h3>Drills: 10 questions with instant explanations</h3><div class="tiles">${Object.keys(B.FAM).map(f=>`<button data-f="${f}">${esc(B.FAM[f])}<small>${B.Q.filter(x=>x.f===f).length} questions</small></button>`).join('')}<button data-f="mix">Mixed, timed at 14.4 s<small>10 random questions</small></button><button data-f="miss" ${st.miss.length?'':'disabled'}>Your mistakes<small>${st.miss.length} to retry</small></button></div>
- <p class="note">Questions? hello.swellcraft@gmail.com · 7-day full refund, no questions asked.</p>`;
+ <p class="note">Questions? hello.swellcraft@gmail.com · 7-day full refund before you finish a timed test.</p>`;
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=B.SIMS[+b.dataset.s];start({kind:'sim',si:+b.dataset.s,title:s.n,qs:s.ids.map(id=>B.Q[id]),limit:s.t})});
  const rand=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(f==='miss')return start({kind:'miss',title:'Your mistakes',qs:rand(st.miss.map(id=>B.Q[id])).slice(0,10),feedback:true});

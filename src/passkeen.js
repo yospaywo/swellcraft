@@ -54,6 +54,10 @@ export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=en
   const bk=await db.prepare('SELECT json FROM pk_bank WHERE id=1').first();if(!bk)return J({error:'Something went wrong. Please try again.'},500);
   return new Response('{"code":'+JSON.stringify(code)+',"bank":'+bk.json+'}',{headers:{'content-type':'application/json','cache-control':'no-store'}})}
 
+ if(p==='/api/wl/done'&&q.method==='POST'){const b=await q.json().catch(()=>({}));const code=String(b.code||'').toUpperCase().slice(0,20),dev=String(b.dev||'').slice(0,40);
+  if(!await db.prepare("SELECT 1 x FROM pk_orders WHERE code=? AND status='paid' AND prod='wl'").bind(code).first()||!await db.prepare('SELECT 1 x FROM pk_devices WHERE code=? AND dev=?').bind(code,dev).first())return J({error:'unknown'},403);
+  const n=Math.max(0,Math.min(60,b.n|0)),sc=Math.max(0,Math.min(n,b.right|0)),now=Date.now();
+  await db.prepare("INSERT INTO pk_tests(id,code,dev,state,started,finished,n,score,secs,pass) VALUES(?,?,?,'WL',?,?,?,?,?,0)").bind(rnd(12),code,dev,now,now,n,sc,Math.max(0,Math.min(3600,b.secs|0))).run();return J({ok:true})}
  if(p==='/api/wl/bank'&&q.method==='POST'){const b=await q.json().catch(()=>({}));const raw=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^WL/,''),dev=String(b.dev||'').slice(0,40);
   const code='WL-'+raw.slice(0,5)+'-'+raw.slice(5,10),o=raw.length===10&&await db.prepare("SELECT id FROM pk_orders WHERE code=? AND status='paid' AND prod='wl'").bind(code).first();
   if(!o)return J({error:"That code doesn't work. Check each letter, or email hello.swellcraft@gmail.com."},403);if(!dev)return J({error:'Reload the page and try again.'},400);

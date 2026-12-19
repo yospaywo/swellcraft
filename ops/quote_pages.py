@@ -27,6 +27,14 @@ PAGES = {
         extra=("Roughly how big is the area?", ["Under 30 m²", "30 to 100 m²", "Over 100 m²", "Not sure"]),
         accent="#1f7ae0", art="drop",
         points=["Roofs, slabs, balconies and walls", "Damp and leak repairs", "Company quotes you directly"]),
+    "painting": dict(
+        trade="painting and roofing company", title="Painting and roofing quotes", h1="Painting or a new roof? Get a quote",
+        lead="Tell us what needs doing. One local painting and roofing company contacts you with a quote. Your details go to one company only, so no flood of sales calls.",
+        need_label="What do you need?",
+        needs=["Exterior house painting", "Interior painting", "New roof or roof replacement", "Asbestos roof encapsulation", "Roof painting or coating", "Not sure yet"],
+        extra=("Rough budget", ["Under R10,000", "R10,000 to R30,000", "R30,000 to R80,000", "Over R80,000", "Not sure yet"]),
+        accent="#c2410c", art="drop",
+        points=["One company only, no flood of sales calls", "Painting, roofs and asbestos encapsulation", "Company quotes you directly"]),
     "kitchens": dict(
         trade="kitchen and bathroom renovator", title="Kitchen and bathroom renovation quotes", h1="Renovating your kitchen or bathroom?",
         lead="Tell us what you have in mind. A local renovation company contacts you with a quote.",

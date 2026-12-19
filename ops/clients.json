@@ -72,13 +72,14 @@
    "cities": [
     "Cape Town"
    ],
-   "status": "waiting",
-   "status_note": "Said YES 19 Dec 10:34 ('Sure would like you to add me', asked where we're based). Offer sent 16:45: first free, R250 per checked enquiry + R1,500 per job won; asked jobs, avg job value, areas, minimum, start date and to reply 'agreed'. No ads or delivery until 'agreed' + start date.",
+   "status": "trial",
+   "status_note": "AGREED 19 Dec 19:00 (\"Agree start now\") after terms restated 18:54 (first free, R250 per checked enquiry + R1,500 per job won, invoiced weekly after delivery, nothing upfront). Confirmation sent 21:54. Route active in D1 (Waterproofing quotes / Cape Town). Ads: Cape Town waterproofing campaign needs Daniel to approve budget and launch.",
    "free_lead_used": false,
-   "google_ads_campaign": null,
+   "google_ads_campaign": "Cape Town Waterproofing - Superior (to create)",
    "lead_fee": 250,
    "install_fee": 1500,
-   "pricing_status": "Offered 19 Dec 16:45"
+   "pricing_status": "Offered 19 Dec 16:45",
+   "area_note": "Western Cape wide (travels); minimum job R10,000; also does roofing, painting, asbestos roof encapsulation"
   }
  ],
  "statuses": {

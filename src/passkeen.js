@@ -1,20 +1,21 @@
-// PassKeen (passkeen.com): permit practice app. Paid questions live in D1 (pk_bank), never in this repo.
+// PassKeen (passkeen.com): permit practice app + Wonderlic prep (/wonderlic/, prod 'wl'). Paid questions live in D1 (pk_bank), never in this repo.
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json','cache-control':'no-store'}});
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>AB[x%32]).join('');
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function hmac(key,msg){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(msg)))}
 function same(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
 async function dev(db,b){const raw=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^PR/,''),code='PR-'+raw.slice(0,5)+'-'+raw.slice(5,10);if(raw.length!==10||!b.dev)return null;const ok=await db.prepare("SELECT 1 x FROM pk_devices d JOIN pk_orders o ON o.code=d.code WHERE d.code=? AND d.dev=? AND o.status='paid'").bind(code,String(b.dev).slice(0,40)).first();return ok?code:null}
-const EVENTS=['check_start','check_done','pay_click'];
+const EVENTS=['check_start','check_done','pay_click','wl_start','wl_done','wl_pay'];
 export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=env0.DB;let env=env0;
  if(p.startsWith('/api/')){try{const r=await db.prepare('SELECT k,v FROM pk_config').all();env={...Object.fromEntries((r.results||[]).map(x=>[x.k,x.v])),...Object.fromEntries(Object.entries(env0).filter(([k,v])=>typeof v==='string'&&v))};env.DB=db}catch(e){}}
  if((q.headers.get('x-pk-host')||u.hostname)==='www.passkeen.com')return Response.redirect('https://passkeen.com'+p+u.search,301);
  try{
  if(p==='/api/hit'&&q.method==='POST'){const n=(await q.text()).slice(0,20);if(EVENTS.includes(n))await db.prepare("INSERT INTO pk_hits(day,name,n) VALUES(date('now'),?,1) ON CONFLICT(day,name) DO UPDATE SET n=n+1").bind(n).run();return new Response(null,{status:204})}
  if(p==='/api/checkout'&&q.method==='POST'){
-  if(!env.POLAR_LINK||!env.POLAR_PRODUCT||!env.POLAR_WEBHOOK_SECRET)return J({error:'Sales open soon. The free check works now.'},503);
-  const id=rnd(26);await db.prepare("INSERT INTO pk_orders(id,status,created) VALUES(?,'new',datetime('now'))").bind(id).run();
-  return J({order:id,url:env.POLAR_LINK+'?reference_id='+id})}
+  const bd=await q.json().catch(()=>({})),wl=bd.prod==='wl',link=wl?env.WL_LINK:env.POLAR_LINK,prod=wl?env.WL_PRODUCT:env.POLAR_PRODUCT;
+  if(!link||!prod||!env.POLAR_WEBHOOK_SECRET)return J({error:'Sales open soon. The free test works now.'},503);
+  const id=rnd(26);await db.prepare("INSERT INTO pk_orders(id,status,created,prod) VALUES(?,'new',datetime('now'),?)").bind(id,wl?'wl':'permit').run();
+  return J({order:id,url:link+'?reference_id='+id})}
  if(p==='/api/polar'&&q.method==='POST'){
   const raw=await q.text(),wid=q.headers.get('webhook-id')||'',ts=q.headers.get('webhook-timestamp')||'',sigs=(q.headers.get('webhook-signature')||'').split(' ').map(x=>x.split(',')[1]).filter(Boolean);
   const fail=r=>{console.log('webhook rejected:',r);return new Response('rejected: '+r,{status:400})};
@@ -30,8 +31,8 @@ export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=en
   if(d.status==='refunded'||d.status==='partially_refunded'||(d.refunded_amount||0)>0){await db.prepare("UPDATE pk_orders SET status='refunded' WHERE txn=?").bind(d.id||'').run();return new Response('ok')}
   if(d.status==='paid'&&(t==='order.paid'||t==='order.updated'||t==='order.created')){
    const o=await db.prepare('SELECT * FROM pk_orders WHERE id=?').bind((d.metadata||{}).reference_id||'').first();if(!o)return fail('unknown order');
-   if(pid!==env.POLAR_PRODUCT)return fail('product');
-   if(o.status==='new')await db.prepare("UPDATE pk_orders SET status='paid',txn=?,code=?,paid_at=datetime('now') WHERE id=? AND status='new'").bind(d.id||'','PR-'+rnd(5)+'-'+rnd(5),o.id).run()}
+   const wl=o.prod==='wl';if(!pid||pid!==(wl?env.WL_PRODUCT:env.POLAR_PRODUCT))return fail('product');
+   if(o.status==='new')await db.prepare("UPDATE pk_orders SET status='paid',txn=?,code=?,paid_at=datetime('now') WHERE id=? AND status='new'").bind(d.id||'',(wl?'WL-':'PR-')+rnd(5)+'-'+rnd(5),o.id).run()}
   return new Response('ok')}
  if(p==='/pk-setup'){
   const tok=await db.prepare("SELECT v FROM pk_config WHERE k='SETUP_TOKEN'").first(),t=u.searchParams.get('t')||'';
@@ -46,11 +47,19 @@ export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=en
  if(p.startsWith('/api/order/')){const o=await db.prepare("SELECT * FROM pk_orders WHERE id=? AND status='paid'").bind(p.slice(11)).first();if(!o)return J({pending:true});
   const c=await db.prepare('UPDATE pk_orders SET seen=1 WHERE id=? AND seen=0').bind(o.id).run();return J({code:o.code,ref:o.txn,first:c.meta.changes===1,gads:env.GADS_SEND_TO||''})}
  if(p==='/api/bank'&&q.method==='POST'){const b=await q.json().catch(()=>({}));const raw=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^PR/,''),dev=String(b.dev||'').slice(0,40);
-  const code='PR-'+raw.slice(0,5)+'-'+raw.slice(5,10),o=raw.length===10&&await db.prepare("SELECT id FROM pk_orders WHERE code=? AND status='paid'").bind(code).first();
+  const code='PR-'+raw.slice(0,5)+'-'+raw.slice(5,10),o=raw.length===10&&await db.prepare("SELECT id FROM pk_orders WHERE code=? AND status='paid' AND coalesce(prod,'permit')='permit'").bind(code).first();
   if(!o)return J({error:"That code doesn't work. Check each letter, or email hello.swellcraft@gmail.com."},403);if(!dev)return J({error:'Reload the page and try again.'},400);
   await db.prepare('INSERT OR IGNORE INTO pk_devices(code,dev) SELECT ?1,?2 WHERE (SELECT count(*) FROM pk_devices WHERE code=?1)<5').bind(code,dev).run();
   if(!await db.prepare('SELECT 1 x FROM pk_devices WHERE code=? AND dev=?').bind(code,dev).first())return J({error:'This code is already used on five devices. Email hello.swellcraft@gmail.com for help.'},403);
   const bk=await db.prepare('SELECT json FROM pk_bank WHERE id=1').first();if(!bk)return J({error:'Something went wrong. Please try again.'},500);
+  return new Response('{"code":'+JSON.stringify(code)+',"bank":'+bk.json+'}',{headers:{'content-type':'application/json','cache-control':'no-store'}})}
+
+ if(p==='/api/wl/bank'&&q.method==='POST'){const b=await q.json().catch(()=>({}));const raw=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^WL/,''),dev=String(b.dev||'').slice(0,40);
+  const code='WL-'+raw.slice(0,5)+'-'+raw.slice(5,10),o=raw.length===10&&await db.prepare("SELECT id FROM pk_orders WHERE code=? AND status='paid' AND prod='wl'").bind(code).first();
+  if(!o)return J({error:"That code doesn't work. Check each letter, or email hello.swellcraft@gmail.com."},403);if(!dev)return J({error:'Reload the page and try again.'},400);
+  await db.prepare('INSERT OR IGNORE INTO pk_devices(code,dev) SELECT ?1,?2 WHERE (SELECT count(*) FROM pk_devices WHERE code=?1)<5').bind(code,dev).run();
+  if(!await db.prepare('SELECT 1 x FROM pk_devices WHERE code=? AND dev=?').bind(code,dev).first())return J({error:'This code is already used on five devices. Email hello.swellcraft@gmail.com for help.'},403);
+  const bk=await db.prepare('SELECT json FROM pk_bank WHERE id=2').first();if(!bk)return J({error:'Something went wrong. Please try again.'},500);
   return new Response('{"code":'+JSON.stringify(code)+',"bank":'+bk.json+'}',{headers:{'content-type':'application/json','cache-control':'no-store'}})}
 
  // ---- Pass guarantee: server-recorded full practice tests and claims ----
@@ -101,6 +110,8 @@ export async function passkeenBank(q,env){
  const row=await env.DB.prepare('SELECT key FROM pk_admin WHERE id=1').first(),k=q.headers.get('x-key')||'';
  if(!row||row.key.length<32||!same(row.key,k))return J({error:'no'},403);
  const t=await q.text();let b;try{b=JSON.parse(t)}catch(e){return J({error:'bad json'},400)}
+ if(new URL(q.url).searchParams.get('id')==='2'){if(!Array.isArray(b.Q)||b.Q.length<100||!Array.isArray(b.SIMS))return J({error:'bad shape'},400);
+  await env.DB.prepare("INSERT OR REPLACE INTO pk_bank(id,json,updated) VALUES(2,?,datetime('now'))").bind(t).run();return J({ok:true,questions:b.Q.length,sims:b.SIMS.length})}
  if(!Array.isArray(b.SIGNS)||!Array.isArray(b.CORE)||!b.ST||!['CA','TX','FL','NY'].every(s=>b.ST[s]&&Array.isArray(b.ST[s].q)))return J({error:'bad shape'},400);
  await env.DB.prepare("INSERT OR REPLACE INTO pk_bank(id,json,updated) VALUES(1,?,datetime('now'))").bind(t).run();
  return J({ok:true,states:Object.fromEntries(Object.entries(b.ST).map(([s,x])=>[s,x.q.length])),core:b.CORE.length,signs:b.SIGNS.length})}

@@ -70,3 +70,7 @@ Keep the first message short (the data favours roughly 50 to 125 words). v3 (fro
 
 ## Weekly review (Sunday evening run)
 Compare stats.csv by message version, trade and city: contacted, replies, yeses, agreed. Recommend to Daniel what to do more of and what to drop. Change nothing yourself.
+
+## Voice notes and calls (decided 20 Dec 2026, applies to every WhatsApp task)
+- Voice notes: never ignore or guess. In WhatsApp Web, open the chat, find the voice note's audio element and fetch its blob in the page with JavaScript (fetch(audio.src) -> FileReader.readAsDataURL), return the base64 text, save it to a file in your workspace, then run `pip install --break-system-packages faster-whisper` (once) and `python3 ops/transcribe.py note.b64 --b64`. It handles English and Afrikaans. Answer the content of the note in writing, as you would a text. If you can't get the audio or the transcript is unclear, reply politely: "Sorry, I couldn't play your voice note properly here. Could you send it as a quick text?" Never invent what they said. Note in your report to Daniel that it was a voice note and what it said.
+- Calls: we can't answer calls (Daniel takes no calls). When you see a missed voice or video call from a business in our records, reply within the same run: "Sorry I missed your call! I'm quickest on WhatsApp. What can I help with?" If someone insists on a phone call before deciding, tell Daniel at the top of your message (his brother may take it as an optional backup); never promise a call time yourself.

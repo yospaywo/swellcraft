@@ -109,7 +109,7 @@ export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=en
  if(/^\/california(\/permit-test)?\/?$/i.test(p)&&p!=='/california/permit-test/')return Response.redirect('https://passkeen.com/california/permit-test/'+u.search,301);
  let r;
  if(p==='/california/permit-test/'){
-  const base=await env.ASSETS.fetch(new Request(new URL('/pk/',u.origin),{headers:q.headers}));let n=0;
+  const base=await env.ASSETS.fetch(new Request(new URL('/pk/',u.origin)));let n=0;
   const hp=['Take a free 10-question California permit practice test, written from the California Driver’s Handbook. No sign-up.','Independent study aid, not part of the California DMV · $19 once, no subscription · 7-day refund'];
   r=new HTMLRewriter()
    .on('html',{element(e){e.setAttribute('data-st','CA')}})

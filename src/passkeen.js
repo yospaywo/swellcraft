@@ -105,7 +105,21 @@ export async function passkeen(q,env0){const u=new URL(q.url),p=u.pathname,db=en
  if(p.startsWith('/api/'))return J({error:'Not found'},404);
  }catch(e){console.log('pk error',p,e.message);return J({error:'Something went wrong. Please try again.'},500)}
  if(p.startsWith('/pk/'))return new Response('Not found',{status:404});
- const r=await env.ASSETS.fetch(new Request(new URL('/pk'+p+u.search,u.origin),q));
+ // California ad landing page (matches the ad's display path passkeen.com/california/permit-test): same app, California in the static HTML
+ if(/^\/california(\/permit-test)?\/?$/i.test(p)&&p!=='/california/permit-test/')return Response.redirect('https://passkeen.com/california/permit-test/'+u.search,301);
+ let r;
+ if(p==='/california/permit-test/'){
+  const base=await env.ASSETS.fetch(new Request(new URL('/pk/',u.origin),{headers:q.headers}));let n=0;
+  const hp=['Take a free 10-question California permit practice test, written from the California Driver’s Handbook. No sign-up.','Independent study aid, not part of the California DMV · $19 once, no subscription · 7-day refund'];
+  r=new HTMLRewriter()
+   .on('html',{element(e){e.setAttribute('data-st','CA')}})
+   .on('title',{element(e){e.setInnerContent('California Permit Practice Test | Free CA DMV Written Test Check | PassKeen')}})
+   .on('meta[name="description"]',{element(e){e.setAttribute('content','Free California permit practice test: 10 questions written from the California Driver’s Handbook, answers explained. Full access $19 once, no subscription. Not affiliated with the DMV.')}})
+   .on('head',{element(e){e.append('<link rel="canonical" href="https://passkeen.com/california/permit-test/">',{html:true})}})
+   .on('h1',{element(e){e.setInnerContent('Would you pass your California permit test today?')}})
+   .on('#hero p',{element(e){if(n<hp.length)e.setInnerContent(hp[n]);n++}})
+   .transform(base);
+ }else r=await env.ASSETS.fetch(new Request(new URL('/pk'+p+u.search,u.origin),q));
  if(env.GADS_ID&&r.ok&&(r.headers.get('content-type')||'').includes('html')){const g=`<script async src="https://www.googletagmanager.com/gtag/js?id=${env.GADS_ID}"></script><script>window.dataLayer=[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${env.GADS_ID}')</script>`;return new HTMLRewriter().on('head',{element(e){e.append(g,{html:true})}}).transform(r)}
  return r}
 // Owner upload of the full question bank: POST /api/pk-bank with header x-key matching pk_admin.key (set in D1, never in this repo).

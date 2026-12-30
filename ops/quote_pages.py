@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
 PAGES = {
     "solar": dict(
         trade="solar installer", title="Solar quotes", h1="Get a solar quote from one vetted local installer",
-        lead="Tell us about your home and your electricity bill. One local solar installer contacts you with a quote. Your details go to one company only, so no flood of sales calls.",
+        lead="Tell us about your home and your electricity bill. We check a few details on WhatsApp and book you a free site visit and quote with one local solar installer. Your details go to one company only, so no flood of sales calls.",
         need_label="What do you need?",
         needs=["Solar panels with battery backup", "Battery or inverter backup only", "Add panels to an existing system", "Not sure yet"],
         extra=("Monthly electricity bill", ["Under R1,500", "R1,500 to R3,000", "R3,000 to R5,000", "Over R5,000"]),
@@ -18,6 +18,9 @@ PAGES = {
                "Usually a 10 kW or larger system, often from about R185,000 installed."],
         guide_note="Rough guide from South African installers' published 2026 home prices, including VAT. Your installer gives you the exact quote after checking your roof and usage. Many offer finance.",
         accent="#f5a400", art="sun",
+        note="Free, no obligation. By sending, you agree that Swellcraft may WhatsApp you to check a few details and book a free site visit with one local solar installer, that we pass your details to that one installer so they can quote you, and that we may check in with you afterwards about how it went.",
+        okmsg="We'll WhatsApp you shortly to book a free site visit with one local solar installer.",
+        okmsg_js="Thanks {nm}. We'll WhatsApp you on {ph} shortly to book a free site visit with one local solar installer. Please keep your phone close.",
         points=["One installer only, no flood of sales calls", "Free price guide from your bill (in the form)", "Battery backup for outages"]),
     "waterproofing": dict(
         trade="waterproofing company", title="Waterproofing quotes", h1="Leaking roof? Get a waterproofing quote",
@@ -61,7 +64,7 @@ def page(slug, p):
     e = html.escape
     extra_label, extra_opts = p["extra"]
     pts = "".join(f"<li>{e(x)}</li>" for x in p["points"])
-    cfg = json.dumps({"wa": WA, "topic": p["title"], "trade": p["trade"], "guide": p.get("guide", [])})
+    cfg = json.dumps({"wa": WA, "topic": p["title"], "trade": p["trade"], "guide": p.get("guide", []), "okjs": p.get("okmsg_js", ""), "book": bool(p.get("okmsg_js"))})
     guide_html = ""
     if p.get("guide"):
         guide_html = (f'  <div id="guide" aria-live="polite" style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--a);border-radius:10px;padding:12px 14px">'
@@ -115,11 +118,11 @@ footer{{padding-block:26px;font-size:14px;color:#4b5563}}
   <input id="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
   <div class="err" id="err" role="alert"></div>
   <button type="submit" id="go">Get my free quote</button>
-  <p class="note">Free, no obligation. By sending, you agree that we pass your details to one local {e(p['trade'])} so they can contact you with a quote, and that Swellcraft may check in with you afterwards about how it went.</p>
+  <p class="note">{e(p.get('note') or ("Free, no obligation. By sending, you agree that we pass your details to one local " + p['trade'] + " so they can contact you with a quote, and that Swellcraft may check in with you afterwards about how it went."))}</p>
  </form>
  <div id="ok" hidden style="background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px">
   <h2>Thanks, we've got it.</h2>
-  <p id="okmsg">A local {e(p['trade'])} will contact you shortly with a quote.</p>
+  <p id="okmsg">{e(p.get('okmsg') or ("A local " + p['trade'] + " will contact you shortly with a quote."))}</p>
   <a id="wago" hidden href="#" style="display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#1faa59;color:#fff;font:600 17px Inter,sans-serif;text-decoration:none;margin:4px 0 12px">WhatsApp the installer now</a>
   <p class="note">Questions? WhatsApp us on 072 360 5873.</p>
  </div>
@@ -150,7 +153,9 @@ $('f').addEventListener('submit',async ev=>{{
   const res=await r.json().catch(()=>({{}}));
   try{{if(window.gtag){{gtag('event','generate_lead',{{topic:C.topic}});gtag('event','conversion',{{send_to:'AW-18064316067/9A5WCKPcndAdEKOt3qVD',value:350.0,currency:'ZAR',transaction_id:String(res.id||'')}})}}}}catch(e){{}}
   $('f').hidden=true;$('ok').hidden=false;
-  if(res.installer&&res.installer.wa){{
+  if(C.book){{
+   $('okmsg').textContent=C.okjs.replace('{{nm}}',nm).replace('{{ph}}',ph);
+  }}else if(res.installer&&res.installer.wa){{
    const m=`Hi ${{res.installer.name}}, I'd like a quote (Swellcraft ref #${{res.id}}).\\nNeed: ${{lead.need}}\\nDetails: ${{lead.extra}}\\nArea: ${{sub}}, ${{lead.city}}\\nWhen: ${{lead.timing}}\\nName: ${{nm}}`;
    $('okmsg').textContent=`Thanks ${{nm}}. Your request is with ${{res.installer.name}}, a local ${{C.trade}}. Tap below to send it to them on WhatsApp now for the fastest quote. They'll also contact you on ${{ph}}.`;
    const a=$('wago');a.href=`https://wa.me/${{res.installer.wa}}?text=${{encodeURIComponent(m)}}`;a.textContent=`WhatsApp ${{res.installer.name}} now`;a.hidden=false;

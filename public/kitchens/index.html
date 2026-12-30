@@ -64,7 +64,7 @@ footer{padding-block:26px;font-size:14px;color:#4b5563}
 <footer><div class="w">Swellcraft is a free referral service. We pass your request to one local kitchen and bathroom renovator, who contacts you with a quote. WhatsApp 072 360 5873 · hello.swellcraft@gmail.com</div></footer>
 <script>
 {
-const C={"wa": "27723605873", "topic": "Kitchen and bathroom renovation quotes", "trade": "kitchen and bathroom renovator", "guide": []};
+const C={"wa": "27723605873", "topic": "Kitchen and bathroom renovation quotes", "trade": "kitchen and bathroom renovator", "guide": [], "okjs": "", "book": false};
 const $=id=>document.getElementById(id);
 try{const q=new URLSearchParams(location.search),g=q.get('gclid')||q.get('gbraid')||q.get('wbraid');if(g)sessionStorage.setItem('gclid',g)}catch(e){}
 const normPhone=v=>{let d=v.replace(/[^0-9+]/g,'');if(d.startsWith('+27'))d='0'+d.slice(3);else if(d.startsWith('27')&&d.length===11)d='0'+d.slice(2);return d};
@@ -81,7 +81,9 @@ $('f').addEventListener('submit',async ev=>{
   const res=await r.json().catch(()=>({}));
   try{if(window.gtag){gtag('event','generate_lead',{topic:C.topic});gtag('event','conversion',{send_to:'AW-18064316067/9A5WCKPcndAdEKOt3qVD',value:350.0,currency:'ZAR',transaction_id:String(res.id||'')})}}catch(e){}
   $('f').hidden=true;$('ok').hidden=false;
-  if(res.installer&&res.installer.wa){
+  if(C.book){
+   $('okmsg').textContent=C.okjs.replace('{nm}',nm).replace('{ph}',ph);
+  }else if(res.installer&&res.installer.wa){
    const m=`Hi ${res.installer.name}, I'd like a quote (Swellcraft ref #${res.id}).\nNeed: ${lead.need}\nDetails: ${lead.extra}\nArea: ${sub}, ${lead.city}\nWhen: ${lead.timing}\nName: ${nm}`;
    $('okmsg').textContent=`Thanks ${nm}. Your request is with ${res.installer.name}, a local ${C.trade}. Tap below to send it to them on WhatsApp now for the fastest quote. They'll also contact you on ${ph}.`;
    const a=$('wago');a.href=`https://wa.me/${res.installer.wa}?text=${encodeURIComponent(m)}`;a.textContent=`WhatsApp ${res.installer.name} now`;a.hidden=false;
